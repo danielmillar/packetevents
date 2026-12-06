@@ -18,20 +18,18 @@
 
 package io.github.retrooper.packetevents.manager.protocol;
 
-import com.github.retrooper.packetevents.PacketEvents;
-import com.github.retrooper.packetevents.manager.protocol.ProtocolManager;
 import com.github.retrooper.packetevents.netty.channel.ChannelHelper;
 import com.github.retrooper.packetevents.protocol.ProtocolVersion;
 import com.github.retrooper.packetevents.protocol.player.ClientVersion;
 import com.github.retrooper.packetevents.protocol.player.User;
-import io.netty.buffer.ByteBuf;
+import io.github.retrooper.packetevents.impl.netty.manager.protocol.ProtocolManagerAbstract;
+import io.netty.util.ReferenceCountUtil;
 
 import java.util.List;
 
-public class ProtocolManagerImpl implements ProtocolManager {
+public class ProtocolManagerImpl extends ProtocolManagerAbstract {
     private ProtocolVersion platformVersion;
 
-    //TODO Implement
     private ProtocolVersion resolveVersionNoCache() {
         return ProtocolVersion.UNKNOWN;
     }
@@ -45,84 +43,27 @@ public class ProtocolManagerImpl implements ProtocolManager {
     }
 
     @Override
-    public void sendPacket(Object channel, Object byteBuf) {
-        if (ChannelHelper.isOpen(channel)) {
-            ChannelHelper.writeAndFlush(channel, byteBuf);
-        } else {
-            ((ByteBuf) byteBuf).release();
-        }
-    }
-
-    @Override
-    public void sendPacketSilently(Object channel, Object byteBuf) {
-        if (ChannelHelper.isOpen(channel)) {
-            //Only call the encoders after ours in the pipeline.
-            ChannelHelper.writeAndFlushInContext(channel, PacketEvents.ENCODER_NAME, byteBuf);
-        } else {
-            ((ByteBuf) byteBuf).release();
-        }
-    }
-
-    @Override
-    public void writePacket(Object channel, Object byteBuf) {
-        if (ChannelHelper.isOpen(channel)) {
-            //Write to all encoders.
-            ChannelHelper.write(channel, byteBuf);
-        } else {
-            ((ByteBuf) byteBuf).release();
-        }
-    }
-
-    @Override
-    public void writePacketSilently(Object channel, Object byteBuf) {
-        if (ChannelHelper.isOpen(channel)) {
-            //Only call the encoders after ours in the pipeline
-            ChannelHelper.writeInContext(channel, PacketEvents.ENCODER_NAME, byteBuf);
-        } else {
-            ((ByteBuf) byteBuf).release();
-        }
-    }
-
-    @Override
     public void receivePacket(Object channel, Object byteBuf) {
         if (ChannelHelper.isOpen(channel)) {
             List<String> handlerNames = ChannelHelper.pipelineHandlerNames(channel);
-            //Account for ViaVersion
-            if (handlerNames.contains("via-encoder")) {
+            if (handlerNames.contains("via-decoder")) {
                 ChannelHelper.fireChannelReadInContext(channel, "via-decoder", byteBuf);
             } else if (handlerNames.contains("decompress")) {
-                //We will have to just skip through the minecraft server's decompression handler
                 ChannelHelper.fireChannelReadInContext(channel, "decompress", byteBuf);
             } else {
-                if (handlerNames.contains("decrypt")) {
-                    //We will have to just skip through the minecraft server's decryption handler
-                    //We don't have to deal with decompressing, as that handler isn't currently in the pipeline
-                    ChannelHelper.fireChannelReadInContext(channel, "decrypt", byteBuf);
-                } else {
-                    //No decompressing nor decrypting handlers are present
-                    //You cannot fill this buffer up with chunks of packets,
-                    //since we skip the packet-splitter handler.
-                    ChannelHelper.fireChannelReadInContext(channel, "splitter", byteBuf);
-                }
+                // In Paper's Netty pipeline, "decrypt" sits before "splitter", so firing
+                // from "splitter" skips both decryption and frame splitting.
+                ChannelHelper.fireChannelReadInContext(channel, "splitter", byteBuf);
             }
         } else {
-            ((ByteBuf) byteBuf).release();
-        }
-    }
-
-    @Override
-    public void receivePacketSilently(Object channel, Object byteBuf) {
-        if (ChannelHelper.isOpen(channel)) {
-            ChannelHelper.fireChannelReadInContext(channel, PacketEvents.DECODER_NAME, byteBuf);
-        } else {
-            ((ByteBuf) byteBuf).release();
+            ReferenceCountUtil.safeRelease(byteBuf);
         }
     }
 
     @Override
     public ClientVersion getClientVersion(Object channel) {
         User user = getUser(channel);
-        if (user.getClientVersion() == null) {
+        if (user == null || user.getClientVersion() == null) {
             return ClientVersion.UNKNOWN;
         }
         return user.getClientVersion();

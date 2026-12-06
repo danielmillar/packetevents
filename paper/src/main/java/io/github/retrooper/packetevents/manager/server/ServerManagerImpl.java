@@ -19,15 +19,15 @@
 package io.github.retrooper.packetevents.manager.server;
 
 import com.github.retrooper.packetevents.PacketEvents;
-import com.github.retrooper.packetevents.manager.server.ServerManager;
 import com.github.retrooper.packetevents.manager.server.ServerVersion;
 import com.github.retrooper.packetevents.protocol.player.ClientVersion;
 import com.github.retrooper.packetevents.protocol.player.User;
 import com.github.retrooper.packetevents.util.LogManager;
 import com.github.retrooper.packetevents.util.mappings.GlobalRegistryHolder;
+import io.github.retrooper.packetevents.impl.netty.manager.server.ServerManagerAbstract;
 import org.bukkit.Bukkit;
 
-public class ServerManagerImpl implements ServerManager {
+public class ServerManagerImpl extends ServerManagerAbstract {
     private ServerVersion serverVersion;
 
     private ServerVersion resolveVersionNoCache() {

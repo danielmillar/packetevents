@@ -29,7 +29,7 @@ import org.jspecify.annotations.Nullable;
 import java.util.Objects;
 
 @NullMarked
-public class ParticleBlockStateData extends ParticleData implements LegacyConvertible {
+public class ParticleBlockStateData extends ParticleData {
 
     private WrappedBlockState blockState;
 
@@ -52,7 +52,7 @@ public class ParticleBlockStateData extends ParticleData implements LegacyConver
     }
 
     public static void write(PacketWrapper<?> wrapper, ParticleBlockStateData data) {
-        wrapper.writeVarInt(data.getBlockState().getGlobalId());
+        WrappedBlockState.write(wrapper, data.getBlockState());
     }
 
     public static ParticleBlockStateData decode(NBTCompound compound, ClientVersion version) {
@@ -67,11 +67,6 @@ public class ParticleBlockStateData extends ParticleData implements LegacyConver
     @Override
     public boolean isEmpty() {
         return false;
-    }
-
-    @Override
-    public LegacyParticleData toLegacy(ClientVersion version) {
-        return LegacyParticleData.ofOne(blockState.getGlobalId());
     }
 
     @Override

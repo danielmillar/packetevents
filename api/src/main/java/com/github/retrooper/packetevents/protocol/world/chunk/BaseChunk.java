@@ -56,6 +56,10 @@ public interface BaseChunk {
     boolean isEmpty();
 
     static BaseChunk create() {
-        return new Chunk_v1_18(PacketEvents.getAPI().getServerManager().getVersion().toClientVersion());
+        return create(PacketEvents.getAPI().getServerManager().getVersion().toClientVersion());
+    }
+
+    static BaseChunk create(ClientVersion version) {
+        return new Chunk_v1_18(version);
     }
 }

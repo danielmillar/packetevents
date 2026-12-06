@@ -46,6 +46,7 @@ import com.github.retrooper.packetevents.protocol.player.HumanoidArm;
 import com.github.retrooper.packetevents.protocol.world.BlockFace;
 import com.github.retrooper.packetevents.protocol.world.WorldBlockPosition;
 import com.github.retrooper.packetevents.protocol.world.painting.PaintingVariant;
+import com.github.retrooper.packetevents.protocol.world.states.WrappedBlockState;
 import com.github.retrooper.packetevents.resources.ResourceLocation;
 import com.github.retrooper.packetevents.util.Quaternion4f;
 import com.github.retrooper.packetevents.util.Vector3f;
@@ -128,8 +129,24 @@ public final class EntityDataTypes {
             (PacketWrapper<?> wrapper, Optional<UUID> value) ->
                     wrapper.writeOptional(value.orElse(null), PacketWrapper::writeUUID));
 
+    public static final EntityDataType<WrappedBlockState> TYPED_BLOCK_STATE = define("block_state",
+            WrappedBlockState::read, WrappedBlockState::write);
+
     public static final EntityDataType<Integer> BLOCK_STATE = define("block_state",
             readIntDeserializer(), writeIntSerializer());
+
+    public static final EntityDataType<Optional<WrappedBlockState>> TYPED_OPTIONAL_BLOCK_STATE = define("optional_block_state",
+            wrapper -> {
+                int id = wrapper.readVarInt();
+                return id == 0 ? Optional.empty() : Optional.of(WrappedBlockState.getByGlobalId(wrapper.getServerVersion().toClientVersion(), id));
+            },
+            (wrapper, value) -> {
+                if (value.isPresent()) {
+                    WrappedBlockState.write(wrapper, value.get());
+                } else {
+                    wrapper.writeVarInt(0);
+                }
+            });
 
     public static final EntityDataType<Integer> OPTIONAL_BLOCK_STATE = define("optional_block_state", readIntDeserializer(), writeIntSerializer());
 

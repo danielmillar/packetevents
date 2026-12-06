@@ -51,7 +51,7 @@ public final class ItemStackSerialization {
         ItemType item = wrapper.readMappedEntity(ItemTypes.getRegistry());
         int count = wrapper.readVarInt();
         PatchableComponentMap components = PatchableComponentMap.read(wrapper, item, false);
-        ItemStack ret = ItemStack.builder().type(item).amount(count).components(components).build();
+        ItemStack ret = ItemStack.builder().type(item).amount(count).components(components).wrapper(wrapper).build();
         if (ret.isEmpty()) {
             throw new IllegalStateException("Can't read empty item stack template: " + ret);
         }

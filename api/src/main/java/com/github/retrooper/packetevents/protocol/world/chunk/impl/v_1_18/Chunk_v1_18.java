@@ -146,8 +146,25 @@ public class Chunk_v1_18 implements BaseChunk {
     }
 
     public static void write(PacketWrapper<?> wrapper, Chunk_v1_18 section) {
+        ClientVersion wireVersion = wrapper.getServerVersion().toClientVersion();
         boolean hasFluidCount = wrapper.getServerVersion().isNewerThanOrEquals(ServerVersion.V_26_1);
-        write(new NetStreamOutputWrapper(wrapper), section, false, hasFluidCount);
+        Chunk_v1_18 toWrite = section;
+        if (section.version != wireVersion && section.blockCount > 0) {
+            Chunk_v1_18 remapped = new Chunk_v1_18(wireVersion, 0, 0, DataPalette.createForChunk(), section.biomeData);
+            for (int y = 0; y < 16; y++) {
+                for (int z = 0; z < 16; z++) {
+                    for (int x = 0; x < 16; x++) {
+                        int oldId = section.chunkData.get(x, y, z);
+                        if (oldId != 0) {
+                            WrappedBlockState state = WrappedBlockState.getByGlobalId(section.version, oldId, false);
+                            remapped.set(x, y, z, state);
+                        }
+                    }
+                }
+            }
+            toWrite = remapped;
+        }
+        write(new NetStreamOutputWrapper(wrapper), toWrite, false, hasFluidCount);
     }
 
     /**
@@ -186,10 +203,13 @@ public class Chunk_v1_18 implements BaseChunk {
 
     @Override
     public void set(int x, int y, int z, WrappedBlockState state) {
-        int curr = this.chunkData.getAndSet(x, y, z, state.getGlobalId());
+        int targetId = state.getGlobalId(this.version);
+        if (targetId == -1) {
+            targetId = state.getGlobalId();
+        }
+        int curr = this.chunkData.getAndSet(x, y, z, targetId);
         WrappedBlockState currState = WrappedBlockState.getByGlobalId(this.version, curr, false);
 
-        // track block count
         if (currState.getType().isAir()) {
             if (!state.getType().isAir()) {
                 this.blockCount++;
@@ -197,15 +217,12 @@ public class Chunk_v1_18 implements BaseChunk {
         } else if (state.getType().isAir()) {
             this.blockCount--;
         }
-        if (this.version.isNewerThanOrEquals(ClientVersion.V_26_1)) {
-            // track fluid count
-            if (!currState.isFluid()) {
-                if (state.isFluid()) {
-                    this.fluidCount++;
-                }
-            } else if (!state.isFluid()) {
-                this.fluidCount--;
+        if (!currState.isFluid()) {
+            if (state.isFluid()) {
+                this.fluidCount++;
             }
+        } else if (!state.isFluid()) {
+            this.fluidCount--;
         }
     }
 

@@ -30,7 +30,7 @@ import org.jspecify.annotations.NullMarked;
 import java.util.Objects;
 
 @NullMarked
-public class ParticleItemStackData extends ParticleData implements LegacyConvertible {
+public class ParticleItemStackData extends ParticleData {
 
     private static final NbtCodec<ItemStack> PRE_26_1_ITEM_CODEC = ItemStackCodec.CODEC
             .withAlternative(ItemStackCodec.INLINE_CODEC);
@@ -73,11 +73,6 @@ public class ParticleItemStackData extends ParticleData implements LegacyConvert
     @Override
     public boolean isEmpty() {
         return false;
-    }
-
-    @Override
-    public LegacyParticleData toLegacy(ClientVersion version) {
-        return LegacyParticleData.ofTwo(itemStack.getType().getId(version), itemStack.getLegacyData());
     }
 
     @Override

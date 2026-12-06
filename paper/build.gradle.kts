@@ -16,6 +16,9 @@ repositories {
 dependencies {
     compileOnly(libs.netty)
     compileOnly(libs.bundles.adventure)
+    compileShadowOnly("net.kyori:adventure-nbt:5.0.1") {
+        isTransitive = false
+    }
     compileShadowOnly(libs.bstats.bukkit)
     shadow(project(":api", "shadow"))
     shadow(project(":netty-common"))
@@ -36,6 +39,12 @@ tasks {
         // Paper doesn't need to map spigot -> mojang since we support both
         manifest {
             attributes["paperweight-mappings-namespace"] = "mojang"
+        }
+        dependencies {
+            exclude(dependency("net.kyori:adventure-api:.*"))
+            exclude(dependency("net.kyori:adventure-key:.*"))
+            exclude(dependency("net.kyori:examination-api:.*"))
+            exclude(dependency("net.kyori:examination-string:.*"))
         }
     }
 

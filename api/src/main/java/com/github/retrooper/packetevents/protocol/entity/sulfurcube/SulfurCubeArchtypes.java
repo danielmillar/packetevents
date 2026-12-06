@@ -5,10 +5,10 @@ import com.github.retrooper.packetevents.protocol.attribute.AttributeEntry;
 import com.github.retrooper.packetevents.protocol.attribute.AttributeModifier;
 import com.github.retrooper.packetevents.protocol.attribute.AttributeOperation;
 import com.github.retrooper.packetevents.protocol.attribute.Attributes;
+import com.github.retrooper.packetevents.protocol.mapper.MappedEntitySet;
 import com.github.retrooper.packetevents.protocol.sound.Sounds;
 import com.github.retrooper.packetevents.protocol.valueproviders.floats.ConstantFloat;
 import com.github.retrooper.packetevents.protocol.world.damagetype.DamageTypes;
-import com.github.retrooper.packetevents.protocol.world.states.defaulttags.ItemTags;
 import com.github.retrooper.packetevents.resources.ResourceLocation;
 import com.github.retrooper.packetevents.util.mappings.VersionedRegistry;
 import net.kyori.adventure.util.Ticks;
@@ -54,75 +54,75 @@ public final class SulfurCubeArchtypes {
     }
 
     public static final SulfurCubeArchtype BOUNCY = REGISTRY.defineWithBuilder("bouncy", sulfurCubeArchtypeBuilder()
-            .setItems(ItemTags.SULFUR_CUBE_ARCHETYPE_BOUNCY)
+            .setItems(new MappedEntitySet<>(ResourceLocation.minecraft("sulfur_cube_archetype/bouncy")))
             .setAttributeModifiers(createAttributes("bouncy", 2f, 0.9f, 0.3f, 0.01f))
             .setBuoyant(true)
             .setKnockbackModifiers(new SulfurCubeKnockbackModifiers(0.4125f, 0.105f))
             .setSoundSettings(new SulfurCubeSoundSettings(Sounds.ENTITY_SULFUR_CUBE_BOUNCY_HIT, Sounds.ENTITY_SULFUR_CUBE_BOUNCY_PUSH, 0.3f, 0.7f)));
     public static final SulfurCubeArchtype EXPLOSIVE = REGISTRY.defineWithBuilder("explosive", sulfurCubeArchtypeBuilder()
-            .setItems(ItemTags.SULFUR_CUBE_ARCHETYPE_EXPLOSIVE)
+            .setItems(new MappedEntitySet<>(ResourceLocation.minecraft("sulfur_cube_archetype/explosive")))
             .setAttributeModifiers(createAttributes("explosive", 1f, 0.5f, 0.3f, 0.3f))
             .setBuoyant(true)
             .setExplosion(new SulfurCubeExplosionData(3, false, Ticks.TICKS_PER_SECOND * 6))
             .setKnockbackModifiers(new SulfurCubeKnockbackModifiers(0.4125f, 0.09f))
             .setSoundSettings(new SulfurCubeSoundSettings(Sounds.ENTITY_SULFUR_CUBE_EXPLOSIVE_HIT, Sounds.ENTITY_SULFUR_CUBE_EXPLOSIVE_PUSH, 0.1f, 0.7f)));
     public static final SulfurCubeArchtype FAST_FLAT = REGISTRY.defineWithBuilder("fast_flat", sulfurCubeArchtypeBuilder()
-            .setItems(ItemTags.SULFUR_CUBE_ARCHETYPE_FAST_FLAT)
+            .setItems(new MappedEntitySet<>(ResourceLocation.minecraft("sulfur_cube_archetype/fast_flat")))
             .setAttributeModifiers(createAttributes("fast_flat", 1f, 0.5f, 0.2f, 0.01f))
             .setBuoyant(false)
             .setKnockbackModifiers(new SulfurCubeKnockbackModifiers(0.9125f, 0.09f))
             .setSoundSettings(new SulfurCubeSoundSettings(Sounds.ENTITY_SULFUR_CUBE_FAST_FLAT_HIT, Sounds.ENTITY_SULFUR_CUBE_FAST_FLAT_PUSH, 0.03f, 0.9f)));
     public static final SulfurCubeArchtype FAST_SLIDING = REGISTRY.defineWithBuilder("fast_sliding", sulfurCubeArchtypeBuilder()
-            .setItems(ItemTags.SULFUR_CUBE_ARCHETYPE_FAST_SLIDING)
+            .setItems(new MappedEntitySet<>(ResourceLocation.minecraft("sulfur_cube_archetype/fast_sliding")))
             .setAttributeModifiers(createAttributes("fast_sliding", -0.5f, 0.1f, 0.05f, 0.01f))
             .setBuoyant(false)
             .setKnockbackModifiers(new SulfurCubeKnockbackModifiers(0.6625f, 0.09f))
             .setSoundSettings(new SulfurCubeSoundSettings(Sounds.ENTITY_SULFUR_CUBE_FAST_SLIDING_HIT, Sounds.ENTITY_SULFUR_CUBE_FAST_SLIDING_PUSH, 0.05f, 1f)));
     public static final SulfurCubeArchtype HIGH_RESISTANCE = REGISTRY.defineWithBuilder("high_resistance", sulfurCubeArchtypeBuilder()
-            .setItems(ItemTags.SULFUR_CUBE_ARCHETYPE_HIGH_RESISTANCE)
+            .setItems(new MappedEntitySet<>(ResourceLocation.minecraft("sulfur_cube_archetype/high_resistance")))
             .setAttributeModifiers(createAttributes("high_resistance", -0.7f, 0.2f, 1f, 0.01f))
             .setBuoyant(false)
             .setKnockbackModifiers(new SulfurCubeKnockbackModifiers(0.4125f, 0.09f))
             .setSoundSettings(new SulfurCubeSoundSettings(Sounds.ENTITY_SULFUR_CUBE_HIGH_RESISTANCE_HIT, Sounds.ENTITY_SULFUR_CUBE_HIGH_RESISTANCE_PUSH, 0.03f, 0.7f)));
     public static final SulfurCubeArchtype HOT = REGISTRY.defineWithBuilder("hot", sulfurCubeArchtypeBuilder()
-            .setItems(ItemTags.SULFUR_CUBE_ARCHETYPE_HOT)
+            .setItems(new MappedEntitySet<>(ResourceLocation.minecraft("sulfur_cube_archetype/hot")))
             .setAttributeModifiers(createAttributes("hot", 1f, 0.5f, 0.3f, 0.1f))
             .setBuoyant(true)
             .setContactDamage(new SulfurCubeContactDamage(DamageTypes.SULFUR_CUBE_HOT, new ConstantFloat(1f), false))
             .setKnockbackModifiers(new SulfurCubeKnockbackModifiers(0.4125f, 0.09f))
             .setSoundSettings(new SulfurCubeSoundSettings(Sounds.ENTITY_SULFUR_CUBE_HOT_HIT, Sounds.ENTITY_SULFUR_CUBE_HOT_PUSH, 0.2f, 0.7f)));
     public static final SulfurCubeArchtype LIGHT = REGISTRY.defineWithBuilder("light", sulfurCubeArchtypeBuilder()
-            .setItems(ItemTags.SULFUR_CUBE_ARCHETYPE_LIGHT)
+            .setItems(new MappedEntitySet<>(ResourceLocation.minecraft("sulfur_cube_archetype/light")))
             .setAttributeModifiers(createAttributes("light", 1f, 1f, 0.3f, 1.8f))
             .setBuoyant(true)
             .setKnockbackModifiers(new SulfurCubeKnockbackModifiers(0.4125f, 0.18f))
             .setSoundSettings(new SulfurCubeSoundSettings(Sounds.ENTITY_SULFUR_CUBE_LIGHT_HIT, Sounds.ENTITY_SULFUR_CUBE_LIGHT_PUSH, 0.2f, 0.7f)));
     public static final SulfurCubeArchtype REGULAR = REGISTRY.defineWithBuilder("regular", sulfurCubeArchtypeBuilder()
-            .setItems(ItemTags.SULFUR_CUBE_ARCHETYPE_REGULAR)
+            .setItems(new MappedEntitySet<>(ResourceLocation.minecraft("sulfur_cube_archetype/regular")))
             .setAttributeModifiers(createAttributes("regular", 1f, 0.5f, 0.3f, 0.1f))
             .setBuoyant(true)
             .setKnockbackModifiers(new SulfurCubeKnockbackModifiers(0.4125f, 0.09f))
             .setSoundSettings(new SulfurCubeSoundSettings(Sounds.ENTITY_SULFUR_CUBE_REGULAR_HIT, Sounds.ENTITY_SULFUR_CUBE_REGULAR_PUSH, 0.2f, 0.5f)));
     public static final SulfurCubeArchtype SLOW_BOUNCY = REGISTRY.defineWithBuilder("slow_bouncy", sulfurCubeArchtypeBuilder()
-            .setItems(ItemTags.SULFUR_CUBE_ARCHETYPE_SLOW_BOUNCY)
+            .setItems(new MappedEntitySet<>(ResourceLocation.minecraft("sulfur_cube_archetype/slow_bouncy")))
             .setAttributeModifiers(createAttributes("slow_bouncy", -0.4f, 0.6f, 0.3f, 0.05f))
             .setBuoyant(false)
             .setKnockbackModifiers(new SulfurCubeKnockbackModifiers(0.4125f, 0.24f))
             .setSoundSettings(new SulfurCubeSoundSettings(Sounds.ENTITY_SULFUR_CUBE_SLOW_BOUNCY_HIT, Sounds.ENTITY_SULFUR_CUBE_SLOW_BOUNCY_PUSH, 0.05f, 0.5f)));
     public static final SulfurCubeArchtype SLOW_FLAT = REGISTRY.defineWithBuilder("slow_flat", sulfurCubeArchtypeBuilder()
-            .setItems(ItemTags.SULFUR_CUBE_ARCHETYPE_SLOW_FLAT)
+            .setItems(new MappedEntitySet<>(ResourceLocation.minecraft("sulfur_cube_archetype/slow_flat")))
             .setAttributeModifiers(createAttributes("slow_flat", -0.5f, 0.4f, 0.4f, 0.1f))
             .setBuoyant(false)
             .setKnockbackModifiers(new SulfurCubeKnockbackModifiers(0.4125f, 0.105f))
             .setSoundSettings(new SulfurCubeSoundSettings(Sounds.ENTITY_SULFUR_CUBE_SLOW_FLAT_HIT, Sounds.ENTITY_SULFUR_CUBE_SLOW_FLAT_PUSH, 0.03f, 0.9f)));
     public static final SulfurCubeArchtype SLOW_SLIDING = REGISTRY.defineWithBuilder("slow_sliding", sulfurCubeArchtypeBuilder()
-            .setItems(ItemTags.SULFUR_CUBE_ARCHETYPE_SLOW_SLIDING)
+            .setItems(new MappedEntitySet<>(ResourceLocation.minecraft("sulfur_cube_archetype/slow_sliding")))
             .setAttributeModifiers(createAttributes("slow_sliding", -0.8f, 0.1f, 0.05f, 0.01f))
             .setBuoyant(false)
             .setKnockbackModifiers(new SulfurCubeKnockbackModifiers(0.4125f, 0.09f))
             .setSoundSettings(new SulfurCubeSoundSettings(Sounds.ENTITY_SULFUR_CUBE_SLOW_SLIDING_HIT, Sounds.ENTITY_SULFUR_CUBE_SLOW_SLIDING_PUSH, 0.02f, 1f)));
     public static final SulfurCubeArchtype STICKY = REGISTRY.defineWithBuilder("sticky", sulfurCubeArchtypeBuilder()
-            .setItems(ItemTags.SULFUR_CUBE_ARCHETYPE_STICKY)
+            .setItems(new MappedEntitySet<>(ResourceLocation.minecraft("sulfur_cube_archetype/sticky")))
             .setAttributeModifiers(createAttributes("sticky", 2f, 0f, 2f, 0.01f))
             .setBuoyant(false)
             .setKnockbackModifiers(new SulfurCubeKnockbackModifiers(0.4125f, 0.09f))

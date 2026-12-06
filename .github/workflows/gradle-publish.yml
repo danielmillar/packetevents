@@ -34,11 +34,11 @@ jobs:
           name: api-build
           path: build/libs/packetevents-api-*.jar
 
-      - name: Upload build artifacts spigot
+      - name: Upload build artifacts paper
         uses: actions/upload-artifact@v7
         with:
-          name: spigot-build
-          path: build/libs/packetevents-spigot-*.jar
+          name: paper-build
+          path: build/libs/packetevents-paper-*.jar
 
       - name: Upload build artifacts netty-common
         uses: actions/upload-artifact@v7

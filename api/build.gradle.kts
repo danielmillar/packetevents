@@ -48,7 +48,7 @@ dependencies {
     testImplementation(testlibs.bundles.junit)
     testImplementation(libs.netty)
     testImplementation(libs.classgraph)
-    testImplementation(project(":spigot"))
+    testImplementation(project(":paper"))
     testImplementation("org.junit.jupiter:junit-jupiter-api:5.11.2")
     testImplementation("org.junit.jupiter:junit-jupiter-params:5.11.2")
 }
@@ -69,10 +69,6 @@ mappingCompression {
 }
 
 tasks {
-    assemble {
-        setDependsOn(dependsOn.filterNot { it == "shadowNoAdventure" })
-    }
-
     javadoc {
         val options = options as StandardJavadocDocletOptions
         options.use(true)

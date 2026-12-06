@@ -25,7 +25,7 @@ import java.util.List;
 public final class SulfurCubeArchtypeBuilder implements MappedEntityBuilder<SulfurCubeArchtype> {
 
     private static final MappedEntitySet<ItemType> REGULAR_ITEMS = new MappedEntitySet<>(
-            new ResourceLocation(ItemTags.SULFUR_CUBE_ARCHETYPE_REGULAR.getName()));
+            ResourceLocation.minecraft("sulfur_cube_archetype/regular"));
     private static final SulfurCubeKnockbackModifiers REGULAR_KNOCKBACK_MODIFIERS =
             new SulfurCubeKnockbackModifiers(0.4125f, 0.09f);
     private static final SulfurCubeSoundSettings REGULAR_SOUND_SETTINGS = new SulfurCubeSoundSettings(

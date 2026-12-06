@@ -1,0 +1,1703 @@
+{
+  "mc_release": "26.3",
+  "total_vanilla_packets": 260,
+  "generated_count": 212,
+  "packets": [
+    {
+      "phase": "configuration",
+      "direction": "clientbound",
+      "name": "minecraft:cookie_request",
+      "id": 0,
+      "owner": "net.minecraft.network.protocol.cookie.ClientboundCookieRequestPacket",
+      "hex": "0e6d696e6563726166743a74657374"
+    },
+    {
+      "phase": "configuration",
+      "direction": "clientbound",
+      "name": "minecraft:disconnect",
+      "id": 2,
+      "owner": "net.minecraft.network.protocol.common.ClientboundDisconnectPacket",
+      "hex": "08000568656c6c6f"
+    },
+    {
+      "phase": "configuration",
+      "direction": "clientbound",
+      "name": "minecraft:finish_configuration",
+      "id": 3,
+      "owner": "net.minecraft.network.protocol.configuration.ClientboundFinishConfigurationPacket",
+      "hex": ""
+    },
+    {
+      "phase": "configuration",
+      "direction": "clientbound",
+      "name": "minecraft:keep_alive",
+      "id": 4,
+      "owner": "net.minecraft.network.protocol.common.ClientboundKeepAlivePacket",
+      "hex": "0000000000000004"
+    },
+    {
+      "phase": "configuration",
+      "direction": "clientbound",
+      "name": "minecraft:ping",
+      "id": 5,
+      "owner": "net.minecraft.network.protocol.common.ClientboundPingPacket",
+      "hex": "00000003"
+    },
+    {
+      "phase": "configuration",
+      "direction": "clientbound",
+      "name": "minecraft:reset_chat",
+      "id": 6,
+      "owner": "net.minecraft.network.protocol.configuration.ClientboundResetChatPacket",
+      "hex": ""
+    },
+    {
+      "phase": "configuration",
+      "direction": "clientbound",
+      "name": "minecraft:registry_data",
+      "id": 7,
+      "owner": "net.minecraft.network.protocol.configuration.ClientboundRegistryDataPacket",
+      "hex": "136d696e6563726166743a6f766572776f726c6400"
+    },
+    {
+      "phase": "configuration",
+      "direction": "clientbound",
+      "name": "minecraft:resource_pack_pop",
+      "id": 8,
+      "owner": "net.minecraft.network.protocol.common.ClientboundResourcePackPopPacket",
+      "hex": "00"
+    },
+    {
+      "phase": "configuration",
+      "direction": "clientbound",
+      "name": "minecraft:resource_pack_push",
+      "id": 9,
+      "owner": "net.minecraft.network.protocol.common.ClientboundResourcePackPushPacket",
+      "hex": "01020304050607081112131415161718047465737404746573740100"
+    },
+    {
+      "phase": "configuration",
+      "direction": "clientbound",
+      "name": "minecraft:post_effects",
+      "id": 10,
+      "owner": "net.minecraft.network.protocol.common.ClientboundPostEffectsPacket",
+      "hex": "00"
+    },
+    {
+      "phase": "configuration",
+      "direction": "clientbound",
+      "name": "minecraft:store_cookie",
+      "id": 11,
+      "owner": "net.minecraft.network.protocol.common.ClientboundStoreCookiePacket",
+      "hex": "0e6d696e6563726166743a74657374020102"
+    },
+    {
+      "phase": "configuration",
+      "direction": "clientbound",
+      "name": "minecraft:transfer",
+      "id": 12,
+      "owner": "net.minecraft.network.protocol.common.ClientboundTransferPacket",
+      "hex": "047465737403"
+    },
+    {
+      "phase": "configuration",
+      "direction": "clientbound",
+      "name": "minecraft:update_enabled_features",
+      "id": 13,
+      "owner": "net.minecraft.network.protocol.configuration.ClientboundUpdateEnabledFeaturesPacket",
+      "hex": "00"
+    },
+    {
+      "phase": "configuration",
+      "direction": "clientbound",
+      "name": "minecraft:update_tags",
+      "id": 14,
+      "owner": "net.minecraft.network.protocol.common.ClientboundUpdateTagsPacket",
+      "hex": "00"
+    },
+    {
+      "phase": "configuration",
+      "direction": "clientbound",
+      "name": "minecraft:select_known_packs",
+      "id": 15,
+      "owner": "net.minecraft.network.protocol.configuration.ClientboundSelectKnownPacks",
+      "hex": "00"
+    },
+    {
+      "phase": "configuration",
+      "direction": "clientbound",
+      "name": "minecraft:custom_report_details",
+      "id": 16,
+      "owner": "net.minecraft.network.protocol.common.ClientboundCustomReportDetailsPacket",
+      "hex": "00"
+    },
+    {
+      "phase": "configuration",
+      "direction": "clientbound",
+      "name": "minecraft:server_links",
+      "id": 17,
+      "owner": "net.minecraft.network.protocol.common.ClientboundServerLinksPacket",
+      "hex": "00"
+    },
+    {
+      "phase": "configuration",
+      "direction": "clientbound",
+      "name": "minecraft:clear_dialog",
+      "id": 18,
+      "owner": "net.minecraft.network.protocol.common.ClientboundClearDialogPacket",
+      "hex": ""
+    },
+    {
+      "phase": "configuration",
+      "direction": "clientbound",
+      "name": "minecraft:code_of_conduct",
+      "id": 20,
+      "owner": "net.minecraft.network.protocol.configuration.ClientboundCodeOfConductPacket",
+      "hex": "0474657374"
+    },
+    {
+      "phase": "configuration",
+      "direction": "serverbound",
+      "name": "minecraft:client_information",
+      "id": 0,
+      "owner": "net.minecraft.network.protocol.common.ServerboundClientInformationPacket",
+      "hex": "04746573740300010300010100"
+    },
+    {
+      "phase": "configuration",
+      "direction": "serverbound",
+      "name": "minecraft:cookie_response",
+      "id": 1,
+      "owner": "net.minecraft.network.protocol.cookie.ServerboundCookieResponsePacket",
+      "hex": "0e6d696e6563726166743a7465737401020102"
+    },
+    {
+      "phase": "configuration",
+      "direction": "serverbound",
+      "name": "minecraft:finish_configuration",
+      "id": 3,
+      "owner": "net.minecraft.network.protocol.configuration.ServerboundFinishConfigurationPacket",
+      "hex": ""
+    },
+    {
+      "phase": "configuration",
+      "direction": "serverbound",
+      "name": "minecraft:keep_alive",
+      "id": 4,
+      "owner": "net.minecraft.network.protocol.common.ServerboundKeepAlivePacket",
+      "hex": "0000000000000004"
+    },
+    {
+      "phase": "configuration",
+      "direction": "serverbound",
+      "name": "minecraft:pong",
+      "id": 5,
+      "owner": "net.minecraft.network.protocol.common.ServerboundPongPacket",
+      "hex": "00000003"
+    },
+    {
+      "phase": "configuration",
+      "direction": "serverbound",
+      "name": "minecraft:resource_pack",
+      "id": 6,
+      "owner": "net.minecraft.network.protocol.common.ServerboundResourcePackPacket",
+      "hex": "0102030405060708111213141516171800"
+    },
+    {
+      "phase": "configuration",
+      "direction": "serverbound",
+      "name": "minecraft:select_known_packs",
+      "id": 7,
+      "owner": "net.minecraft.network.protocol.configuration.ServerboundSelectKnownPacks",
+      "hex": "00"
+    },
+    {
+      "phase": "configuration",
+      "direction": "serverbound",
+      "name": "minecraft:custom_click_action",
+      "id": 8,
+      "owner": "net.minecraft.network.protocol.common.ServerboundCustomClickActionPacket",
+      "hex": "0e6d696e6563726166743a746573740100"
+    },
+    {
+      "phase": "configuration",
+      "direction": "serverbound",
+      "name": "minecraft:accept_code_of_conduct",
+      "id": 9,
+      "owner": "net.minecraft.network.protocol.configuration.ServerboundAcceptCodeOfConductPacket",
+      "hex": ""
+    },
+    {
+      "phase": "handshake",
+      "direction": "serverbound",
+      "name": "minecraft:intention",
+      "id": 0,
+      "owner": "net.minecraft.network.protocol.handshake.ClientIntentionPacket",
+      "hex": "030474657374000301"
+    },
+    {
+      "phase": "login",
+      "direction": "clientbound",
+      "name": "minecraft:login_disconnect",
+      "id": 0,
+      "owner": "net.minecraft.network.protocol.login.ClientboundLoginDisconnectPacket",
+      "hex": "072268656c6c6f22"
+    },
+    {
+      "phase": "login",
+      "direction": "clientbound",
+      "name": "minecraft:hello",
+      "id": 1,
+      "owner": "net.minecraft.network.protocol.login.ClientboundHelloPacket",
+      "hex": "047465737402010202010201"
+    },
+    {
+      "phase": "login",
+      "direction": "clientbound",
+      "name": "minecraft:login_finished",
+      "id": 2,
+      "owner": "net.minecraft.network.protocol.login.ClientboundLoginFinishedPacket",
+      "hex": "01020304050607081112131415161718065465737465720001020304050607081112131415161718"
+    },
+    {
+      "phase": "login",
+      "direction": "clientbound",
+      "name": "minecraft:login_compression",
+      "id": 3,
+      "owner": "net.minecraft.network.protocol.login.ClientboundLoginCompressionPacket",
+      "hex": "03"
+    },
+    {
+      "phase": "login",
+      "direction": "clientbound",
+      "name": "minecraft:cookie_request",
+      "id": 5,
+      "owner": "net.minecraft.network.protocol.cookie.ClientboundCookieRequestPacket",
+      "hex": "0e6d696e6563726166743a74657374"
+    },
+    {
+      "phase": "login",
+      "direction": "serverbound",
+      "name": "minecraft:hello",
+      "id": 0,
+      "owner": "net.minecraft.network.protocol.login.ServerboundHelloPacket",
+      "hex": "047465737401020304050607081112131415161718"
+    },
+    {
+      "phase": "login",
+      "direction": "serverbound",
+      "name": "minecraft:custom_query_answer",
+      "id": 2,
+      "owner": "net.minecraft.network.protocol.login.ServerboundCustomQueryAnswerPacket",
+      "hex": "0300"
+    },
+    {
+      "phase": "login",
+      "direction": "serverbound",
+      "name": "minecraft:login_acknowledged",
+      "id": 3,
+      "owner": "net.minecraft.network.protocol.login.ServerboundLoginAcknowledgedPacket",
+      "hex": ""
+    },
+    {
+      "phase": "login",
+      "direction": "serverbound",
+      "name": "minecraft:cookie_response",
+      "id": 4,
+      "owner": "net.minecraft.network.protocol.cookie.ServerboundCookieResponsePacket",
+      "hex": "0e6d696e6563726166743a7465737401020102"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:bundle_delimiter",
+      "id": 0,
+      "owner": "net.minecraft.network.protocol.game.ClientboundBundleDelimiterPacket",
+      "hex": ""
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:block_changed_ack",
+      "id": 4,
+      "owner": "net.minecraft.network.protocol.game.ClientboundBlockChangedAckPacket",
+      "hex": "03"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:block_destruction",
+      "id": 5,
+      "owner": "net.minecraft.network.protocol.game.ClientboundBlockDestructionPacket",
+      "hex": "030000017fffffd00a03"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:change_difficulty",
+      "id": 10,
+      "owner": "net.minecraft.network.protocol.game.ClientboundChangeDifficultyPacket",
+      "hex": "0001"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:chunk_batch_finished",
+      "id": 11,
+      "owner": "net.minecraft.network.protocol.game.ClientboundChunkBatchFinishedPacket",
+      "hex": "03"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:chunk_batch_start",
+      "id": 12,
+      "owner": "net.minecraft.network.protocol.game.ClientboundChunkBatchStartPacket",
+      "hex": ""
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:chunks_biomes",
+      "id": 13,
+      "owner": "net.minecraft.network.protocol.game.ClientboundChunksBiomesPacket",
+      "hex": "00"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:clear_titles",
+      "id": 14,
+      "owner": "net.minecraft.network.protocol.game.ClientboundClearTitlesPacket",
+      "hex": "01"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:command_suggestions",
+      "id": 15,
+      "owner": "net.minecraft.network.protocol.game.ClientboundCommandSuggestionsPacket",
+      "hex": "03030000"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:commands",
+      "id": 16,
+      "owner": "net.minecraft.network.protocol.game.ClientboundCommandsPacket",
+      "hex": "0003"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:container_close",
+      "id": 17,
+      "owner": "net.minecraft.network.protocol.game.ClientboundContainerClosePacket",
+      "hex": "03"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:container_set_content",
+      "id": 18,
+      "owner": "net.minecraft.network.protocol.game.ClientboundContainerSetContentPacket",
+      "hex": "03030000"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:container_set_data",
+      "id": 19,
+      "owner": "net.minecraft.network.protocol.game.ClientboundContainerSetDataPacket",
+      "hex": "0300030003"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:container_set_slot",
+      "id": 20,
+      "owner": "net.minecraft.network.protocol.game.ClientboundContainerSetSlotPacket",
+      "hex": "0303000300"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:cookie_request",
+      "id": 21,
+      "owner": "net.minecraft.network.protocol.cookie.ClientboundCookieRequestPacket",
+      "hex": "0e6d696e6563726166743a74657374"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:cooldown",
+      "id": 22,
+      "owner": "net.minecraft.network.protocol.game.ClientboundCooldownPacket",
+      "hex": "0e6d696e6563726166743a7465737403"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:custom_chat_completions",
+      "id": 23,
+      "owner": "net.minecraft.network.protocol.game.ClientboundCustomChatCompletionsPacket",
+      "hex": "0000"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:debug_sample",
+      "id": 30,
+      "owner": "net.minecraft.network.protocol.game.ClientboundDebugSamplePacket",
+      "hex": "020000000000000001000000000000000200"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:delete_chat",
+      "id": 31,
+      "owner": "net.minecraft.network.protocol.game.ClientboundDeleteChatPacket",
+      "hex": "04"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:disconnect",
+      "id": 32,
+      "owner": "net.minecraft.network.protocol.common.ClientboundDisconnectPacket",
+      "hex": "08000568656c6c6f"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:explode",
+      "id": 36,
+      "owner": "net.minecraft.network.protocol.game.ClientboundExplodePacket",
+      "hex": "3ff80000000000004050000000000000c0040000000000003f000000000000030027010001"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:forget_level_chunk",
+      "id": 38,
+      "owner": "net.minecraft.network.protocol.game.ClientboundForgetLevelChunkPacket",
+      "hex": "fffffffd00000002"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:game_event",
+      "id": 39,
+      "owner": "net.minecraft.network.protocol.game.ClientboundGameEventPacket",
+      "hex": "033f000000"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:game_rule_values",
+      "id": 40,
+      "owner": "net.minecraft.network.protocol.game.ClientboundGameRuleValuesPacket",
+      "hex": "00"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:game_test_highlight_pos",
+      "id": 41,
+      "owner": "net.minecraft.network.protocol.game.ClientboundGameTestHighlightPosPacket",
+      "hex": "0000017fffffd00a0000017fffffd00a"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:mount_screen_open",
+      "id": 42,
+      "owner": "net.minecraft.network.protocol.game.ClientboundMountScreenOpenPacket",
+      "hex": "030300000003"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:hurt_animation",
+      "id": 43,
+      "owner": "net.minecraft.network.protocol.game.ClientboundHurtAnimationPacket",
+      "hex": "033f000000"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:initialize_border",
+      "id": 44,
+      "owner": "net.minecraft.network.protocol.game.ClientboundInitializeBorderPacket",
+      "hex": "00000000000000000000000000000000418c9c3700000000418c9c370000000000f086a70e050f"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:keep_alive",
+      "id": 45,
+      "owner": "net.minecraft.network.protocol.common.ClientboundKeepAlivePacket",
+      "hex": "0000000000000004"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:level_event",
+      "id": 47,
+      "owner": "net.minecraft.network.protocol.game.ClientboundLevelEventPacket",
+      "hex": "000000030000017fffffd00a0000000301"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:level_particles",
+      "id": 48,
+      "owner": "net.minecraft.network.protocol.game.ClientboundLevelParticlesPacket",
+      "hex": "2701014004000000000000400400000000000040040000000000003f0000003f0000003f0000003f0000003f0000003f0000000300"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:light_update",
+      "id": 49,
+      "owner": "net.minecraft.network.protocol.game.ClientboundLightUpdatePacket",
+      "hex": "0303000000000000"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:low_disk_space_warning",
+      "id": 51,
+      "owner": "net.minecraft.network.protocol.game.ClientboundLowDiskSpaceWarningPacket",
+      "hex": ""
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:map_item_data",
+      "id": 52,
+      "owner": "net.minecraft.network.protocol.game.ClientboundMapItemDataPacket",
+      "hex": "030101010003030303020102"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:merchant_offers",
+      "id": 53,
+      "owner": "net.minecraft.network.protocol.game.ClientboundMerchantOffersPacket",
+      "hex": "030003030101"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:move_minecart_along_track",
+      "id": 56,
+      "owner": "net.minecraft.network.protocol.game.ClientboundMoveMinecartPacket",
+      "hex": "0300"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:move_entity_rot",
+      "id": 57,
+      "owner": "net.minecraft.network.protocol.game.ClientboundMoveEntityPacket$Rot",
+      "hex": "03010101"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:open_book",
+      "id": 59,
+      "owner": "net.minecraft.network.protocol.game.ClientboundOpenBookPacket",
+      "hex": "00"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:open_screen",
+      "id": 60,
+      "owner": "net.minecraft.network.protocol.game.ClientboundOpenScreenPacket",
+      "hex": "030008000568656c6c6f"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:open_sign_editor",
+      "id": 61,
+      "owner": "net.minecraft.network.protocol.game.ClientboundOpenSignEditorPacket",
+      "hex": "0000017fffffd00a00"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:ping",
+      "id": 62,
+      "owner": "net.minecraft.network.protocol.common.ClientboundPingPacket",
+      "hex": "00000003"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:pong_response",
+      "id": 63,
+      "owner": "net.minecraft.network.protocol.ping.ClientboundPongResponsePacket",
+      "hex": "0000000000000004"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:player_abilities",
+      "id": 65,
+      "owner": "net.minecraft.network.protocol.game.ClientboundPlayerAbilitiesPacket",
+      "hex": "003d4ccccd3dcccccd"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:player_combat_end",
+      "id": 67,
+      "owner": "net.minecraft.network.protocol.game.ClientboundPlayerCombatEndPacket",
+      "hex": "03"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:player_combat_enter",
+      "id": 68,
+      "owner": "net.minecraft.network.protocol.game.ClientboundPlayerCombatEnterPacket",
+      "hex": ""
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:player_combat_kill",
+      "id": 69,
+      "owner": "net.minecraft.network.protocol.game.ClientboundPlayerCombatKillPacket",
+      "hex": "0308000568656c6c6f"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:player_info_remove",
+      "id": 70,
+      "owner": "net.minecraft.network.protocol.game.ClientboundPlayerInfoRemovePacket",
+      "hex": "00"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:player_info_update",
+      "id": 71,
+      "owner": "net.minecraft.network.protocol.game.ClientboundPlayerInfoUpdatePacket",
+      "hex": "0000"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:player_look_at",
+      "id": 72,
+      "owner": "net.minecraft.network.protocol.game.ClientboundPlayerLookAtPacket",
+      "hex": "0040040000000000004004000000000000400400000000000000"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:player_position",
+      "id": 73,
+      "owner": "net.minecraft.network.protocol.game.ClientboundPlayerPositionPacket",
+      "hex": "033ff80000000000004050000000000000c0040000000000003ff80000000000004050000000000000c0040000000000003f0000003f00000000000000"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:player_rotation",
+      "id": 74,
+      "owner": "net.minecraft.network.protocol.game.ClientboundPlayerRotationPacket",
+      "hex": "3f000000013f00000001"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:recipe_book_add",
+      "id": 75,
+      "owner": "net.minecraft.network.protocol.game.ClientboundRecipeBookAddPacket",
+      "hex": "0001"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:recipe_book_remove",
+      "id": 76,
+      "owner": "net.minecraft.network.protocol.game.ClientboundRecipeBookRemovePacket",
+      "hex": "00"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:recipe_book_settings",
+      "id": 77,
+      "owner": "net.minecraft.network.protocol.game.ClientboundRecipeBookSettingsPacket",
+      "hex": "0000000000000000"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:remove_entities",
+      "id": 78,
+      "owner": "net.minecraft.network.protocol.game.ClientboundRemoveEntitiesPacket",
+      "hex": "020102"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:remove_mob_effect",
+      "id": 79,
+      "owner": "net.minecraft.network.protocol.game.ClientboundRemoveMobEffectPacket",
+      "hex": "0300"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:reset_score",
+      "id": 80,
+      "owner": "net.minecraft.network.protocol.game.ClientboundResetScorePacket",
+      "hex": "0474657374010474657374"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:resource_pack_pop",
+      "id": 81,
+      "owner": "net.minecraft.network.protocol.common.ClientboundResourcePackPopPacket",
+      "hex": "00"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:resource_pack_push",
+      "id": 82,
+      "owner": "net.minecraft.network.protocol.common.ClientboundResourcePackPushPacket",
+      "hex": "01020304050607081112131415161718047465737404746573740100"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:post_effects",
+      "id": 83,
+      "owner": "net.minecraft.network.protocol.common.ClientboundPostEffectsPacket",
+      "hex": "00"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:select_advancements_tab",
+      "id": 87,
+      "owner": "net.minecraft.network.protocol.game.ClientboundSelectAdvancementsTabPacket",
+      "hex": "010e6d696e6563726166743a74657374"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:server_data",
+      "id": 88,
+      "owner": "net.minecraft.network.protocol.game.ClientboundServerDataPacket",
+      "hex": "08000568656c6c6f00"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:set_action_bar_text",
+      "id": 89,
+      "owner": "net.minecraft.network.protocol.game.ClientboundSetActionBarTextPacket",
+      "hex": "08000568656c6c6f"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:set_border_center",
+      "id": 90,
+      "owner": "net.minecraft.network.protocol.game.ClientboundSetBorderCenterPacket",
+      "hex": "00000000000000000000000000000000"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:set_border_lerp_size",
+      "id": 91,
+      "owner": "net.minecraft.network.protocol.game.ClientboundSetBorderLerpSizePacket",
+      "hex": "418c9c3700000000418c9c370000000000"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:set_border_size",
+      "id": 92,
+      "owner": "net.minecraft.network.protocol.game.ClientboundSetBorderSizePacket",
+      "hex": "418c9c3700000000"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:set_border_warning_delay",
+      "id": 93,
+      "owner": "net.minecraft.network.protocol.game.ClientboundSetBorderWarningDelayPacket",
+      "hex": "0f"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:set_border_warning_distance",
+      "id": 94,
+      "owner": "net.minecraft.network.protocol.game.ClientboundSetBorderWarningDistancePacket",
+      "hex": "05"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:set_chunk_cache_center",
+      "id": 96,
+      "owner": "net.minecraft.network.protocol.game.ClientboundSetChunkCacheCenterPacket",
+      "hex": "0303"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:set_chunk_cache_radius",
+      "id": 97,
+      "owner": "net.minecraft.network.protocol.game.ClientboundSetChunkCacheRadiusPacket",
+      "hex": "03"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:set_cursor_item",
+      "id": 98,
+      "owner": "net.minecraft.network.protocol.game.ClientboundSetCursorItemPacket",
+      "hex": "00"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:set_default_spawn_position",
+      "id": 99,
+      "owner": "net.minecraft.network.protocol.game.ClientboundSetDefaultSpawnPositionPacket",
+      "hex": "136d696e6563726166743a6f766572776f726c640000017fffffd00a3f0000003f000000"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:set_display_objective",
+      "id": 100,
+      "owner": "net.minecraft.network.protocol.game.ClientboundSetDisplayObjectivePacket",
+      "hex": "000474657374"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:set_entity_data",
+      "id": 101,
+      "owner": "net.minecraft.network.protocol.game.ClientboundSetEntityDataPacket",
+      "hex": "03ff"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:set_entity_motion",
+      "id": 103,
+      "owner": "net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket",
+      "hex": "03fc0b7afffffa10"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:set_experience",
+      "id": 105,
+      "owner": "net.minecraft.network.protocol.game.ClientboundSetExperiencePacket",
+      "hex": "3f0000000303"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:set_health",
+      "id": 106,
+      "owner": "net.minecraft.network.protocol.game.ClientboundSetHealthPacket",
+      "hex": "3f000000033f000000"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:set_held_slot",
+      "id": 107,
+      "owner": "net.minecraft.network.protocol.game.ClientboundSetHeldSlotPacket",
+      "hex": "03"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:set_objective",
+      "id": 108,
+      "owner": "net.minecraft.network.protocol.game.ClientboundSetObjectivePacket",
+      "hex": "056b696c6c730008000553636f72650000"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:set_player_inventory",
+      "id": 110,
+      "owner": "net.minecraft.network.protocol.game.ClientboundSetPlayerInventoryPacket",
+      "hex": "0300"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:set_player_team",
+      "id": 111,
+      "owner": "net.minecraft.network.protocol.game.ClientboundSetPlayerTeamPacket",
+      "hex": "04746573740300"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:set_score",
+      "id": 112,
+      "owner": "net.minecraft.network.protocol.game.ClientboundSetScorePacket",
+      "hex": "04746573740474657374030000"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:set_simulation_distance",
+      "id": 113,
+      "owner": "net.minecraft.network.protocol.game.ClientboundSetSimulationDistancePacket",
+      "hex": "03"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:set_subtitle_text",
+      "id": 114,
+      "owner": "net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket",
+      "hex": "08000568656c6c6f"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:set_time",
+      "id": 115,
+      "owner": "net.minecraft.network.protocol.game.ClientboundSetTimePacket",
+      "hex": "000000000000000400"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:set_title_text",
+      "id": 116,
+      "owner": "net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket",
+      "hex": "08000568656c6c6f"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:set_titles_animation",
+      "id": 117,
+      "owner": "net.minecraft.network.protocol.game.ClientboundSetTitlesAnimationPacket",
+      "hex": "000000030000000300000003"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:sound",
+      "id": 119,
+      "owner": "net.minecraft.network.protocol.game.ClientboundSoundPacket",
+      "hex": "01000000001400000014000000143f0000003f0000000000000000000004"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:start_configuration",
+      "id": 120,
+      "owner": "net.minecraft.network.protocol.game.ClientboundStartConfigurationPacket",
+      "hex": ""
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:stop_sound",
+      "id": 121,
+      "owner": "net.minecraft.network.protocol.game.ClientboundStopSoundPacket",
+      "hex": "03000e6d696e6563726166743a74657374"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:store_cookie",
+      "id": 122,
+      "owner": "net.minecraft.network.protocol.common.ClientboundStoreCookiePacket",
+      "hex": "0e6d696e6563726166743a74657374020102"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:swing_animation",
+      "id": 123,
+      "owner": "net.minecraft.network.protocol.game.ClientboundSwingAnimationPacket",
+      "hex": "03000003"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:system_chat",
+      "id": 124,
+      "owner": "net.minecraft.network.protocol.game.ClientboundSystemChatPacket",
+      "hex": "08000568656c6c6f01"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:tab_list",
+      "id": 125,
+      "owner": "net.minecraft.network.protocol.game.ClientboundTabListPacket",
+      "hex": "08000568656c6c6f08000568656c6c6f"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:tag_query",
+      "id": 126,
+      "owner": "net.minecraft.network.protocol.game.ClientboundTagQueryPacket",
+      "hex": "030a00"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:take_item_entity",
+      "id": 127,
+      "owner": "net.minecraft.network.protocol.game.ClientboundTakeItemEntityPacket",
+      "hex": "030303"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:teleport_entity",
+      "id": 128,
+      "owner": "net.minecraft.network.protocol.game.ClientboundTeleportEntityPacket",
+      "hex": "033ff80000000000004050000000000000c0040000000000003ff80000000000004050000000000000c0040000000000003f0000003f0000000000000001"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:test_instance_block_status",
+      "id": 129,
+      "owner": "net.minecraft.network.protocol.game.ClientboundTestInstanceBlockStatus",
+      "hex": "08000568656c6c6f00"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:ticking_state",
+      "id": 130,
+      "owner": "net.minecraft.network.protocol.game.ClientboundTickingStatePacket",
+      "hex": "3f00000001"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:ticking_step",
+      "id": 131,
+      "owner": "net.minecraft.network.protocol.game.ClientboundTickingStepPacket",
+      "hex": "03"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:transfer",
+      "id": 132,
+      "owner": "net.minecraft.network.protocol.common.ClientboundTransferPacket",
+      "hex": "047465737403"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:update_advancements",
+      "id": 133,
+      "owner": "net.minecraft.network.protocol.game.ClientboundUpdateAdvancementsPacket",
+      "hex": "0100000001"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:update_attributes",
+      "id": 134,
+      "owner": "net.minecraft.network.protocol.game.ClientboundUpdateAttributesPacket",
+      "hex": "0300"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:update_recipes",
+      "id": 136,
+      "owner": "net.minecraft.network.protocol.game.ClientboundUpdateRecipesPacket",
+      "hex": "0000"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:update_tags",
+      "id": 137,
+      "owner": "net.minecraft.network.protocol.common.ClientboundUpdateTagsPacket",
+      "hex": "00"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:projectile_power",
+      "id": 138,
+      "owner": "net.minecraft.network.protocol.game.ClientboundProjectilePowerPacket",
+      "hex": "034004000000000000"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:custom_report_details",
+      "id": 139,
+      "owner": "net.minecraft.network.protocol.common.ClientboundCustomReportDetailsPacket",
+      "hex": "00"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:server_links",
+      "id": 140,
+      "owner": "net.minecraft.network.protocol.common.ClientboundServerLinksPacket",
+      "hex": "00"
+    },
+    {
+      "phase": "play",
+      "direction": "clientbound",
+      "name": "minecraft:clear_dialog",
+      "id": 142,
+      "owner": "net.minecraft.network.protocol.common.ClientboundClearDialogPacket",
+      "hex": ""
+    },
+    {
+      "phase": "play",
+      "direction": "serverbound",
+      "name": "minecraft:accept_teleportation",
+      "id": 0,
+      "owner": "net.minecraft.network.protocol.game.ServerboundAcceptTeleportationPacket",
+      "hex": "034004000000000000400400000000000040040000000000003f0000003f000000"
+    },
+    {
+      "phase": "play",
+      "direction": "serverbound",
+      "name": "minecraft:attack",
+      "id": 1,
+      "owner": "net.minecraft.network.protocol.game.ServerboundAttackPacket",
+      "hex": "03"
+    },
+    {
+      "phase": "play",
+      "direction": "serverbound",
+      "name": "minecraft:block_entity_tag_query",
+      "id": 2,
+      "owner": "net.minecraft.network.protocol.game.ServerboundBlockEntityTagQueryPacket",
+      "hex": "030000017fffffd00a"
+    },
+    {
+      "phase": "play",
+      "direction": "serverbound",
+      "name": "minecraft:bundle_item_selected",
+      "id": 3,
+      "owner": "net.minecraft.network.protocol.game.ServerboundSelectBundleItemPacket",
+      "hex": "0303"
+    },
+    {
+      "phase": "play",
+      "direction": "serverbound",
+      "name": "minecraft:change_difficulty",
+      "id": 4,
+      "owner": "net.minecraft.network.protocol.game.ServerboundChangeDifficultyPacket",
+      "hex": "00"
+    },
+    {
+      "phase": "play",
+      "direction": "serverbound",
+      "name": "minecraft:change_game_mode",
+      "id": 5,
+      "owner": "net.minecraft.network.protocol.game.ServerboundChangeGameModePacket",
+      "hex": "00"
+    },
+    {
+      "phase": "play",
+      "direction": "serverbound",
+      "name": "minecraft:chat_ack",
+      "id": 6,
+      "owner": "net.minecraft.network.protocol.game.ServerboundChatAckPacket",
+      "hex": "03"
+    },
+    {
+      "phase": "play",
+      "direction": "serverbound",
+      "name": "minecraft:chat_command",
+      "id": 7,
+      "owner": "net.minecraft.network.protocol.game.ServerboundChatCommandPacket",
+      "hex": "0474657374"
+    },
+    {
+      "phase": "play",
+      "direction": "serverbound",
+      "name": "minecraft:chunk_batch_received",
+      "id": 11,
+      "owner": "net.minecraft.network.protocol.game.ServerboundChunkBatchReceivedPacket",
+      "hex": "3f000000"
+    },
+    {
+      "phase": "play",
+      "direction": "serverbound",
+      "name": "minecraft:client_command",
+      "id": 12,
+      "owner": "net.minecraft.network.protocol.game.ServerboundClientCommandPacket",
+      "hex": "00"
+    },
+    {
+      "phase": "play",
+      "direction": "serverbound",
+      "name": "minecraft:client_tick_end",
+      "id": 13,
+      "owner": "net.minecraft.network.protocol.game.ServerboundClientTickEndPacket",
+      "hex": ""
+    },
+    {
+      "phase": "play",
+      "direction": "serverbound",
+      "name": "minecraft:client_information",
+      "id": 14,
+      "owner": "net.minecraft.network.protocol.common.ServerboundClientInformationPacket",
+      "hex": "04746573740300010300010100"
+    },
+    {
+      "phase": "play",
+      "direction": "serverbound",
+      "name": "minecraft:command_suggestion",
+      "id": 15,
+      "owner": "net.minecraft.network.protocol.game.ServerboundCommandSuggestionPacket",
+      "hex": "030474657374"
+    },
+    {
+      "phase": "play",
+      "direction": "serverbound",
+      "name": "minecraft:configuration_acknowledged",
+      "id": 16,
+      "owner": "net.minecraft.network.protocol.game.ServerboundConfigurationAcknowledgedPacket",
+      "hex": ""
+    },
+    {
+      "phase": "play",
+      "direction": "serverbound",
+      "name": "minecraft:container_button_click",
+      "id": 17,
+      "owner": "net.minecraft.network.protocol.game.ServerboundContainerButtonClickPacket",
+      "hex": "0303"
+    },
+    {
+      "phase": "play",
+      "direction": "serverbound",
+      "name": "minecraft:container_close",
+      "id": 19,
+      "owner": "net.minecraft.network.protocol.game.ServerboundContainerClosePacket",
+      "hex": "03"
+    },
+    {
+      "phase": "play",
+      "direction": "serverbound",
+      "name": "minecraft:container_slot_state_changed",
+      "id": 20,
+      "owner": "net.minecraft.network.protocol.game.ServerboundContainerSlotStateChangedPacket",
+      "hex": "030301"
+    },
+    {
+      "phase": "play",
+      "direction": "serverbound",
+      "name": "minecraft:cookie_response",
+      "id": 21,
+      "owner": "net.minecraft.network.protocol.cookie.ServerboundCookieResponsePacket",
+      "hex": "0e6d696e6563726166743a7465737401020102"
+    },
+    {
+      "phase": "play",
+      "direction": "serverbound",
+      "name": "minecraft:debug_subscription_request",
+      "id": 23,
+      "owner": "net.minecraft.network.protocol.game.ServerboundDebugSubscriptionRequestPacket",
+      "hex": "00"
+    },
+    {
+      "phase": "play",
+      "direction": "serverbound",
+      "name": "minecraft:edit_book",
+      "id": 24,
+      "owner": "net.minecraft.network.protocol.game.ServerboundEditBookPacket",
+      "hex": "030000"
+    },
+    {
+      "phase": "play",
+      "direction": "serverbound",
+      "name": "minecraft:entity_tag_query",
+      "id": 25,
+      "owner": "net.minecraft.network.protocol.game.ServerboundEntityTagQueryPacket",
+      "hex": "0303"
+    },
+    {
+      "phase": "play",
+      "direction": "serverbound",
+      "name": "minecraft:interact",
+      "id": 26,
+      "owner": "net.minecraft.network.protocol.game.ServerboundInteractPacket",
+      "hex": "0300fc0b7afffffa1001"
+    },
+    {
+      "phase": "play",
+      "direction": "serverbound",
+      "name": "minecraft:jigsaw_generate",
+      "id": 27,
+      "owner": "net.minecraft.network.protocol.game.ServerboundJigsawGeneratePacket",
+      "hex": "0000017fffffd00a0301"
+    },
+    {
+      "phase": "play",
+      "direction": "serverbound",
+      "name": "minecraft:keep_alive",
+      "id": 28,
+      "owner": "net.minecraft.network.protocol.common.ServerboundKeepAlivePacket",
+      "hex": "0000000000000004"
+    },
+    {
+      "phase": "play",
+      "direction": "serverbound",
+      "name": "minecraft:lock_difficulty",
+      "id": 29,
+      "owner": "net.minecraft.network.protocol.game.ServerboundLockDifficultyPacket",
+      "hex": "01"
+    },
+    {
+      "phase": "play",
+      "direction": "serverbound",
+      "name": "minecraft:move_player_pos",
+      "id": 30,
+      "owner": "net.minecraft.network.protocol.game.ServerboundMovePlayerPacket$Pos",
+      "hex": "3ff80000000000004050000000000000c00400000000000003"
+    },
+    {
+      "phase": "play",
+      "direction": "serverbound",
+      "name": "minecraft:move_player_pos_rot",
+      "id": 31,
+      "owner": "net.minecraft.network.protocol.game.ServerboundMovePlayerPacket$PosRot",
+      "hex": "3ff80000000000004050000000000000c0040000000000003f0000003f00000003"
+    },
+    {
+      "phase": "play",
+      "direction": "serverbound",
+      "name": "minecraft:move_player_rot",
+      "id": 32,
+      "owner": "net.minecraft.network.protocol.game.ServerboundMovePlayerPacket$Rot",
+      "hex": "3f0000003f00000003"
+    },
+    {
+      "phase": "play",
+      "direction": "serverbound",
+      "name": "minecraft:move_player_status_only",
+      "id": 33,
+      "owner": "net.minecraft.network.protocol.game.ServerboundMovePlayerPacket$StatusOnly",
+      "hex": "03"
+    },
+    {
+      "phase": "play",
+      "direction": "serverbound",
+      "name": "minecraft:paddle_boat",
+      "id": 35,
+      "owner": "net.minecraft.network.protocol.game.ServerboundPaddleBoatPacket",
+      "hex": "0101"
+    },
+    {
+      "phase": "play",
+      "direction": "serverbound",
+      "name": "minecraft:pick_item_from_block",
+      "id": 36,
+      "owner": "net.minecraft.network.protocol.game.ServerboundPickItemFromBlockPacket",
+      "hex": "0000017fffffd00a01"
+    },
+    {
+      "phase": "play",
+      "direction": "serverbound",
+      "name": "minecraft:pick_item_from_entity",
+      "id": 37,
+      "owner": "net.minecraft.network.protocol.game.ServerboundPickItemFromEntityPacket",
+      "hex": "0301"
+    },
+    {
+      "phase": "play",
+      "direction": "serverbound",
+      "name": "minecraft:ping_request",
+      "id": 38,
+      "owner": "net.minecraft.network.protocol.ping.ServerboundPingRequestPacket",
+      "hex": "0000000000000004"
+    },
+    {
+      "phase": "play",
+      "direction": "serverbound",
+      "name": "minecraft:place_recipe",
+      "id": 39,
+      "owner": "net.minecraft.network.protocol.game.ServerboundPlaceRecipePacket",
+      "hex": "030301"
+    },
+    {
+      "phase": "play",
+      "direction": "serverbound",
+      "name": "minecraft:player_abilities",
+      "id": 40,
+      "owner": "net.minecraft.network.protocol.game.ServerboundPlayerAbilitiesPacket",
+      "hex": "00"
+    },
+    {
+      "phase": "play",
+      "direction": "serverbound",
+      "name": "minecraft:player_action",
+      "id": 41,
+      "owner": "net.minecraft.network.protocol.game.ServerboundPlayerActionPacket",
+      "hex": "000000017fffffd00a0000"
+    },
+    {
+      "phase": "play",
+      "direction": "serverbound",
+      "name": "minecraft:player_input",
+      "id": 43,
+      "owner": "net.minecraft.network.protocol.game.ServerboundPlayerInputPacket",
+      "hex": "7f"
+    },
+    {
+      "phase": "play",
+      "direction": "serverbound",
+      "name": "minecraft:player_loaded",
+      "id": 44,
+      "owner": "net.minecraft.network.protocol.game.ServerboundPlayerLoadedPacket",
+      "hex": ""
+    },
+    {
+      "phase": "play",
+      "direction": "serverbound",
+      "name": "minecraft:pong",
+      "id": 45,
+      "owner": "net.minecraft.network.protocol.common.ServerboundPongPacket",
+      "hex": "00000003"
+    },
+    {
+      "phase": "play",
+      "direction": "serverbound",
+      "name": "minecraft:punch",
+      "id": 46,
+      "owner": "net.minecraft.network.protocol.game.ServerboundPunchPacket",
+      "hex": ""
+    },
+    {
+      "phase": "play",
+      "direction": "serverbound",
+      "name": "minecraft:recipe_book_change_settings",
+      "id": 47,
+      "owner": "net.minecraft.network.protocol.game.ServerboundRecipeBookChangeSettingsPacket",
+      "hex": "000101"
+    },
+    {
+      "phase": "play",
+      "direction": "serverbound",
+      "name": "minecraft:recipe_book_seen_recipe",
+      "id": 48,
+      "owner": "net.minecraft.network.protocol.game.ServerboundRecipeBookSeenRecipePacket",
+      "hex": "03"
+    },
+    {
+      "phase": "play",
+      "direction": "serverbound",
+      "name": "minecraft:rename_item",
+      "id": 49,
+      "owner": "net.minecraft.network.protocol.game.ServerboundRenameItemPacket",
+      "hex": "0474657374"
+    },
+    {
+      "phase": "play",
+      "direction": "serverbound",
+      "name": "minecraft:resource_pack",
+      "id": 50,
+      "owner": "net.minecraft.network.protocol.common.ServerboundResourcePackPacket",
+      "hex": "0102030405060708111213141516171800"
+    },
+    {
+      "phase": "play",
+      "direction": "serverbound",
+      "name": "minecraft:seen_advancements",
+      "id": 51,
+      "owner": "net.minecraft.network.protocol.game.ServerboundSeenAdvancementsPacket",
+      "hex": "000e6d696e6563726166743a74657374"
+    },
+    {
+      "phase": "play",
+      "direction": "serverbound",
+      "name": "minecraft:select_trade",
+      "id": 52,
+      "owner": "net.minecraft.network.protocol.game.ServerboundSelectTradePacket",
+      "hex": "03"
+    },
+    {
+      "phase": "play",
+      "direction": "serverbound",
+      "name": "minecraft:set_beacon",
+      "id": 53,
+      "owner": "net.minecraft.network.protocol.game.ServerboundSetBeaconPacket",
+      "hex": "0000"
+    },
+    {
+      "phase": "play",
+      "direction": "serverbound",
+      "name": "minecraft:set_carried_item",
+      "id": 54,
+      "owner": "net.minecraft.network.protocol.game.ServerboundSetCarriedItemPacket",
+      "hex": "0003"
+    },
+    {
+      "phase": "play",
+      "direction": "serverbound",
+      "name": "minecraft:set_command_block",
+      "id": 55,
+      "owner": "net.minecraft.network.protocol.game.ServerboundSetCommandBlockPacket",
+      "hex": "0000017fffffd00a04746573740007"
+    },
+    {
+      "phase": "play",
+      "direction": "serverbound",
+      "name": "minecraft:set_command_minecart",
+      "id": 56,
+      "owner": "net.minecraft.network.protocol.game.ServerboundSetCommandMinecartPacket",
+      "hex": "03047465737401"
+    },
+    {
+      "phase": "play",
+      "direction": "serverbound",
+      "name": "minecraft:set_creative_mode_slot",
+      "id": 57,
+      "owner": "net.minecraft.network.protocol.game.ServerboundSetCreativeModeSlotPacket",
+      "hex": "000300"
+    },
+    {
+      "phase": "play",
+      "direction": "serverbound",
+      "name": "minecraft:set_game_rule",
+      "id": 58,
+      "owner": "net.minecraft.network.protocol.game.ServerboundSetGameRulePacket",
+      "hex": "00"
+    },
+    {
+      "phase": "play",
+      "direction": "serverbound",
+      "name": "minecraft:set_jigsaw_block",
+      "id": 59,
+      "owner": "net.minecraft.network.protocol.game.ServerboundSetJigsawBlockPacket",
+      "hex": "0000017fffffd00a0e6d696e6563726166743a746573740e6d696e6563726166743a746573740e6d696e6563726166743a74657374047465737408726f6c6c61626c650303"
+    },
+    {
+      "phase": "play",
+      "direction": "serverbound",
+      "name": "minecraft:set_structure_block",
+      "id": 60,
+      "owner": "net.minecraft.network.protocol.game.ServerboundSetStructureBlockPacket",
+      "hex": "0000017fffffd00a00000474657374050afd030303000004746573743f000000040f"
+    },
+    {
+      "phase": "play",
+      "direction": "serverbound",
+      "name": "minecraft:set_test_block",
+      "id": 61,
+      "owner": "net.minecraft.network.protocol.game.ServerboundSetTestBlockPacket",
+      "hex": "0000017fffffd00a000474657374"
+    },
+    {
+      "phase": "play",
+      "direction": "serverbound",
+      "name": "minecraft:spectator_action",
+      "id": 63,
+      "owner": "net.minecraft.network.protocol.game.ServerboundSpectatorActionPacket",
+      "hex": "02"
+    },
+    {
+      "phase": "play",
+      "direction": "serverbound",
+      "name": "minecraft:teleport_to_entity",
+      "id": 64,
+      "owner": "net.minecraft.network.protocol.game.ServerboundTeleportToEntityPacket",
+      "hex": "01020304050607081112131415161718"
+    },
+    {
+      "phase": "play",
+      "direction": "serverbound",
+      "name": "minecraft:test_instance_block_action",
+      "id": 65,
+      "owner": "net.minecraft.network.protocol.game.ServerboundTestInstanceBlockActionPacket",
+      "hex": "0000017fffffd00a000003030300010000"
+    },
+    {
+      "phase": "play",
+      "direction": "serverbound",
+      "name": "minecraft:use_item_on",
+      "id": 66,
+      "owner": "net.minecraft.network.protocol.game.ServerboundUseItemOnPacket",
+      "hex": "000000017fffffd00a01c0600000425800003f000000000003"
+    },
+    {
+      "phase": "play",
+      "direction": "serverbound",
+      "name": "minecraft:use_item",
+      "id": 67,
+      "owner": "net.minecraft.network.protocol.game.ServerboundUseItemPacket",
+      "hex": "00033f0000003f000000"
+    },
+    {
+      "phase": "play",
+      "direction": "serverbound",
+      "name": "minecraft:custom_click_action",
+      "id": 68,
+      "owner": "net.minecraft.network.protocol.common.ServerboundCustomClickActionPacket",
+      "hex": "0e6d696e6563726166743a746573740100"
+    },
+    {
+      "phase": "status",
+      "direction": "clientbound",
+      "name": "minecraft:status_response",
+      "id": 0,
+      "owner": "net.minecraft.network.protocol.status.ClientboundStatusResponsePacket",
+      "hex": "317b226465736372697074696f6e223a2268656c6c6f222c22656e666f7263657353656375726543686174223a747275657d"
+    },
+    {
+      "phase": "status",
+      "direction": "clientbound",
+      "name": "minecraft:pong_response",
+      "id": 1,
+      "owner": "net.minecraft.network.protocol.ping.ClientboundPongResponsePacket",
+      "hex": "0000000000000004"
+    },
+    {
+      "phase": "status",
+      "direction": "serverbound",
+      "name": "minecraft:status_request",
+      "id": 0,
+      "owner": "net.minecraft.network.protocol.status.ServerboundStatusRequestPacket",
+      "hex": ""
+    },
+    {
+      "phase": "status",
+      "direction": "serverbound",
+      "name": "minecraft:ping_request",
+      "id": 1,
+      "owner": "net.minecraft.network.protocol.ping.ServerboundPingRequestPacket",
+      "hex": "0000000000000004"
+    }
+  ]
+}

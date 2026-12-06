@@ -19,41 +19,57 @@
 package com.github.retrooper.packetevents.wrapper.play.server;
 
 import com.github.retrooper.packetevents.event.PacketSendEvent;
+import com.github.retrooper.packetevents.protocol.chat.MessageSignature;
 import com.github.retrooper.packetevents.protocol.packettype.PacketType;
 import com.github.retrooper.packetevents.wrapper.PacketWrapper;
+import org.jetbrains.annotations.Nullable;
 
 public class WrapperPlayServerDeleteChat extends PacketWrapper<WrapperPlayServerDeleteChat> {
-    private byte[] signature;
+    private MessageSignature.Packed messageSignature;
 
     public WrapperPlayServerDeleteChat(PacketSendEvent event) {
         super(event);
     }
 
-    public WrapperPlayServerDeleteChat(byte[] signature) {
+    public WrapperPlayServerDeleteChat(MessageSignature.Packed messageSignature) {
         super(PacketType.Play.Server.DELETE_CHAT);
-        this.signature = signature;
+        this.messageSignature = messageSignature;
+    }
+
+    public WrapperPlayServerDeleteChat(byte[] signature) {
+        this(new MessageSignature.Packed(new MessageSignature(signature)));
     }
 
     @Override
     public void read() {
-        signature = readByteArray();
+        this.messageSignature = readMessageSignaturePacked();
     }
 
     @Override
     public void write() {
-        writeByteArray(signature);
+        writeMessageSignaturePacked(this.messageSignature);
     }
 
     @Override
     public void copy(WrapperPlayServerDeleteChat wrapper) {
-        signature = wrapper.signature;
+        this.messageSignature = wrapper.messageSignature;
     }
 
-    public byte[] getSignature() {
-        return signature;
+    public MessageSignature.Packed getMessageSignature() {
+        return this.messageSignature;
+    }
+
+    public void setMessageSignature(MessageSignature.Packed messageSignature) {
+        this.messageSignature = messageSignature;
+    }
+
+    public byte @Nullable [] getSignature() {
+        return this.messageSignature != null
+                ? this.messageSignature.getFullSignature().map(MessageSignature::getBytes).orElse(null)
+                : null;
     }
 
     public void setSignature(byte[] signature) {
-        this.signature = signature;
+        this.messageSignature = new MessageSignature.Packed(new MessageSignature(signature));
     }
 }

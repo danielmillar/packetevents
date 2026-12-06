@@ -97,4 +97,37 @@ public class WrapperPlayServerWindowProperty extends PacketWrapper<WrapperPlaySe
     public void setValue(int value) {
         this.value = value;
     }
+
+    public static final class Property {
+        public static final int FURNACE_FUEL_LEFT = 0;
+        public static final int FURNACE_MAX_FUEL = 1;
+        public static final int FURNACE_PROGRESS = 2;
+        public static final int FURNACE_MAX_PROGRESS = 3;
+
+        public static final int BREWING_TIME = 0;
+        public static final int BREWING_FUEL = 1;
+
+        public static final int ENCHANT_LEVEL_1 = 0;
+        public static final int ENCHANT_LEVEL_2 = 1;
+        public static final int ENCHANT_LEVEL_3 = 2;
+        public static final int ENCHANT_SEED = 3;
+        public static final int ENCHANT_ID_1 = 4;
+        public static final int ENCHANT_ID_2 = 5;
+        public static final int ENCHANT_ID_3 = 6;
+        public static final int ENCHANT_HINT_1 = 7;
+        public static final int ENCHANT_HINT_2 = 8;
+        public static final int ENCHANT_HINT_3 = 9;
+
+        public static final int BEACON_POWER_LEVEL = 0;
+        public static final int BEACON_FIRST_EFFECT = 1;
+        public static final int BEACON_SECOND_EFFECT = 2;
+
+        public static final int ANVIL_REPAIR_COST = 0;
+        public static final int LECTERN_PAGE = 0;
+        public static final int STONECUTTER_RECIPE = 0;
+        public static final int LOOM_PATTERN = 0;
+
+        private Property() {
+        }
+    }
 }

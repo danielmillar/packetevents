@@ -20,6 +20,7 @@ package com.github.retrooper.packetevents.wrapper.play.server;
 
 import com.github.retrooper.packetevents.event.PacketSendEvent;
 import com.github.retrooper.packetevents.protocol.packettype.PacketType;
+import com.github.retrooper.packetevents.protocol.player.GameMode;
 import com.github.retrooper.packetevents.wrapper.PacketWrapper;
 
 /**
@@ -100,5 +101,53 @@ public class WrapperPlayServerChangeGameState extends PacketWrapper<WrapperPlayS
         public static Reason getById(int index) {
             return VALUES[index];
         }
+    }
+
+    public static WrapperPlayServerChangeGameState noRespawnBlockAvailable() {
+        return new WrapperPlayServerChangeGameState(Reason.NO_RESPAWN_BLOCK_AVAILABLE, 0f);
+    }
+
+    public static WrapperPlayServerChangeGameState endRaining() {
+        return new WrapperPlayServerChangeGameState(Reason.END_RAINING, 0f);
+    }
+
+    public static WrapperPlayServerChangeGameState beginRaining() {
+        return new WrapperPlayServerChangeGameState(Reason.BEGIN_RAINING, 0f);
+    }
+
+    public static WrapperPlayServerChangeGameState changeGameMode(GameMode gameMode) {
+        return new WrapperPlayServerChangeGameState(Reason.CHANGE_GAME_MODE, gameMode.getId());
+    }
+
+    public static WrapperPlayServerChangeGameState winGame(boolean showCredits) {
+        return new WrapperPlayServerChangeGameState(Reason.WIN_GAME, showCredits ? 1f : 0f);
+    }
+
+    public static WrapperPlayServerChangeGameState arrowHitPlayer() {
+        return new WrapperPlayServerChangeGameState(Reason.ARROW_HIT_PLAYER, 0f);
+    }
+
+    public static WrapperPlayServerChangeGameState rainLevel(float level) {
+        return new WrapperPlayServerChangeGameState(Reason.RAIN_LEVEL_CHANGE, level);
+    }
+
+    public static WrapperPlayServerChangeGameState thunderLevel(float level) {
+        return new WrapperPlayServerChangeGameState(Reason.THUNDER_LEVEL_CHANGE, level);
+    }
+
+    public static WrapperPlayServerChangeGameState elderGuardianAppearance(boolean silent) {
+        return new WrapperPlayServerChangeGameState(Reason.PLAY_ELDER_GUARDIAN_MOB_APPEARANCE, silent ? 0f : 1f);
+    }
+
+    public static WrapperPlayServerChangeGameState enableRespawnScreen(boolean immediateRespawn) {
+        return new WrapperPlayServerChangeGameState(Reason.ENABLE_RESPAWN_SCREEN, immediateRespawn ? 1f : 0f);
+    }
+
+    public static WrapperPlayServerChangeGameState limitedCrafting(boolean enabled) {
+        return new WrapperPlayServerChangeGameState(Reason.LIMITED_CRAFTING, enabled ? 1f : 0f);
+    }
+
+    public static WrapperPlayServerChangeGameState startLoadingChunks() {
+        return new WrapperPlayServerChangeGameState(Reason.START_LOADING_CHUNKS, 0f);
     }
 }

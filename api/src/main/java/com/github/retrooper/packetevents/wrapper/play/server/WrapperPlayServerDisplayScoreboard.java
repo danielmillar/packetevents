@@ -20,7 +20,9 @@ package com.github.retrooper.packetevents.wrapper.play.server;
 
 import com.github.retrooper.packetevents.event.PacketSendEvent;
 import com.github.retrooper.packetevents.protocol.packettype.PacketType;
+import com.github.retrooper.packetevents.util.ColorUtil;
 import com.github.retrooper.packetevents.wrapper.PacketWrapper;
+import net.kyori.adventure.text.format.NamedTextColor;
 
 public class WrapperPlayServerDisplayScoreboard extends PacketWrapper<WrapperPlayServerDisplayScoreboard> {
     private int position;
@@ -68,5 +70,42 @@ public class WrapperPlayServerDisplayScoreboard extends PacketWrapper<WrapperPla
 
     public void setScoreName(String scoreName) {
         this.scoreName = scoreName;
+    }
+
+    public static final class DisplaySlot {
+        public static final int LIST = 0;
+        public static final int SIDEBAR = 1;
+        public static final int BELOW_NAME = 2;
+
+        private DisplaySlot() {
+        }
+
+        public static int sidebarTeam(NamedTextColor color) {
+            int colorId = ColorUtil.getId(color);
+            if (colorId < 0 || colorId > 15) {
+                throw new IllegalArgumentException("Unsupported team sidebar color: " + color);
+            }
+            return 3 + colorId;
+        }
+    }
+
+    public static WrapperPlayServerDisplayScoreboard list(String objectiveName) {
+        return new WrapperPlayServerDisplayScoreboard(DisplaySlot.LIST, objectiveName);
+    }
+
+    public static WrapperPlayServerDisplayScoreboard sidebar(String objectiveName) {
+        return new WrapperPlayServerDisplayScoreboard(DisplaySlot.SIDEBAR, objectiveName);
+    }
+
+    public static WrapperPlayServerDisplayScoreboard belowName(String objectiveName) {
+        return new WrapperPlayServerDisplayScoreboard(DisplaySlot.BELOW_NAME, objectiveName);
+    }
+
+    public static WrapperPlayServerDisplayScoreboard sidebarTeam(NamedTextColor color, String objectiveName) {
+        return new WrapperPlayServerDisplayScoreboard(DisplaySlot.sidebarTeam(color), objectiveName);
+    }
+
+    public static WrapperPlayServerDisplayScoreboard clear(int slot) {
+        return new WrapperPlayServerDisplayScoreboard(slot, "");
     }
 }

@@ -33,6 +33,7 @@ import java.util.Collections;
 import java.util.EnumSet;
 import java.util.List;
 import java.util.UUID;
+import java.util.function.Consumer;
 
 public class WrapperPlayServerPlayerInfoUpdate extends PacketWrapper<WrapperPlayServerPlayerInfoUpdate> {
     //Specify entries using EnumSet.of()
@@ -355,5 +356,166 @@ public class WrapperPlayServerPlayerInfoUpdate extends PacketWrapper<WrapperPlay
 
     public void setEntries(List<PlayerInfo> entries) {
         this.entries = entries;
+    }
+
+    public static Builder builder() {
+        return new Builder();
+    }
+
+    public static SingleEntryBuilder addPlayer(UserProfile profile) {
+        return new SingleEntryBuilder(profile, true);
+    }
+
+    public static SingleEntryBuilder updatePlayer(UUID profileId) {
+        return new SingleEntryBuilder(new UserProfile(profileId, ""), false);
+    }
+
+    public static final class Builder {
+        private final EnumSet<Action> actions = EnumSet.noneOf(Action.class);
+        private final List<PlayerInfo> entries = new ArrayList<>();
+
+        private Builder() {
+        }
+
+        public Builder addPlayer(UserProfile profile, Consumer<EntryBuilder> customizer) {
+            EntryBuilder entry = new EntryBuilder(profile, this.actions);
+            this.actions.add(Action.ADD_PLAYER);
+            customizer.accept(entry);
+            this.entries.add(entry.build());
+            return this;
+        }
+
+        public Builder updatePlayer(UUID profileId, Consumer<EntryBuilder> customizer) {
+            EntryBuilder entry = new EntryBuilder(new UserProfile(profileId, ""), this.actions);
+            customizer.accept(entry);
+            this.entries.add(entry.build());
+            return this;
+        }
+
+        public Builder action(Action action) {
+            this.actions.add(action);
+            return this;
+        }
+
+        public WrapperPlayServerPlayerInfoUpdate build() {
+            return new WrapperPlayServerPlayerInfoUpdate(EnumSet.copyOf(this.actions), new ArrayList<>(this.entries));
+        }
+    }
+
+    public static final class EntryBuilder {
+        private final UserProfile profile;
+        private final EnumSet<Action> actions;
+        private boolean listed = true;
+        private int latency;
+        private GameMode gameMode = GameMode.SURVIVAL;
+        private @Nullable Component displayName;
+        private @Nullable RemoteChatSession chatSession;
+        private int listOrder;
+        private boolean showHat = true;
+
+        private EntryBuilder(UserProfile profile, EnumSet<Action> actions) {
+            this.profile = profile;
+            this.actions = actions;
+        }
+
+        public EntryBuilder listed(boolean listed) {
+            this.listed = listed;
+            this.actions.add(Action.UPDATE_LISTED);
+            return this;
+        }
+
+        public EntryBuilder latency(int latency) {
+            this.latency = latency;
+            this.actions.add(Action.UPDATE_LATENCY);
+            return this;
+        }
+
+        public EntryBuilder gameMode(GameMode gameMode) {
+            this.gameMode = gameMode;
+            this.actions.add(Action.UPDATE_GAME_MODE);
+            return this;
+        }
+
+        public EntryBuilder displayName(@Nullable Component displayName) {
+            this.displayName = displayName;
+            this.actions.add(Action.UPDATE_DISPLAY_NAME);
+            return this;
+        }
+
+        public EntryBuilder chatSession(@Nullable RemoteChatSession chatSession) {
+            this.chatSession = chatSession;
+            this.actions.add(Action.INITIALIZE_CHAT);
+            return this;
+        }
+
+        public EntryBuilder listOrder(int listOrder) {
+            this.listOrder = listOrder;
+            this.actions.add(Action.UPDATE_LIST_ORDER);
+            return this;
+        }
+
+        public EntryBuilder showHat(boolean showHat) {
+            this.showHat = showHat;
+            this.actions.add(Action.UPDATE_HAT);
+            return this;
+        }
+
+        private PlayerInfo build() {
+            return new PlayerInfo(profile, listed, latency, gameMode, displayName, chatSession, listOrder, showHat);
+        }
+    }
+
+    public static final class SingleEntryBuilder {
+        private final EnumSet<Action> actions = EnumSet.noneOf(Action.class);
+        private final EntryBuilder entry;
+
+        private SingleEntryBuilder(UserProfile profile, boolean addPlayer) {
+            if (addPlayer) {
+                this.actions.add(Action.ADD_PLAYER);
+            }
+            this.entry = new EntryBuilder(profile, this.actions);
+        }
+
+        public SingleEntryBuilder listed(boolean listed) {
+            this.entry.listed(listed);
+            return this;
+        }
+
+        public SingleEntryBuilder latency(int latency) {
+            this.entry.latency(latency);
+            return this;
+        }
+
+        public SingleEntryBuilder gameMode(GameMode gameMode) {
+            this.entry.gameMode(gameMode);
+            return this;
+        }
+
+        public SingleEntryBuilder displayName(@Nullable Component displayName) {
+            this.entry.displayName(displayName);
+            return this;
+        }
+
+        public SingleEntryBuilder chatSession(@Nullable RemoteChatSession chatSession) {
+            this.entry.chatSession(chatSession);
+            return this;
+        }
+
+        public SingleEntryBuilder listOrder(int listOrder) {
+            this.entry.listOrder(listOrder);
+            return this;
+        }
+
+        public SingleEntryBuilder showHat(boolean showHat) {
+            this.entry.showHat(showHat);
+            return this;
+        }
+
+        public WrapperPlayServerPlayerInfoUpdate build() {
+            return new WrapperPlayServerPlayerInfoUpdate(
+                    EnumSet.copyOf(this.actions),
+                    Collections.singletonList(this.entry.build())
+            );
+        }
     }
 }

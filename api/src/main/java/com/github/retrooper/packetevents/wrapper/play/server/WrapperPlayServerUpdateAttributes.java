@@ -302,4 +302,36 @@ public class WrapperPlayServerUpdateAttributes extends PacketWrapper<WrapperPlay
             this.calculatedValue = null;
         }
     }
+
+    public static Builder builder(int entityId) {
+        return new Builder(entityId);
+    }
+
+    public static final class Builder {
+        private final int entityId;
+        private final List<Property> properties = new ArrayList<>();
+
+        private Builder(int entityId) {
+            this.entityId = entityId;
+        }
+
+        public Builder attribute(Attribute attribute, double baseValue) {
+            this.properties.add(new Property(attribute, baseValue, new ArrayList<>()));
+            return this;
+        }
+
+        public Builder attribute(Attribute attribute, double baseValue, List<PropertyModifier> modifiers) {
+            this.properties.add(new Property(attribute, baseValue, new ArrayList<>(modifiers)));
+            return this;
+        }
+
+        public Builder property(Property property) {
+            this.properties.add(property);
+            return this;
+        }
+
+        public WrapperPlayServerUpdateAttributes build() {
+            return new WrapperPlayServerUpdateAttributes(entityId, new ArrayList<>(properties));
+        }
+    }
 }

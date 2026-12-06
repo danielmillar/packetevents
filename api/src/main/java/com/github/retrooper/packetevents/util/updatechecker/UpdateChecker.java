@@ -22,6 +22,7 @@ import com.github.retrooper.packetevents.PacketEvents;
 import com.github.retrooper.packetevents.util.PEVersion;
 import com.github.retrooper.packetevents.util.adventure.AdventureSerializer;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.Nullable;
 
@@ -51,7 +52,7 @@ public class UpdateChecker {
             connection.setReadTimeout(5000);
             try (BufferedReader reader = new BufferedReader(new InputStreamReader(connection.getInputStream()))) {
                 String jsonResponse = reader.readLine();
-                JsonObject jsonObject = AdventureSerializer.serializer().gson().serializer().fromJson(jsonResponse, JsonObject.class);
+                JsonObject jsonObject = JsonParser.parseString(jsonResponse).getAsJsonObject();
                 String tag = jsonObject.get("tag_name").getAsString();
                 return tag.startsWith("v") || tag.startsWith("V") ? tag.substring(1) : tag;
             }

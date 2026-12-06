@@ -188,14 +188,14 @@ public class Vector3i {
             return x == vec.x && y == vec.y && z == vec.z;
         } else if (obj instanceof Vector3f) {
             Vector3f vec = (Vector3f) obj;
-            return x == vec.x && y == vec.y && z == vec.z;
+            return (double) x == vec.x && (double) y == vec.y && (double) z == vec.z;
         }
         return false;
     }
 
     @Override
     public int hashCode() {
-        return ((31 + x) * 31 + y) * 31 + z;
+        return java.util.Objects.hash((double) x, (double) y, (double) z);
     }
 
     public Vector3d toVector3d() {

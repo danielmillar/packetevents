@@ -245,13 +245,17 @@ public class Color implements RGBLike {
     @Override
     public boolean equals(Object obj) {
         if (obj instanceof Color) {
-            return this.asRGB() == ((Color) obj).asRGB();
+            Color other = (Color) obj;
+            return this.alpha() == other.alpha()
+                    && this.red == other.red
+                    && this.green == other.green
+                    && this.blue == other.blue;
         }
         return false;
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(this.asRGB());
+        return Objects.hash(this.alpha(), this.red, this.green, this.blue);
     }
 }

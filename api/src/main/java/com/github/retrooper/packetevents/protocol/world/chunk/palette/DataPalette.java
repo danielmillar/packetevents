@@ -18,6 +18,7 @@
 
 package com.github.retrooper.packetevents.protocol.world.chunk.palette;
 
+import com.github.retrooper.packetevents.manager.server.ServerVersion;
 import com.github.retrooper.packetevents.protocol.stream.NetStreamInput;
 import com.github.retrooper.packetevents.protocol.stream.NetStreamOutput;
 import com.github.retrooper.packetevents.protocol.world.chunk.storage.BaseStorage;
@@ -119,6 +120,64 @@ public class DataPalette {
         return new DataPalette(palette, storage, paletteType);
     }
 
+    public static void write(PacketWrapper<?> wrapper, DataPalette palette) {
+        if (palette.palette instanceof SingletonPalette) {
+            wrapper.writeByte(0);
+            wrapper.writeVarInt(palette.palette.idToState(0));
+            return;
+        }
+
+        if (palette.palette instanceof GlobalPalette) {
+            int targetBits = resolveDirectBits(wrapper.getServerVersion(), palette);
+            wrapper.writeByte(targetBits);
+            BaseStorage storage = palette.storage;
+            long[] data;
+            if (storage.getBitsPerEntry() == targetBits) {
+                data = storage.getData();
+            } else {
+                int size = palette.paletteType.getStorageSize();
+                BitStorage repacked = new BitStorage(targetBits, size);
+                for (int i = 0; i < size; i++) {
+                    repacked.set(i, storage.get(i));
+                }
+                data = repacked.getData();
+            }
+            for (long l : data) {
+                wrapper.writeLong(l);
+            }
+            return;
+        }
+
+        wrapper.writeByte(palette.storage.getBitsPerEntry());
+        int paletteLength = palette.palette.size();
+        wrapper.writeVarInt(paletteLength);
+        for (int i = 0; i < paletteLength; i++) {
+            wrapper.writeVarInt(palette.palette.idToState(i));
+        }
+        for (long l : palette.storage.getData()) {
+            wrapper.writeLong(l);
+        }
+    }
+
+    private static int resolveDirectBits(ServerVersion version, DataPalette palette) {
+        if (palette.paletteType == PaletteType.BIOME) {
+            int maxState = 0;
+            int size = palette.paletteType.getStorageSize();
+            for (int i = 0; i < size; i++) {
+                int val = palette.storage.get(i);
+                if (val > maxState) {
+                    maxState = val;
+                }
+            }
+            int needed = maxState == 0 ? 1 : 32 - Integer.numberOfLeadingZeros(maxState);
+            return Math.max(6, needed);
+        }
+        if (version != null && version.isOlderThan(ServerVersion.V_26_3)) {
+            return 15;
+        }
+        return GlobalPalette.BITS_PER_ENTRY;
+    }
+
     /**
      * @deprecated use {@link PaletteType#write(PacketWrapper, DataPalette)} instead
      */
@@ -204,7 +263,7 @@ public class DataPalette {
             return curr;
         } else {
             // Singleton palette and the block has not changed because the palette hasn't resized
-            return state;
+            return 0;
         }
     }
 

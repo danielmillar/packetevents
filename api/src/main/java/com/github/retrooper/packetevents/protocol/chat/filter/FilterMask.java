@@ -43,7 +43,7 @@ public class FilterMask {
     }
 
     public BitSet getMask() {
-        return mask;
+        return (BitSet) mask.clone();
     }
 
     public FilterMaskType getType() {

@@ -27,10 +27,12 @@ import com.velocitypowered.api.proxy.Player;
 import io.netty.buffer.ByteBuf;
 import io.netty.channel.ChannelHandler;
 import io.netty.channel.ChannelHandlerContext;
-import io.netty.handler.codec.MessageToByteEncoder;
+import io.netty.channel.ChannelOutboundHandlerAdapter;
+import io.netty.channel.ChannelPromise;
+import io.netty.util.ReferenceCountUtil;
 
 @ChannelHandler.Sharable
-public class PacketEventsEncoder extends MessageToByteEncoder<ByteBuf> {
+public class PacketEventsEncoder extends ChannelOutboundHandlerAdapter {
     public Player player;
     public User user;
 
@@ -38,7 +40,7 @@ public class PacketEventsEncoder extends MessageToByteEncoder<ByteBuf> {
         this.user = user;
     }
 
-    public void read(ChannelHandlerContext ctx, ByteBuf buffer) throws Exception {
+    public PacketSendEvent read(ChannelHandlerContext ctx, ByteBuf buffer, ChannelPromise promise) throws Exception {
         int firstReaderIndex = buffer.readerIndex();
         PacketSendEvent packetSendEvent = EventCreationUtil.createSendEvent(ctx.channel(), user, player, buffer,
                 false);
@@ -59,18 +61,38 @@ public class PacketEventsEncoder extends MessageToByteEncoder<ByteBuf> {
                 task.run();
             }
         }
+        if (packetSendEvent.hasTasksAfterSend()) {
+            promise.addListener(p -> {
+                for (Runnable task : packetSendEvent.getTasksAfterSend()) {
+                    task.run();
+                }
+            });
+        }
+        return packetSendEvent;
     }
 
     @Override
-    protected void encode(ChannelHandlerContext ctx, ByteBuf msg, ByteBuf out) throws Exception {
-        if (!msg.isReadable()) return;
-
-        ByteBuf transformed = ctx.alloc().buffer().writeBytes(msg);
+    public void write(ChannelHandlerContext ctx, Object msg, ChannelPromise promise) throws Exception {
+        if (!(msg instanceof ByteBuf)) {
+            ctx.write(msg, promise);
+            return;
+        }
+        ByteBuf buf = (ByteBuf) msg;
+        if (!buf.isReadable()) {
+            ctx.write(buf, promise);
+            return;
+        }
         try {
-            read(ctx, transformed);
-            out.writeBytes(transformed);
-        } finally {
-            transformed.release();
+            PacketSendEvent event = read(ctx, buf, promise);
+            if (event.isCancelled() || !buf.isReadable()) {
+                ReferenceCountUtil.release(buf);
+                promise.trySuccess();
+                return;
+            }
+            ctx.write(buf, promise);
+        } catch (Throwable t) {
+            ReferenceCountUtil.safeRelease(buf);
+            throw t;
         }
     }
 

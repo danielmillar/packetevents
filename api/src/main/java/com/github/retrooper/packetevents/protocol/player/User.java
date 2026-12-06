@@ -209,11 +209,11 @@ public class User implements IRegistryHolder {
     }
 
     public String getName() {
-        return profile.getName();
+        return profile != null ? profile.getName() : null;
     }
 
     public UUID getUUID() {
-        return profile.getUUID();
+        return profile != null ? profile.getUUID() : null;
     }
 
     public int getEntityId() {
@@ -413,11 +413,11 @@ public class User implements IRegistryHolder {
         PacketEvents.getAPI().getProtocolManager().sendPacket(channel, chatPacket);
     }
 
-    public void sendTitle(String legacyTitle, String legacySubtitle,
+    public void sendTitle(@Nullable String legacyTitle, @Nullable String legacySubtitle,
                           int fadeInTicks, int stayTicks, int fadeOutTicks) {
         LegacyComponentSerializer serializer = this.getSerializers().legacy();
-        Component title = serializer.deserialize(legacyTitle);
-        Component subtitle = serializer.deserialize(legacySubtitle);
+        Component title = legacyTitle != null ? serializer.deserialize(legacyTitle) : null;
+        Component subtitle = legacySubtitle != null ? serializer.deserialize(legacySubtitle) : null;
         sendTitle(title, subtitle, fadeInTicks, stayTicks, fadeOutTicks);
     }
 
@@ -433,7 +433,7 @@ public class User implements IRegistryHolder {
 
     public ClientVersion getPacketVersion() {
         PacketEventsAPI<?> api = PacketEvents.getAPI();
-        if (api.getInjector().isProxy()) {
+        if (api.getInjector() != null && api.getInjector().isProxy()) {
             return this.getClientVersion();
         }
         return api.getServerManager().getVersion().toClientVersion();

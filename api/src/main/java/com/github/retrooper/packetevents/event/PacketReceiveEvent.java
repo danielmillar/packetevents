@@ -56,6 +56,16 @@ public class PacketReceiveEvent extends ProtocolPacketEvent {
                 channel, user, player, byteBuf);
     }
 
+    protected PacketReceiveEvent(
+            int packetID, PacketTypeCommon packetType, ServerVersion serverVersion,
+            Object channel, User user,
+            @UnknownNullability Object player, Object byteBuf,
+            ConnectionState connectionState, boolean autoProtocolTranslation
+    ) throws PacketProcessException {
+        super(packetID, packetType, serverVersion,
+                channel, user, player, byteBuf, connectionState, autoProtocolTranslation);
+    }
+
     @Override
     public void call(PacketListenerCommon listener) {
         listener.onPacketReceive(this);
@@ -65,6 +75,7 @@ public class PacketReceiveEvent extends ProtocolPacketEvent {
     public PacketReceiveEvent clone() {
         Object clonedBuffer = ByteBufHelper.retainedDuplicate(getByteBuf());
         return new PacketReceiveEvent(getPacketId(), getPacketType(), getServerVersion(),
-                getChannel(), getUser(), getPlayer(), clonedBuffer);
+                getChannel(), getUser(), getPlayer(), clonedBuffer,
+                getConnectionState(), isAutoProtocolTranslation());
     }
 }

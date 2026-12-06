@@ -69,7 +69,7 @@ public final class AlphaColor extends Color {
             @Range(from = 0L, to = 1L) float blue
     ) {
         super(red, green, blue);
-        this.alpha = MathUtil.floor(alpha * 255f);
+        this.alpha = MathUtil.clamp(MathUtil.floor(alpha * 255f), 0, 255);
     }
 
     public AlphaColor(int rgb) {
@@ -170,6 +170,9 @@ public final class AlphaColor extends Color {
     }
 
     protected static int alphaBlendChannel(int alpha, int srcAlpha, int dest, int src) {
+        if (alpha == 0) {
+            return 0;
+        }
         return (src * srcAlpha + dest * (alpha - srcAlpha)) / alpha;
     }
 

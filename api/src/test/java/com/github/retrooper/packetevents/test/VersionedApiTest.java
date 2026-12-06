@@ -38,6 +38,7 @@ import com.github.retrooper.packetevents.resources.ResourceLocation;
 import com.github.retrooper.packetevents.test.base.BaseDummyAPITest;
 import com.github.retrooper.packetevents.util.PacketTransformationUtil;
 import com.github.retrooper.packetevents.util.Vector3i;
+import com.github.retrooper.packetevents.util.adventure.AdventureSerializer;
 import com.github.retrooper.packetevents.wrapper.PacketWrapper;
 import com.github.retrooper.packetevents.wrapper.configuration.server.WrapperConfigServerUpdateTags;
 import com.github.retrooper.packetevents.wrapper.play.client.CrossVersionClientPackets;
@@ -396,6 +397,16 @@ public class VersionedApiTest extends BaseDummyAPITest {
         } finally {
             interactAttackBuf.release();
         }
+    }
+
+    @Test
+    @DisplayName("Verify AdventureSerializer gson and legacy round-trip on Adventure 5 runtime")
+    public void testAdventureSerializerGsonAndLegacy() {
+        AdventureSerializer serializer = AdventureSerializer.serializer(ClientVersion.V_26_3);
+        net.kyori.adventure.text.Component original = net.kyori.adventure.text.Component.text("hello");
+        String json = serializer.asJson(original);
+        assertEquals(original, serializer.fromJson(json));
+        assertEquals("hello", serializer.asLegacy(original));
     }
 
     private static PacketReceiveEvent createReceiveEvent(

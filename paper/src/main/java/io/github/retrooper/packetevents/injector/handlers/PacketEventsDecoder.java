@@ -34,6 +34,7 @@ import io.netty.buffer.ByteBuf;
 import io.netty.channel.ChannelHandlerContext;
 import io.netty.handler.codec.MessageToMessageDecoder;
 import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.Component;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
 import org.jetbrains.annotations.ApiStatus;
@@ -130,7 +131,7 @@ public class PacketEventsDecoder extends MessageToMessageDecoder<ByteBuf> {
             }
             ctx.channel().close();
             if (player != null) {
-                FoliaScheduler.getEntityScheduler().runDelayed(player, (Plugin) PacketEvents.getAPI().getPlugin(), (o) -> player.kickPlayer("Invalid packet"), null, 1);
+                FoliaScheduler.getEntityScheduler().runDelayed(player, (Plugin) PacketEvents.getAPI().getPlugin(), (o) -> player.kick(Component.text("Invalid packet")), null, 1);
             }
 
             String username = this.user != null && this.user.getProfile().getName() != null

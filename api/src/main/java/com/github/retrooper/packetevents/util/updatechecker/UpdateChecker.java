@@ -28,7 +28,7 @@ import org.jetbrains.annotations.Nullable;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
-import java.net.URL;
+import java.net.URI;
 import java.net.URLConnection;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.BiConsumer;
@@ -45,13 +45,16 @@ public class UpdateChecker {
     @ApiStatus.Internal
     public String checkLatestReleasedVersion() {
         try {
-            URLConnection connection = new URL("https://api.github.com/repos/retrooper/packetevents/releases/latest").openConnection();
+            URLConnection connection = URI.create("https://api.github.com/repos/danielmillar/packetevents/releases/latest").toURL().openConnection();
             connection.addRequestProperty("User-Agent", "Mozilla/4.0");
-            BufferedReader reader = new BufferedReader(new InputStreamReader(connection.getInputStream()));
-            String jsonResponse = reader.readLine();
-            reader.close();
-            JsonObject jsonObject = AdventureSerializer.serializer().gson().serializer().fromJson(jsonResponse, JsonObject.class);
-            return jsonObject.get("name").getAsString();
+            connection.setConnectTimeout(5000);
+            connection.setReadTimeout(5000);
+            try (BufferedReader reader = new BufferedReader(new InputStreamReader(connection.getInputStream()))) {
+                String jsonResponse = reader.readLine();
+                JsonObject jsonObject = AdventureSerializer.serializer().gson().serializer().fromJson(jsonResponse, JsonObject.class);
+                String tag = jsonObject.get("tag_name").getAsString();
+                return tag.startsWith("v") || tag.startsWith("V") ? tag.substring(1) : tag;
+            }
         } catch (IOException e) {
             throw new IllegalStateException("Failed to parse packetevents version!", e);
         }

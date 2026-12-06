@@ -58,4 +58,65 @@ public class WrapperPlayClientPlayerPositionAndRotation extends WrapperPlayClien
     public void setPitch(float pitch) {
         getLocation().setPitch(pitch);
     }
+
+    public static Builder builder() {
+        return new Builder();
+    }
+
+    public static final class Builder extends WrapperPlayClientPlayerFlying.Builder {
+        private Builder() {
+            this.positionChanged = true;
+            this.rotationChanged = true;
+        }
+
+        @Override
+        public Builder location(Location location) {
+            super.location(location);
+            return this;
+        }
+
+        @Override
+        public Builder position(Vector3d position) {
+            super.position(position);
+            return this;
+        }
+
+        @Override
+        public Builder position(double x, double y, double z) {
+            super.position(x, y, z);
+            return this;
+        }
+
+        @Override
+        public Builder yaw(float yaw) {
+            super.yaw(yaw);
+            return this;
+        }
+
+        @Override
+        public Builder pitch(float pitch) {
+            super.pitch(pitch);
+            return this;
+        }
+
+        @Override
+        public Builder onGround(boolean onGround) {
+            super.onGround(onGround);
+            return this;
+        }
+
+        @Override
+        public Builder horizontalCollision(boolean horizontalCollision) {
+            super.horizontalCollision(horizontalCollision);
+            return this;
+        }
+
+        @Override
+        public WrapperPlayClientPlayerPositionAndRotation build() {
+            WrapperPlayClientPlayerPositionAndRotation packet =
+                    new WrapperPlayClientPlayerPositionAndRotation(position, yaw, pitch, onGround);
+            packet.setHorizontalCollision(horizontalCollision);
+            return packet;
+        }
+    }
 }

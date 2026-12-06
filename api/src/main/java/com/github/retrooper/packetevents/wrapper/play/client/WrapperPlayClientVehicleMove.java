@@ -20,6 +20,7 @@ package com.github.retrooper.packetevents.wrapper.play.client;
 
 import com.github.retrooper.packetevents.event.PacketReceiveEvent;
 import com.github.retrooper.packetevents.protocol.packettype.PacketType;
+import com.github.retrooper.packetevents.protocol.world.Location;
 import com.github.retrooper.packetevents.util.Vector3d;
 import com.github.retrooper.packetevents.wrapper.PacketWrapper;
 
@@ -112,5 +113,55 @@ public class WrapperPlayClientVehicleMove extends PacketWrapper<WrapperPlayClien
      */
     public void setOnGround(boolean onGround) {
         this.onGround = onGround;
+    }
+
+    public static Builder builder() {
+        return new Builder();
+    }
+
+    public static final class Builder {
+        private Vector3d position = Vector3d.zero();
+        private float yaw;
+        private float pitch;
+        private boolean onGround;
+
+        private Builder() {
+        }
+
+        public Builder location(Location location) {
+            this.position = location.getPosition();
+            this.yaw = location.getYaw();
+            this.pitch = location.getPitch();
+            return this;
+        }
+
+        public Builder position(Vector3d position) {
+            this.position = position;
+            return this;
+        }
+
+        public Builder position(double x, double y, double z) {
+            this.position = new Vector3d(x, y, z);
+            return this;
+        }
+
+        public Builder yaw(float yaw) {
+            this.yaw = yaw;
+            return this;
+        }
+
+        public Builder pitch(float pitch) {
+            this.pitch = pitch;
+            return this;
+        }
+
+        public Builder onGround(boolean onGround) {
+            this.onGround = onGround;
+            return this;
+        }
+
+        public WrapperPlayClientVehicleMove build() {
+            return new WrapperPlayClientVehicleMove(position, yaw, pitch, onGround);
+        }
     }
 }

@@ -135,4 +135,56 @@ public class WrapperPlayServerPlayerAbilities extends PacketWrapper<WrapperPlayS
     public void setFOVModifier(float fovModifier) {
         this.fovModifier = fovModifier;
     }
+
+    public static Builder builder() {
+        return new Builder();
+    }
+
+    public static final class Builder {
+        private boolean godMode;
+        private boolean flying;
+        private boolean flightAllowed;
+        private boolean creativeMode;
+        private float flySpeed = 0.05f;
+        private float fovModifier = 0.1f;
+
+        private Builder() {
+        }
+
+        public Builder godMode(boolean godMode) {
+            this.godMode = godMode;
+            return this;
+        }
+
+        public Builder flying(boolean flying) {
+            this.flying = flying;
+            return this;
+        }
+
+        public Builder flightAllowed(boolean flightAllowed) {
+            this.flightAllowed = flightAllowed;
+            return this;
+        }
+
+        public Builder creativeMode(boolean creativeMode) {
+            this.creativeMode = creativeMode;
+            return this;
+        }
+
+        public Builder flySpeed(float flySpeed) {
+            this.flySpeed = flySpeed;
+            return this;
+        }
+
+        public Builder fovModifier(float fovModifier) {
+            this.fovModifier = fovModifier;
+            return this;
+        }
+
+        public WrapperPlayServerPlayerAbilities build() {
+            return new WrapperPlayServerPlayerAbilities(
+                    godMode, flying, flightAllowed, creativeMode, flySpeed, fovModifier
+            );
+        }
+    }
 }

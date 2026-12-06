@@ -24,6 +24,7 @@ import com.github.retrooper.packetevents.protocol.player.DiggingAction;
 import com.github.retrooper.packetevents.protocol.world.BlockFace;
 import com.github.retrooper.packetevents.util.Vector3i;
 import com.github.retrooper.packetevents.wrapper.PacketWrapper;
+import org.jetbrains.annotations.Nullable;
 
 public class WrapperPlayClientPlayerDigging extends PacketWrapper<WrapperPlayClientPlayerDigging> {
     private DiggingAction action;
@@ -120,5 +121,55 @@ public class WrapperPlayClientPlayerDigging extends PacketWrapper<WrapperPlayCli
 
     public void setSequence(int sequence) {
         this.sequence = sequence;
+    }
+
+    public static Builder builder(DiggingAction action) {
+        return new Builder(action);
+    }
+
+    public static final class Builder {
+        private final DiggingAction action;
+        private Vector3i blockPosition = Vector3i.zero();
+        private BlockFace blockFace = BlockFace.DOWN;
+        private @Nullable Integer blockFaceId;
+        private int sequence;
+
+        private Builder(DiggingAction action) {
+            this.action = action;
+        }
+
+        public Builder blockPosition(Vector3i blockPosition) {
+            this.blockPosition = blockPosition;
+            return this;
+        }
+
+        public Builder blockPosition(int x, int y, int z) {
+            this.blockPosition = new Vector3i(x, y, z);
+            return this;
+        }
+
+        public Builder blockFace(BlockFace blockFace) {
+            this.blockFace = blockFace;
+            this.blockFaceId = null;
+            return this;
+        }
+
+        public Builder blockFaceId(int blockFaceId) {
+            this.blockFaceId = blockFaceId;
+            this.blockFace = BlockFace.getBlockFaceByValue(blockFaceId);
+            return this;
+        }
+
+        public Builder sequence(int sequence) {
+            this.sequence = sequence;
+            return this;
+        }
+
+        public WrapperPlayClientPlayerDigging build() {
+            if (blockFaceId != null) {
+                return new WrapperPlayClientPlayerDigging(action, blockPosition, blockFaceId, sequence);
+            }
+            return new WrapperPlayClientPlayerDigging(action, blockPosition, blockFace, sequence);
+        }
     }
 }

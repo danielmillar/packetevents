@@ -95,4 +95,43 @@ public class WrapperLoginClientLoginStart extends PacketWrapper<WrapperLoginClie
     public void setPlayerUUID(@Nullable UUID playerUUID) {
         this.playerUUID = playerUUID;
     }
+
+    public static Builder builder(String username) {
+        return new Builder(ClientVersion.getLatest(), username);
+    }
+
+    public static Builder builder(ClientVersion clientVersion, String username) {
+        return new Builder(clientVersion, username);
+    }
+
+    public static final class Builder {
+        private ClientVersion clientVersion;
+        private final String username;
+        private @Nullable SignatureData signatureData;
+        private @Nullable UUID playerUUID = UUID.randomUUID();
+
+        private Builder(ClientVersion clientVersion, String username) {
+            this.clientVersion = clientVersion;
+            this.username = username;
+        }
+
+        public Builder clientVersion(ClientVersion clientVersion) {
+            this.clientVersion = clientVersion;
+            return this;
+        }
+
+        public Builder signatureData(@Nullable SignatureData signatureData) {
+            this.signatureData = signatureData;
+            return this;
+        }
+
+        public Builder playerUUID(@Nullable UUID playerUUID) {
+            this.playerUUID = playerUUID;
+            return this;
+        }
+
+        public WrapperLoginClientLoginStart build() {
+            return new WrapperLoginClientLoginStart(this.clientVersion, this.username, this.signatureData, this.playerUUID);
+        }
+    }
 }

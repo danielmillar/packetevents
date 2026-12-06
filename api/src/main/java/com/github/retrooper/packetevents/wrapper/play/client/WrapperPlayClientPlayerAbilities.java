@@ -21,6 +21,7 @@ package com.github.retrooper.packetevents.wrapper.play.client;
 import com.github.retrooper.packetevents.event.PacketReceiveEvent;
 import com.github.retrooper.packetevents.protocol.packettype.PacketType;
 import com.github.retrooper.packetevents.wrapper.PacketWrapper;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.Optional;
 
@@ -125,5 +126,62 @@ public class WrapperPlayClientPlayerAbilities extends PacketWrapper<WrapperPlayC
 
     public void setWalkSpeed(Optional<Float> walkSpeed) {
         this.walkSpeed = walkSpeed;
+    }
+
+    public static Builder builder() {
+        return new Builder();
+    }
+
+    public static final class Builder {
+        private boolean flying;
+        private @Nullable Boolean godMode;
+        private @Nullable Boolean flightAllowed;
+        private @Nullable Boolean creativeMode;
+        private @Nullable Float flySpeed;
+        private @Nullable Float walkSpeed;
+
+        private Builder() {
+        }
+
+        public Builder flying(boolean flying) {
+            this.flying = flying;
+            return this;
+        }
+
+        public Builder godMode(@Nullable Boolean godMode) {
+            this.godMode = godMode;
+            return this;
+        }
+
+        public Builder flightAllowed(@Nullable Boolean flightAllowed) {
+            this.flightAllowed = flightAllowed;
+            return this;
+        }
+
+        public Builder creativeMode(@Nullable Boolean creativeMode) {
+            this.creativeMode = creativeMode;
+            return this;
+        }
+
+        public Builder flySpeed(@Nullable Float flySpeed) {
+            this.flySpeed = flySpeed;
+            return this;
+        }
+
+        public Builder walkSpeed(@Nullable Float walkSpeed) {
+            this.walkSpeed = walkSpeed;
+            return this;
+        }
+
+        public WrapperPlayClientPlayerAbilities build() {
+            return new WrapperPlayClientPlayerAbilities(
+                    flying,
+                    Optional.ofNullable(godMode),
+                    Optional.ofNullable(flightAllowed),
+                    Optional.ofNullable(creativeMode),
+                    Optional.ofNullable(flySpeed),
+                    Optional.ofNullable(walkSpeed)
+            );
+        }
     }
 }

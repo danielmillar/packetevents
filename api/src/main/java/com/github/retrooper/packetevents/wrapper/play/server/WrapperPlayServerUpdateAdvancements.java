@@ -25,6 +25,8 @@ import com.github.retrooper.packetevents.protocol.packettype.PacketType;
 import com.github.retrooper.packetevents.resources.ResourceLocation;
 import com.github.retrooper.packetevents.wrapper.PacketWrapper;
 
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
@@ -134,5 +136,66 @@ public class WrapperPlayServerUpdateAdvancements extends PacketWrapper<WrapperPl
      */
     public void setShowAdvancements(boolean showAdvancements) {
         this.showAdvancements = showAdvancements;
+    }
+
+    public static Builder builder() {
+        return new Builder();
+    }
+
+    public static final class Builder {
+        private boolean reset;
+        private List<AdvancementHolder> addedAdvancements = new ArrayList<>();
+        private Set<ResourceLocation> removedAdvancements = new LinkedHashSet<>();
+        private Map<ResourceLocation, AdvancementProgress> progress = new LinkedHashMap<>();
+        private boolean showAdvancements = true;
+
+        private Builder() {
+        }
+
+        public Builder reset(boolean reset) {
+            this.reset = reset;
+            return this;
+        }
+
+        public Builder addedAdvancements(List<AdvancementHolder> addedAdvancements) {
+            this.addedAdvancements = addedAdvancements;
+            return this;
+        }
+
+        public Builder addAdvancement(AdvancementHolder advancement) {
+            this.addedAdvancements.add(advancement);
+            return this;
+        }
+
+        public Builder removedAdvancements(Set<ResourceLocation> removedAdvancements) {
+            this.removedAdvancements = removedAdvancements;
+            return this;
+        }
+
+        public Builder removeAdvancement(ResourceLocation advancementId) {
+            this.removedAdvancements.add(advancementId);
+            return this;
+        }
+
+        public Builder progress(Map<ResourceLocation, AdvancementProgress> progress) {
+            this.progress = progress;
+            return this;
+        }
+
+        public Builder progress(ResourceLocation advancementId, AdvancementProgress progress) {
+            this.progress.put(advancementId, progress);
+            return this;
+        }
+
+        public Builder showAdvancements(boolean showAdvancements) {
+            this.showAdvancements = showAdvancements;
+            return this;
+        }
+
+        public WrapperPlayServerUpdateAdvancements build() {
+            return new WrapperPlayServerUpdateAdvancements(
+                    reset, addedAdvancements, removedAdvancements, progress, showAdvancements
+            );
+        }
     }
 }

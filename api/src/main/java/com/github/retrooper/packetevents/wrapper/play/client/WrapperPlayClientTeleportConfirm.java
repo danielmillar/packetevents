@@ -21,6 +21,8 @@ package com.github.retrooper.packetevents.wrapper.play.client;
 import com.github.retrooper.packetevents.event.PacketReceiveEvent;
 import com.github.retrooper.packetevents.manager.server.ServerVersion;
 import com.github.retrooper.packetevents.protocol.packettype.PacketType;
+import com.github.retrooper.packetevents.protocol.world.Location;
+import com.github.retrooper.packetevents.util.Vector3d;
 import com.github.retrooper.packetevents.wrapper.PacketWrapper;
 import org.jetbrains.annotations.ApiStatus;
 
@@ -184,5 +186,74 @@ public class WrapperPlayClientTeleportConfirm extends PacketWrapper<WrapperPlayC
      */
     public void setPitch(float pitch) {
         this.pitch = pitch;
+    }
+
+    public static Builder builder(int teleportId) {
+        return new Builder(teleportId);
+    }
+
+    public static final class Builder {
+        private final int teleportId;
+        private double x;
+        private double y;
+        private double z;
+        private float yaw;
+        private float pitch;
+
+        private Builder(int teleportId) {
+            this.teleportId = teleportId;
+        }
+
+        public Builder location(Location location) {
+            this.x = location.getX();
+            this.y = location.getY();
+            this.z = location.getZ();
+            this.yaw = location.getYaw();
+            this.pitch = location.getPitch();
+            return this;
+        }
+
+        public Builder position(Vector3d position) {
+            this.x = position.x;
+            this.y = position.y;
+            this.z = position.z;
+            return this;
+        }
+
+        public Builder position(double x, double y, double z) {
+            this.x = x;
+            this.y = y;
+            this.z = z;
+            return this;
+        }
+
+        public Builder x(double x) {
+            this.x = x;
+            return this;
+        }
+
+        public Builder y(double y) {
+            this.y = y;
+            return this;
+        }
+
+        public Builder z(double z) {
+            this.z = z;
+            return this;
+        }
+
+        public Builder yaw(float yaw) {
+            this.yaw = yaw;
+            return this;
+        }
+
+        public Builder pitch(float pitch) {
+            this.pitch = pitch;
+            return this;
+        }
+
+        public WrapperPlayClientTeleportConfirm build() {
+            return new WrapperPlayClientTeleportConfirm(teleportId, x, y, z, yaw, pitch);
+        }
     }
 }

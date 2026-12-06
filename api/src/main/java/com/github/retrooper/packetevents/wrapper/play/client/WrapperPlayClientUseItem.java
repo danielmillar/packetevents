@@ -108,4 +108,47 @@ public class WrapperPlayClientUseItem extends PacketWrapper<WrapperPlayClientUse
     public void setPitch(float pitch) {
         this.pitch = pitch;
     }
+
+    public static Builder builder() {
+        return new Builder(InteractionHand.MAIN_HAND);
+    }
+
+    public static Builder builder(InteractionHand hand) {
+        return new Builder(hand);
+    }
+
+    public static final class Builder {
+        private InteractionHand hand;
+        private int sequence;
+        private float yaw;
+        private float pitch;
+
+        private Builder(InteractionHand hand) {
+            this.hand = hand;
+        }
+
+        public Builder hand(InteractionHand hand) {
+            this.hand = hand;
+            return this;
+        }
+
+        public Builder sequence(int sequence) {
+            this.sequence = sequence;
+            return this;
+        }
+
+        public Builder yaw(float yaw) {
+            this.yaw = yaw;
+            return this;
+        }
+
+        public Builder pitch(float pitch) {
+            this.pitch = pitch;
+            return this;
+        }
+
+        public WrapperPlayClientUseItem build() {
+            return new WrapperPlayClientUseItem(hand, sequence, yaw, pitch);
+        }
+    }
 }

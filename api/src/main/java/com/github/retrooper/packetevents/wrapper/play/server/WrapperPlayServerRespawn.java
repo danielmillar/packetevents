@@ -335,4 +335,119 @@ public class WrapperPlayServerRespawn extends PacketWrapper<WrapperPlayServerRes
     public void setSeaLevel(int seaLevel) {
         this.seaLevel = seaLevel;
     }
+
+    public static Builder builder() {
+        return new Builder();
+    }
+
+    public static Builder builder(DimensionType dimensionType) {
+        return new Builder().dimensionType(dimensionType);
+    }
+
+    public static Builder builder(DimensionTypeRef dimensionTypeRef) {
+        return new Builder().dimensionTypeRef(dimensionTypeRef);
+    }
+
+    public static final class Builder {
+        private @Nullable DimensionType dimensionType = DimensionTypes.OVERWORLD;
+        private @Nullable DimensionTypeRef dimensionTypeRef;
+        private @Nullable String worldName = "minecraft:overworld";
+        private Difficulty difficulty = Difficulty.NORMAL;
+        private long hashedSeed;
+        private GameMode gameMode = GameMode.SURVIVAL;
+        private @Nullable GameMode previousGameMode;
+        private boolean worldDebug;
+        private boolean worldFlat;
+        private byte keptData = KEEP_NOTHING;
+        private @Nullable WorldBlockPosition lastDeathPosition;
+        private @Nullable Integer portalCooldown = 0;
+        private int seaLevel = FALLBACK_SEA_LEVEL;
+
+        private Builder() {
+        }
+
+        public Builder dimensionType(DimensionType dimensionType) {
+            this.dimensionType = dimensionType;
+            this.dimensionTypeRef = null;
+            return this;
+        }
+
+        public Builder dimensionTypeRef(DimensionTypeRef dimensionTypeRef) {
+            this.dimensionTypeRef = dimensionTypeRef;
+            this.dimensionType = null;
+            return this;
+        }
+
+        public Builder worldName(@Nullable String worldName) {
+            this.worldName = worldName;
+            return this;
+        }
+
+        public Builder difficulty(Difficulty difficulty) {
+            this.difficulty = difficulty;
+            return this;
+        }
+
+        public Builder hashedSeed(long hashedSeed) {
+            this.hashedSeed = hashedSeed;
+            return this;
+        }
+
+        public Builder gameMode(GameMode gameMode) {
+            this.gameMode = gameMode;
+            return this;
+        }
+
+        public Builder previousGameMode(@Nullable GameMode previousGameMode) {
+            this.previousGameMode = previousGameMode;
+            return this;
+        }
+
+        public Builder worldDebug(boolean worldDebug) {
+            this.worldDebug = worldDebug;
+            return this;
+        }
+
+        public Builder worldFlat(boolean worldFlat) {
+            this.worldFlat = worldFlat;
+            return this;
+        }
+
+        public Builder keptData(byte keptData) {
+            this.keptData = keptData;
+            return this;
+        }
+
+        public Builder keepAllPlayerData(boolean keepAllPlayerData) {
+            this.keptData = keepAllPlayerData ? KEEP_ALL_DATA : KEEP_NOTHING;
+            return this;
+        }
+
+        public Builder lastDeathPosition(@Nullable WorldBlockPosition lastDeathPosition) {
+            this.lastDeathPosition = lastDeathPosition;
+            return this;
+        }
+
+        public Builder portalCooldown(@Nullable Integer portalCooldown) {
+            this.portalCooldown = portalCooldown;
+            return this;
+        }
+
+        public Builder seaLevel(int seaLevel) {
+            this.seaLevel = seaLevel;
+            return this;
+        }
+
+        public WrapperPlayServerRespawn build() {
+            WrapperPlayServerRespawn packet = new WrapperPlayServerRespawn(
+                    dimensionTypeRef, worldName, difficulty, hashedSeed, gameMode,
+                    previousGameMode, worldDebug, worldFlat, keptData,
+                    lastDeathPosition, portalCooldown, seaLevel
+            );
+            if (dimensionTypeRef == null && dimensionType != null) {
+                packet.setDimensionType(dimensionType);
+            }
+            return packet;
+        }
+    }
 }

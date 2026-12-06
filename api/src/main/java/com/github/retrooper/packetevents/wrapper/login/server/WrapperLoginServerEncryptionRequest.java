@@ -147,4 +147,40 @@ public class WrapperLoginServerEncryptionRequest extends PacketWrapper<WrapperLo
     public void setShouldAuthenticate(boolean shouldAuthenticate) {
         this.shouldAuthenticate = shouldAuthenticate;
     }
+
+    public static Builder builder(PublicKey publicKey, byte[] verifyToken) {
+        return new Builder(publicKey.getEncoded(), verifyToken);
+    }
+
+    public static Builder builder(byte[] publicKeyBytes, byte[] verifyToken) {
+        return new Builder(publicKeyBytes, verifyToken);
+    }
+
+    public static final class Builder {
+        private String serverId = "";
+        private final byte[] publicKeyBytes;
+        private final byte[] verifyToken;
+        private boolean shouldAuthenticate = true;
+
+        private Builder(byte[] publicKeyBytes, byte[] verifyToken) {
+            this.publicKeyBytes = publicKeyBytes;
+            this.verifyToken = verifyToken;
+        }
+
+        public Builder serverId(String serverId) {
+            this.serverId = serverId;
+            return this;
+        }
+
+        public Builder shouldAuthenticate(boolean shouldAuthenticate) {
+            this.shouldAuthenticate = shouldAuthenticate;
+            return this;
+        }
+
+        public WrapperLoginServerEncryptionRequest build() {
+            return new WrapperLoginServerEncryptionRequest(
+                    this.serverId, this.publicKeyBytes, this.verifyToken, this.shouldAuthenticate
+            );
+        }
+    }
 }

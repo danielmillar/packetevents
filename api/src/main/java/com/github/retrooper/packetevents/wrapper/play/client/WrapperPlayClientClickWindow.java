@@ -333,4 +333,68 @@ public class WrapperPlayClientClickWindow extends PacketWrapper<WrapperPlayClien
             return VALUES[id];
         }
     }
+
+    public static Builder builder(int windowId) {
+        return new Builder(windowId);
+    }
+
+    public static final class Builder {
+        private final int windowId;
+        private @Nullable Integer stateId = 0;
+        private int slot;
+        private int button;
+        private WindowClickType windowClickType = WindowClickType.PICKUP;
+        private @Nullable Map<Integer, Optional<HashedStack>> hashedSlots;
+        private @Nullable HashedStack carriedHashedStack;
+
+        private Builder(int windowId) {
+            this.windowId = windowId;
+        }
+
+        public Builder stateId(@Nullable Integer stateId) {
+            this.stateId = stateId;
+            return this;
+        }
+
+        public Builder slot(int slot) {
+            this.slot = slot;
+            return this;
+        }
+
+        public Builder button(int button) {
+            this.button = button;
+            return this;
+        }
+
+        public Builder windowClickType(WindowClickType windowClickType) {
+            this.windowClickType = windowClickType;
+            return this;
+        }
+
+        public Builder hashedSlots(@Nullable Map<Integer, Optional<HashedStack>> hashedSlots) {
+            this.hashedSlots = hashedSlots;
+            return this;
+        }
+
+        public Builder hashedSlot(int slot, @Nullable HashedStack stack) {
+            if (this.hashedSlots == null) {
+                this.hashedSlots = new HashMap<>();
+            }
+            this.hashedSlots.put(slot, Optional.ofNullable(stack));
+            return this;
+        }
+
+        public Builder carriedHashedStack(@Nullable HashedStack carriedHashedStack) {
+            this.carriedHashedStack = carriedHashedStack;
+            return this;
+        }
+
+        public WrapperPlayClientClickWindow build() {
+            return new WrapperPlayClientClickWindow(
+                    windowId, stateId, slot, button, windowClickType,
+                    hashedSlots != null ? hashedSlots : Collections.emptyMap(),
+                    Optional.ofNullable(carriedHashedStack)
+            );
+        }
+    }
 }

@@ -150,4 +150,65 @@ public class WrapperPlayServerOpenWindow extends PacketWrapper<WrapperPlayServer
     public void setUseProvidedWindowTitle(boolean useProvidedWindowTitle) {
         this.useProvidedWindowTitle = useProvidedWindowTitle;
     }
+
+    public static Builder builder(int containerId, int type) {
+        return new Builder(containerId).type(type);
+    }
+
+    public static Builder builder(int containerId, String legacyType) {
+        return new Builder(containerId).legacyType(legacyType);
+    }
+
+    public static final class Builder {
+        private final int containerId;
+        private int type;
+        private String legacyType;
+        private int legacySlots;
+        private int horseId;
+        private Component title = Component.empty();
+        private boolean useProvidedWindowTitle;
+
+        private Builder(int containerId) {
+            this.containerId = containerId;
+        }
+
+        public Builder type(int type) {
+            this.type = type;
+            return this;
+        }
+
+        public Builder legacyType(String legacyType) {
+            this.legacyType = legacyType;
+            return this;
+        }
+
+        public Builder legacySlots(int legacySlots) {
+            this.legacySlots = legacySlots;
+            return this;
+        }
+
+        public Builder horseId(int horseId) {
+            this.horseId = horseId;
+            return this;
+        }
+
+        public Builder title(Component title) {
+            this.title = title;
+            return this;
+        }
+
+        public Builder useProvidedWindowTitle(boolean useProvidedWindowTitle) {
+            this.useProvidedWindowTitle = useProvidedWindowTitle;
+            return this;
+        }
+
+        public WrapperPlayServerOpenWindow build() {
+            WrapperPlayServerOpenWindow packet = new WrapperPlayServerOpenWindow(containerId, type, title);
+            packet.legacyType = legacyType;
+            packet.legacySlots = legacySlots;
+            packet.horseId = horseId;
+            packet.useProvidedWindowTitle = useProvidedWindowTitle;
+            return packet;
+        }
+    }
 }

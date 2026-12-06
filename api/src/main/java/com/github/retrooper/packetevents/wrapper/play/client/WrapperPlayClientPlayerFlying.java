@@ -146,4 +146,81 @@ public class WrapperPlayClientPlayerFlying extends PacketWrapper<WrapperPlayClie
     public void setHorizontalCollision(boolean horizontalCollision) {
         this.horizontalCollision = horizontalCollision;
     }
+
+    public static Builder builder() {
+        return new Builder();
+    }
+
+    public static class Builder {
+        protected boolean positionChanged;
+        protected boolean rotationChanged;
+        protected Vector3d position = Vector3d.zero();
+        protected float yaw;
+        protected float pitch;
+        protected boolean onGround;
+        protected boolean horizontalCollision;
+
+        protected Builder() {
+        }
+
+        public Builder location(Location location) {
+            this.position = location.getPosition();
+            this.yaw = location.getYaw();
+            this.pitch = location.getPitch();
+            this.positionChanged = true;
+            this.rotationChanged = true;
+            return this;
+        }
+
+        public Builder position(Vector3d position) {
+            this.position = position;
+            this.positionChanged = true;
+            return this;
+        }
+
+        public Builder position(double x, double y, double z) {
+            this.position = new Vector3d(x, y, z);
+            this.positionChanged = true;
+            return this;
+        }
+
+        public Builder yaw(float yaw) {
+            this.yaw = yaw;
+            this.rotationChanged = true;
+            return this;
+        }
+
+        public Builder pitch(float pitch) {
+            this.pitch = pitch;
+            this.rotationChanged = true;
+            return this;
+        }
+
+        public Builder positionChanged(boolean positionChanged) {
+            this.positionChanged = positionChanged;
+            return this;
+        }
+
+        public Builder rotationChanged(boolean rotationChanged) {
+            this.rotationChanged = rotationChanged;
+            return this;
+        }
+
+        public Builder onGround(boolean onGround) {
+            this.onGround = onGround;
+            return this;
+        }
+
+        public Builder horizontalCollision(boolean horizontalCollision) {
+            this.horizontalCollision = horizontalCollision;
+            return this;
+        }
+
+        public WrapperPlayClientPlayerFlying build() {
+            return new WrapperPlayClientPlayerFlying(
+                    positionChanged, rotationChanged, onGround, horizontalCollision,
+                    new Location(position, yaw, pitch)
+            );
+        }
+    }
 }

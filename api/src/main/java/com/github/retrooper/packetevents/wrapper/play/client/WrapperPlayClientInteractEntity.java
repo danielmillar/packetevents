@@ -238,4 +238,49 @@ public class WrapperPlayClientInteractEntity extends PacketWrapper<WrapperPlayCl
         @Deprecated
         public static final InteractAction[] VALUES = values();
     }
+
+    public static Builder builder(int entityId) {
+        return new Builder(entityId);
+    }
+
+    public static final class Builder {
+        private final int entityId;
+        private InteractAction action = InteractAction.INTERACT_AT;
+        private @Nullable Vector3d location = Vector3d.zero();
+        private InteractionHand hand = InteractionHand.MAIN_HAND;
+        private boolean sneaking;
+
+        private Builder(int entityId) {
+            this.entityId = entityId;
+        }
+
+        public Builder action(InteractAction action) {
+            this.action = action;
+            return this;
+        }
+
+        public Builder location(@Nullable Vector3d location) {
+            this.location = location;
+            return this;
+        }
+
+        public Builder location(double x, double y, double z) {
+            this.location = new Vector3d(x, y, z);
+            return this;
+        }
+
+        public Builder hand(InteractionHand hand) {
+            this.hand = hand;
+            return this;
+        }
+
+        public Builder sneaking(boolean sneaking) {
+            this.sneaking = sneaking;
+            return this;
+        }
+
+        public WrapperPlayClientInteractEntity build() {
+            return new WrapperPlayClientInteractEntity(entityId, action, location, hand, sneaking);
+        }
+    }
 }

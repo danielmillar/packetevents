@@ -24,9 +24,11 @@ import com.github.retrooper.packetevents.protocol.entity.EntityPositionData;
 import com.github.retrooper.packetevents.protocol.packettype.PacketType;
 import com.github.retrooper.packetevents.protocol.vector.positionpath.LinearPositionPath;
 import com.github.retrooper.packetevents.protocol.vector.positionpath.PositionPath;
+import com.github.retrooper.packetevents.protocol.world.Location;
 import com.github.retrooper.packetevents.util.Vector3d;
 import com.github.retrooper.packetevents.wrapper.PacketWrapper;
 import org.jetbrains.annotations.ApiStatus;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * Mojang name: ClientboundEntityPositionSyncPacket
@@ -203,5 +205,109 @@ public class WrapperPlayServerEntityPositionSync extends PacketWrapper<WrapperPl
 
     public void setOnGround(boolean onGround) {
         this.onGround = onGround;
+    }
+
+    public static Builder builder(int entityId) {
+        return new Builder(entityId);
+    }
+
+    public static final class Builder {
+        private final int entityId;
+        private Vector3d position = Vector3d.zero();
+        private Vector3d deltaMovement = Vector3d.zero();
+        private @Nullable PositionPath positionPath;
+        private float yaw;
+        private float pitch;
+        private boolean onGround;
+
+        private Builder(int entityId) {
+            this.entityId = entityId;
+        }
+
+        public Builder location(Location location) {
+            this.position = location.getPosition();
+            this.positionPath = null;
+            this.yaw = location.getYaw();
+            this.pitch = location.getPitch();
+            return this;
+        }
+
+        public Builder position(Vector3d position) {
+            this.position = position;
+            this.positionPath = null;
+            return this;
+        }
+
+        public Builder position(double x, double y, double z) {
+            this.position = new Vector3d(x, y, z);
+            this.positionPath = null;
+            return this;
+        }
+
+        public Builder position(PositionPath positionPath) {
+            this.positionPath = positionPath;
+            return this;
+        }
+
+        public Builder deltaMovement(Vector3d deltaMovement) {
+            this.deltaMovement = deltaMovement;
+            return this;
+        }
+
+        public Builder deltaMovement(double x, double y, double z) {
+            this.deltaMovement = new Vector3d(x, y, z);
+            return this;
+        }
+
+        public Builder yaw(float yaw) {
+            this.yaw = yaw;
+            return this;
+        }
+
+        public Builder yRot(float yRot) {
+            this.yaw = yRot;
+            return this;
+        }
+
+        public Builder pitch(float pitch) {
+            this.pitch = pitch;
+            return this;
+        }
+
+        public Builder xRot(float xRot) {
+            this.pitch = xRot;
+            return this;
+        }
+
+        public Builder rotation(float yaw, float pitch) {
+            this.yaw = yaw;
+            this.pitch = pitch;
+            return this;
+        }
+
+        public Builder values(EntityPositionData values) {
+            this.position = values.getPosition();
+            this.deltaMovement = values.getDeltaMovement();
+            this.positionPath = null;
+            this.yaw = values.getYaw();
+            this.pitch = values.getPitch();
+            return this;
+        }
+
+        public Builder onGround(boolean onGround) {
+            this.onGround = onGround;
+            return this;
+        }
+
+        public WrapperPlayServerEntityPositionSync build() {
+            if (this.positionPath != null) {
+                return new WrapperPlayServerEntityPositionSync(
+                        entityId, positionPath, yaw, pitch, onGround
+                );
+            }
+            return new WrapperPlayServerEntityPositionSync(
+                    entityId, new EntityPositionData(position, deltaMovement, yaw, pitch), onGround
+            );
+        }
     }
 }

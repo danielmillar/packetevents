@@ -156,4 +156,56 @@ public class WrapperPlayClientUpdateCommandBlock extends PacketWrapper<WrapperPl
             return VALUES[id];
         }
     }
+
+    public static Builder builder(Vector3i position) {
+        return new Builder(position);
+    }
+
+    public static Builder builder(int x, int y, int z) {
+        return new Builder(new Vector3i(x, y, z));
+    }
+
+    public static final class Builder {
+        private final Vector3i position;
+        private String command = "";
+        private CommandBlockMode mode = CommandBlockMode.REDSTONE;
+        private boolean doesTrackOutput;
+        private boolean conditional;
+        private boolean automatic;
+
+        private Builder(Vector3i position) {
+            this.position = position;
+        }
+
+        public Builder command(String command) {
+            this.command = command;
+            return this;
+        }
+
+        public Builder mode(CommandBlockMode mode) {
+            this.mode = mode;
+            return this;
+        }
+
+        public Builder doesTrackOutput(boolean doesTrackOutput) {
+            this.doesTrackOutput = doesTrackOutput;
+            return this;
+        }
+
+        public Builder conditional(boolean conditional) {
+            this.conditional = conditional;
+            return this;
+        }
+
+        public Builder automatic(boolean automatic) {
+            this.automatic = automatic;
+            return this;
+        }
+
+        public WrapperPlayClientUpdateCommandBlock build() {
+            return new WrapperPlayClientUpdateCommandBlock(
+                    position, command, mode, doesTrackOutput, conditional, automatic
+            );
+        }
+    }
 }

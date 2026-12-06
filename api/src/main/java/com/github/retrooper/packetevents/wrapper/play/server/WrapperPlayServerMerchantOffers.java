@@ -23,6 +23,7 @@ import com.github.retrooper.packetevents.protocol.packettype.PacketType;
 import com.github.retrooper.packetevents.protocol.recipe.data.MerchantOffer;
 import com.github.retrooper.packetevents.wrapper.PacketWrapper;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class WrapperPlayServerMerchantOffers extends PacketWrapper<WrapperPlayServerMerchantOffers> {
@@ -124,5 +125,58 @@ public class WrapperPlayServerMerchantOffers extends PacketWrapper<WrapperPlaySe
 
     public void setCanRestock(boolean canRestock) {
         this.canRestock = canRestock;
+    }
+
+    public static Builder builder(int containerId) {
+        return new Builder(containerId);
+    }
+
+    public static final class Builder {
+        private final int containerId;
+        private List<MerchantOffer> merchantOffers = new ArrayList<>();
+        private int villagerLevel = 1;
+        private int villagerXp;
+        private boolean showProgress = true;
+        private boolean canRestock = true;
+
+        private Builder(int containerId) {
+            this.containerId = containerId;
+        }
+
+        public Builder merchantOffers(List<MerchantOffer> merchantOffers) {
+            this.merchantOffers = merchantOffers;
+            return this;
+        }
+
+        public Builder addOffer(MerchantOffer offer) {
+            this.merchantOffers.add(offer);
+            return this;
+        }
+
+        public Builder villagerLevel(int villagerLevel) {
+            this.villagerLevel = villagerLevel;
+            return this;
+        }
+
+        public Builder villagerXp(int villagerXp) {
+            this.villagerXp = villagerXp;
+            return this;
+        }
+
+        public Builder showProgress(boolean showProgress) {
+            this.showProgress = showProgress;
+            return this;
+        }
+
+        public Builder canRestock(boolean canRestock) {
+            this.canRestock = canRestock;
+            return this;
+        }
+
+        public WrapperPlayServerMerchantOffers build() {
+            return new WrapperPlayServerMerchantOffers(
+                    containerId, merchantOffers, villagerLevel, villagerXp, showProgress, canRestock
+            );
+        }
     }
 }

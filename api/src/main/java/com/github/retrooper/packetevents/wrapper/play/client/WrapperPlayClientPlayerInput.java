@@ -149,4 +149,60 @@ public class WrapperPlayClientPlayerInput extends PacketWrapper<WrapperPlayClien
     public void setSprint(boolean sprint) {
         this.sprint = sprint;
     }
+
+    public static Builder builder() {
+        return new Builder();
+    }
+
+    public static final class Builder {
+        private boolean forward;
+        private boolean backward;
+        private boolean left;
+        private boolean right;
+        private boolean jump;
+        private boolean shift;
+        private boolean sprint;
+
+        private Builder() {
+        }
+
+        public Builder forward(boolean forward) {
+            this.forward = forward;
+            return this;
+        }
+
+        public Builder backward(boolean backward) {
+            this.backward = backward;
+            return this;
+        }
+
+        public Builder left(boolean left) {
+            this.left = left;
+            return this;
+        }
+
+        public Builder right(boolean right) {
+            this.right = right;
+            return this;
+        }
+
+        public Builder jump(boolean jump) {
+            this.jump = jump;
+            return this;
+        }
+
+        public Builder shift(boolean shift) {
+            this.shift = shift;
+            return this;
+        }
+
+        public Builder sprint(boolean sprint) {
+            this.sprint = sprint;
+            return this;
+        }
+
+        public WrapperPlayClientPlayerInput build() {
+            return new WrapperPlayClientPlayerInput(forward, backward, left, right, jump, shift, sprint);
+        }
+    }
 }

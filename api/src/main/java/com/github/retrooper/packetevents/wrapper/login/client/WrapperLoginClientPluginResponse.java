@@ -90,4 +90,51 @@ public class WrapperLoginClientPluginResponse extends PacketWrapper<WrapperLogin
     public void setData(byte[] data) {
         this.data = data;
     }
+
+    public static Builder builder(int messageId) {
+        return new Builder(ClientVersion.getLatest(), messageId);
+    }
+
+    public static Builder builder(ClientVersion clientVersion, int messageId) {
+        return new Builder(clientVersion, messageId);
+    }
+
+    public static final class Builder {
+        private ClientVersion clientVersion;
+        private final int messageId;
+        private boolean successful;
+        private boolean successfulExplicit;
+        private byte[] data = new byte[0];
+
+        private Builder(ClientVersion clientVersion, int messageId) {
+            this.clientVersion = clientVersion;
+            this.messageId = messageId;
+        }
+
+        public Builder clientVersion(ClientVersion clientVersion) {
+            this.clientVersion = clientVersion;
+            return this;
+        }
+
+        public Builder successful(boolean successful) {
+            this.successful = successful;
+            this.successfulExplicit = true;
+            return this;
+        }
+
+        public Builder data(byte[] data) {
+            this.data = data;
+            if (!this.successfulExplicit) {
+                this.successful = data != null;
+            }
+            return this;
+        }
+
+        public WrapperLoginClientPluginResponse build() {
+            return new WrapperLoginClientPluginResponse(
+                    this.clientVersion, this.messageId, this.successful,
+                    this.data != null ? this.data : new byte[0]
+            );
+        }
+    }
 }

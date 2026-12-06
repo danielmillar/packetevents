@@ -34,6 +34,7 @@ import com.github.retrooper.packetevents.wrapper.PacketWrapper;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 
@@ -594,5 +595,174 @@ public class WrapperPlayServerJoinGame extends PacketWrapper<WrapperPlayServerJo
 
     public void setEnforcesSecureChat(boolean enforcesSecureChat) {
         this.enforcesSecureChat = enforcesSecureChat;
+    }
+
+    public static Builder builder(int entityId) {
+        return new Builder(entityId);
+    }
+
+    public static final class Builder {
+        private final int entityId;
+        private boolean hardcore;
+        private GameMode gameMode = GameMode.SURVIVAL;
+        private @Nullable GameMode previousGameMode;
+        private @Nullable List<String> worldNames;
+        private NBTCompound dimensionCodec = new NBTCompound();
+        private @Nullable DimensionType dimensionType = DimensionTypes.OVERWORLD;
+        private @Nullable DimensionTypeRef dimensionTypeRef;
+        private Difficulty difficulty = Difficulty.NORMAL;
+        private String worldName = "minecraft:overworld";
+        private long hashedSeed;
+        private int maxPlayers = 20;
+        private int viewDistance = 10;
+        private int simulationDistance = 10;
+        private boolean reducedDebugInfo;
+        private boolean enableRespawnScreen = true;
+        private boolean limitedCrafting;
+        private boolean isDebug;
+        private boolean isFlat;
+        private @Nullable WorldBlockPosition lastDeathPosition;
+        private @Nullable Integer portalCooldown = 0;
+        private int seaLevel = FALLBACK_SEA_LEVEL;
+        private boolean onlineMode = true;
+        private boolean enforcesSecureChat;
+
+        private Builder(int entityId) {
+            this.entityId = entityId;
+        }
+
+        public Builder hardcore(boolean hardcore) {
+            this.hardcore = hardcore;
+            return this;
+        }
+
+        public Builder gameMode(GameMode gameMode) {
+            this.gameMode = gameMode;
+            return this;
+        }
+
+        public Builder previousGameMode(@Nullable GameMode previousGameMode) {
+            this.previousGameMode = previousGameMode;
+            return this;
+        }
+
+        public Builder worldNames(List<String> worldNames) {
+            this.worldNames = worldNames;
+            return this;
+        }
+
+        public Builder dimensionCodec(NBTCompound dimensionCodec) {
+            this.dimensionCodec = dimensionCodec;
+            return this;
+        }
+
+        public Builder dimensionType(DimensionType dimensionType) {
+            this.dimensionType = dimensionType;
+            this.dimensionTypeRef = null;
+            return this;
+        }
+
+        public Builder dimensionTypeRef(DimensionTypeRef dimensionTypeRef) {
+            this.dimensionTypeRef = dimensionTypeRef;
+            this.dimensionType = null;
+            return this;
+        }
+
+        public Builder difficulty(Difficulty difficulty) {
+            this.difficulty = difficulty;
+            return this;
+        }
+
+        public Builder worldName(String worldName) {
+            this.worldName = worldName;
+            return this;
+        }
+
+        public Builder hashedSeed(long hashedSeed) {
+            this.hashedSeed = hashedSeed;
+            return this;
+        }
+
+        public Builder maxPlayers(int maxPlayers) {
+            this.maxPlayers = maxPlayers;
+            return this;
+        }
+
+        public Builder viewDistance(int viewDistance) {
+            this.viewDistance = viewDistance;
+            return this;
+        }
+
+        public Builder simulationDistance(int simulationDistance) {
+            this.simulationDistance = simulationDistance;
+            return this;
+        }
+
+        public Builder reducedDebugInfo(boolean reducedDebugInfo) {
+            this.reducedDebugInfo = reducedDebugInfo;
+            return this;
+        }
+
+        public Builder enableRespawnScreen(boolean enableRespawnScreen) {
+            this.enableRespawnScreen = enableRespawnScreen;
+            return this;
+        }
+
+        public Builder limitedCrafting(boolean limitedCrafting) {
+            this.limitedCrafting = limitedCrafting;
+            return this;
+        }
+
+        public Builder debug(boolean isDebug) {
+            this.isDebug = isDebug;
+            return this;
+        }
+
+        public Builder flat(boolean isFlat) {
+            this.isFlat = isFlat;
+            return this;
+        }
+
+        public Builder lastDeathPosition(@Nullable WorldBlockPosition lastDeathPosition) {
+            this.lastDeathPosition = lastDeathPosition;
+            return this;
+        }
+
+        public Builder portalCooldown(@Nullable Integer portalCooldown) {
+            this.portalCooldown = portalCooldown;
+            return this;
+        }
+
+        public Builder seaLevel(int seaLevel) {
+            this.seaLevel = seaLevel;
+            return this;
+        }
+
+        public Builder onlineMode(boolean onlineMode) {
+            this.onlineMode = onlineMode;
+            return this;
+        }
+
+        public Builder enforcesSecureChat(boolean enforcesSecureChat) {
+            this.enforcesSecureChat = enforcesSecureChat;
+            return this;
+        }
+
+        public WrapperPlayServerJoinGame build() {
+            List<String> resolvedWorldNames = this.worldNames != null
+                    ? this.worldNames
+                    : Collections.singletonList(this.worldName);
+            WrapperPlayServerJoinGame packet = new WrapperPlayServerJoinGame(
+                    entityId, hardcore, gameMode, previousGameMode, resolvedWorldNames,
+                    dimensionCodec, dimensionTypeRef, difficulty, worldName, hashedSeed,
+                    maxPlayers, viewDistance, simulationDistance, reducedDebugInfo,
+                    enableRespawnScreen, limitedCrafting, isDebug, isFlat,
+                    lastDeathPosition, portalCooldown, seaLevel, onlineMode, enforcesSecureChat
+            );
+            if (dimensionTypeRef == null && dimensionType != null) {
+                packet.setDimensionType(dimensionType);
+            }
+            return packet;
+        }
     }
 }

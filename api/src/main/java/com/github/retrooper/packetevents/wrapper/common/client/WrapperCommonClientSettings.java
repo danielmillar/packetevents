@@ -224,4 +224,96 @@ public class WrapperCommonClientSettings<T extends WrapperCommonClientSettings<T
         DECREASED,
         MINIMAL,
     }
+
+    public static Builder builder(PacketTypeCommon packetType) {
+        return new Builder(packetType);
+    }
+
+    public static final class Builder {
+        private final PacketTypeCommon packetType;
+        private String locale = "en_us";
+        private int viewDistance = 12;
+        private ChatVisibility chatVisibility = ChatVisibility.FULL;
+        private boolean chatColors = true;
+        private byte skinMask = SkinSection.ALL.getMask();
+        private HumanoidArm mainHand = HumanoidArm.RIGHT;
+        private boolean textFilteringEnabled;
+        private boolean allowServerListings = true;
+        private ParticleStatus particleStatus = ParticleStatus.ALL;
+        private byte ignoredDifficulty;
+
+        private Builder(PacketTypeCommon packetType) {
+            this.packetType = packetType;
+        }
+
+        public Builder locale(String locale) {
+            this.locale = locale;
+            return this;
+        }
+
+        public Builder viewDistance(int viewDistance) {
+            this.viewDistance = viewDistance;
+            return this;
+        }
+
+        public Builder chatVisibility(ChatVisibility chatVisibility) {
+            this.chatVisibility = chatVisibility;
+            return this;
+        }
+
+        public Builder chatColors(boolean chatColors) {
+            this.chatColors = chatColors;
+            return this;
+        }
+
+        public Builder skinMask(byte skinMask) {
+            this.skinMask = skinMask;
+            return this;
+        }
+
+        public Builder visibleSkinSections(SkinSection visibleSkinSection) {
+            this.skinMask = visibleSkinSection.getMask();
+            return this;
+        }
+
+        public Builder skinSectionVisible(SkinSection section, boolean visible) {
+            this.skinMask = section.set(this.skinMask, visible);
+            return this;
+        }
+
+        public Builder mainHand(HumanoidArm mainHand) {
+            this.mainHand = mainHand;
+            return this;
+        }
+
+        public Builder textFilteringEnabled(boolean textFilteringEnabled) {
+            this.textFilteringEnabled = textFilteringEnabled;
+            return this;
+        }
+
+        public Builder allowServerListings(boolean allowServerListings) {
+            this.allowServerListings = allowServerListings;
+            return this;
+        }
+
+        public Builder particleStatus(ParticleStatus particleStatus) {
+            this.particleStatus = particleStatus;
+            return this;
+        }
+
+        @ApiStatus.Obsolete
+        public Builder ignoredDifficulty(byte ignoredDifficulty) {
+            this.ignoredDifficulty = ignoredDifficulty;
+            return this;
+        }
+
+        public WrapperCommonClientSettings<?> build() {
+            return new WrapperCommonClientSettings<>(
+                    this.packetType, this.locale, this.viewDistance,
+                    this.chatVisibility, this.chatColors, this.skinMask,
+                    this.mainHand, this.textFilteringEnabled, this.allowServerListings,
+                    this.particleStatus, this.ignoredDifficulty
+            );
+        }
+    }
 }

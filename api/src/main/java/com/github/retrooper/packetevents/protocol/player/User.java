@@ -38,6 +38,7 @@ import com.github.retrooper.packetevents.util.adventure.AdventureSerializer;
 import com.github.retrooper.packetevents.util.mappings.IRegistry;
 import com.github.retrooper.packetevents.util.mappings.IRegistryHolder;
 import com.github.retrooper.packetevents.wrapper.PacketWrapper;
+import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerBundle;
 import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerCloseWindow;
 import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerSetTitleSubtitle;
 import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerSetTitleText;
@@ -49,6 +50,8 @@ import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.Nullable;
 
 import java.net.InetSocketAddress;
+import java.util.Arrays;
+import java.util.Collection;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
@@ -225,8 +228,123 @@ public class User implements IRegistryHolder {
         PacketEvents.getAPI().getProtocolManager().sendPacket(channel, buffer);
     }
 
+    private static final int MAX_BUNDLE_PACKETS = 4096;
+
     public void sendPacket(PacketWrapper<?> wrapper) {
         PacketEvents.getAPI().getProtocolManager().sendPacket(channel, wrapper);
+    }
+
+    public void sendPackets(PacketWrapper<?>... wrappers) {
+        if (wrappers == null || wrappers.length == 0) {
+            return;
+        }
+        sendPackets(Arrays.asList(wrappers));
+    }
+
+    public void sendPackets(Collection<? extends PacketWrapper<?>> wrappers) {
+        if (wrappers == null || wrappers.isEmpty()) {
+            return;
+        }
+        for (PacketWrapper<?> wrapper : wrappers) {
+            if (wrapper != null) {
+                writePacket(wrapper);
+            }
+        }
+        flushPackets();
+    }
+
+    public void sendPacketsSilently(PacketWrapper<?>... wrappers) {
+        if (wrappers == null || wrappers.length == 0) {
+            return;
+        }
+        sendPacketsSilently(Arrays.asList(wrappers));
+    }
+
+    public void sendPacketsSilently(Collection<? extends PacketWrapper<?>> wrappers) {
+        if (wrappers == null || wrappers.isEmpty()) {
+            return;
+        }
+        for (PacketWrapper<?> wrapper : wrappers) {
+            if (wrapper != null) {
+                writePacketSilently(wrapper);
+            }
+        }
+        flushPackets();
+    }
+
+    public void sendPacketBundle(PacketWrapper<?>... wrappers) {
+        if (wrappers == null || wrappers.length == 0) {
+            return;
+        }
+        sendPacketBundle(Arrays.asList(wrappers));
+    }
+
+    public void sendPacketBundle(Collection<? extends PacketWrapper<?>> wrappers) {
+        sendPacketBundleInternal(wrappers, false);
+    }
+
+    public void sendPacketBundleSilently(PacketWrapper<?>... wrappers) {
+        if (wrappers == null || wrappers.length == 0) {
+            return;
+        }
+        sendPacketBundleSilently(Arrays.asList(wrappers));
+    }
+
+    public void sendPacketBundleSilently(Collection<? extends PacketWrapper<?>> wrappers) {
+        sendPacketBundleInternal(wrappers, true);
+    }
+
+    private void sendPacketBundleInternal(Collection<? extends PacketWrapper<?>> wrappers, boolean silent) {
+        if (wrappers == null || wrappers.isEmpty()) {
+            return;
+        }
+        int nonNullCount = 0;
+        PacketWrapper<?> single = null;
+        for (PacketWrapper<?> wrapper : wrappers) {
+            if (wrapper != null) {
+                nonNullCount++;
+                single = wrapper;
+            }
+        }
+        if (nonNullCount == 0) {
+            return;
+        }
+        if (nonNullCount == 1) {
+            if (silent) {
+                sendPacketSilently(single);
+            } else {
+                sendPacket(single);
+            }
+            return;
+        }
+        WrapperPlayServerBundle delimiter = new WrapperPlayServerBundle();
+        int inCurrentBundle = 0;
+        for (PacketWrapper<?> wrapper : wrappers) {
+            if (wrapper == null) {
+                continue;
+            }
+            if (inCurrentBundle == 0) {
+                writeBundlePacket(delimiter, silent);
+            }
+            writeBundlePacket(wrapper, silent);
+            inCurrentBundle++;
+            if (inCurrentBundle == MAX_BUNDLE_PACKETS) {
+                writeBundlePacket(delimiter, silent);
+                inCurrentBundle = 0;
+            }
+        }
+        if (inCurrentBundle > 0) {
+            writeBundlePacket(delimiter, silent);
+        }
+        flushPackets();
+    }
+
+    private void writeBundlePacket(PacketWrapper<?> wrapper, boolean silent) {
+        if (silent) {
+            writePacketSilently(wrapper);
+        } else {
+            writePacket(wrapper);
+        }
     }
 
     public void sendPacketSilently(Object buffer) {

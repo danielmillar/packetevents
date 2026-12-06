@@ -28,6 +28,8 @@ import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.Collection;
+
 public interface PlayerManager {
     int getPing(@NotNull Object player);
 
@@ -56,6 +58,48 @@ public interface PlayerManager {
     }
     default void sendPacket(@NotNull Object player, @NotNull PacketWrapper<?> wrapper) {
         PacketEvents.getAPI().getProtocolManager().sendPacket(getChannel(player), wrapper);
+    }
+
+    default void sendPackets(@NotNull Object player, @NotNull PacketWrapper<?>... wrappers) {
+        User user = getUser(player);
+        if (user != null) {
+            user.sendPackets(wrappers);
+        }
+    }
+
+    default void sendPackets(@NotNull Object player, @NotNull Collection<? extends PacketWrapper<?>> wrappers) {
+        User user = getUser(player);
+        if (user != null) {
+            user.sendPackets(wrappers);
+        }
+    }
+
+    default void sendPacketBundle(@NotNull Object player, @NotNull PacketWrapper<?>... wrappers) {
+        User user = getUser(player);
+        if (user != null) {
+            user.sendPacketBundle(wrappers);
+        }
+    }
+
+    default void sendPacketBundle(@NotNull Object player, @NotNull Collection<? extends PacketWrapper<?>> wrappers) {
+        User user = getUser(player);
+        if (user != null) {
+            user.sendPacketBundle(wrappers);
+        }
+    }
+
+    default void sendPacketBundleSilently(@NotNull Object player, @NotNull PacketWrapper<?>... wrappers) {
+        User user = getUser(player);
+        if (user != null) {
+            user.sendPacketBundleSilently(wrappers);
+        }
+    }
+
+    default void sendPacketBundleSilently(@NotNull Object player, @NotNull Collection<? extends PacketWrapper<?>> wrappers) {
+        User user = getUser(player);
+        if (user != null) {
+            user.sendPacketBundleSilently(wrappers);
+        }
     }
 
     default void sendPacketSilently(@NotNull Object player, @NotNull Object byteBuf) {

@@ -18,9 +18,14 @@
 
 package com.github.retrooper.packetevents.event;
 
+import com.github.retrooper.packetevents.protocol.packettype.PacketTypeCommon;
+import com.github.retrooper.packetevents.wrapper.PacketWrapper;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.Nullable;
 import org.jspecify.annotations.NullMarked;
+
+import java.util.function.BiConsumer;
+import java.util.function.Function;
 
 @NullMarked
 @ApiStatus.NonExtendable
@@ -54,6 +59,50 @@ public class EventManager {
     public final void callEvent(PacketEvent event, @Nullable Runnable postCallListenerAction, boolean clientListeners) {
         EventContainer container = clientListeners ? this.clientListeners : this.serverListeners;
         container.callEvent(event, postCallListenerAction);
+    }
+
+    public PacketListenerBuilder listener() {
+        return PacketListenerBuilder.builder(this);
+    }
+
+    public <T extends PacketWrapper<?>> PacketListenerCommon onReceive(
+            PacketTypeCommon packetType,
+            Function<PacketReceiveEvent, T> decoder,
+            BiConsumer<PacketReceiveEvent, T> handler
+    ) {
+        return this.onReceive(packetType, PacketListenerPriority.NORMAL, decoder, handler);
+    }
+
+    public <T extends PacketWrapper<?>> PacketListenerCommon onReceive(
+            PacketTypeCommon packetType,
+            PacketListenerPriority priority,
+            Function<PacketReceiveEvent, T> decoder,
+            BiConsumer<PacketReceiveEvent, T> handler
+    ) {
+        return this.listener()
+                .priority(priority)
+                .onReceive(packetType, decoder, handler)
+                .register();
+    }
+
+    public <T extends PacketWrapper<?>> PacketListenerCommon onSend(
+            PacketTypeCommon packetType,
+            Function<PacketSendEvent, T> decoder,
+            BiConsumer<PacketSendEvent, T> handler
+    ) {
+        return this.onSend(packetType, PacketListenerPriority.NORMAL, decoder, handler);
+    }
+
+    public <T extends PacketWrapper<?>> PacketListenerCommon onSend(
+            PacketTypeCommon packetType,
+            PacketListenerPriority priority,
+            Function<PacketSendEvent, T> decoder,
+            BiConsumer<PacketSendEvent, T> handler
+    ) {
+        return this.listener()
+                .priority(priority)
+                .onSend(packetType, decoder, handler)
+                .register();
     }
 
     /**

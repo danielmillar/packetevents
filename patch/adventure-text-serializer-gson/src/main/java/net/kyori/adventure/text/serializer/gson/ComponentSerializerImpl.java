@@ -166,13 +166,7 @@ final class ComponentSerializerImpl extends TypeAdapter<Component> {
             } else if (fieldName.equals(TRANSLATE_FALLBACK)) {
                 translateFallback = in.nextString();
             } else if (fieldName.equals(TRANSLATE_WITH)) {
-                // packetevents patch start
-                if (BackwardCompatUtil.IS_4_15_0_OR_NEWER) {
-                    translateWith = this.gson.fromJson(in, TRANSLATABLE_ARGUMENT_LIST_TYPE);
-                } else {
-                    translateWith = this.gson.fromJson(in, COMPONENT_LIST_TYPE);
-                }
-                // packetevents patch end
+                translateWith = this.gson.fromJson(in, TRANSLATABLE_ARGUMENT_LIST_TYPE);
             } else if (fieldName.equals(SCORE)) {
                 in.beginObject();
                 while (in.hasNext()) {
@@ -213,12 +207,10 @@ final class ComponentSerializerImpl extends TypeAdapter<Component> {
                 atlas = this.gson.fromJson(in, SerializerFactory.KEY_TYPE);
             } else if (fieldName.equals(OBJECT_SPRITE)) {
                 sprite = this.gson.fromJson(in, SerializerFactory.KEY_TYPE);
-                // packetevents patch start
-            } else if (BackwardCompatUtil.IS_4_25_0_OR_NEWER && fieldName.equals(OBJECT_PLAYER)) {
+            } else if (fieldName.equals(OBJECT_PLAYER)) {
                 PlayerHeadObjectContents.Builder playerHeadContents = (PlayerHeadObjectContents.Builder) playerHeadContents0;
                 if (playerHeadContents == null) playerHeadContents = ObjectContents.playerHead();
                 playerHeadContents0 = playerHeadContents;
-                // packetevents patch end
                 final JsonToken playerToken = in.peek();
                 // `player` can be either just the name or a partial profile
                 if (playerToken == JsonToken.STRING) {
@@ -261,11 +253,9 @@ final class ComponentSerializerImpl extends TypeAdapter<Component> {
                 } else {
                     in.skipValue();
                 }
-                // packetevents patch start
-            } else if (BackwardCompatUtil.IS_4_25_0_OR_NEWER && fieldName.equals(OBJECT_HAT)) {
+            } else if (fieldName.equals(OBJECT_HAT)) {
                 if (playerHeadContents0 == null) playerHeadContents0 = ObjectContents.playerHead();
                 ((PlayerHeadObjectContents.Builder) playerHeadContents0).hat(in.nextBoolean());
-                // packetevents patch end
             } else {
                 style.add(fieldName, this.gson.fromJson(in, JsonElement.class));
             }
@@ -275,20 +265,12 @@ final class ComponentSerializerImpl extends TypeAdapter<Component> {
         if (text != null) {
             builder = Component.text().content(text);
         } else if (translate != null) {
-            // packetevents patch start
             TranslatableComponent.Builder i18nBuilder;
             builder = i18nBuilder = Component.translatable().key(translate);
             if (translateWith != null) {
-                if (BackwardCompatUtil.IS_4_15_0_OR_NEWER) {
-                    i18nBuilder.arguments(translateWith);
-                } else {
-                    i18nBuilder.args(translateWith);
-                }
+                i18nBuilder.arguments(translateWith);
             }
-            if (BackwardCompatUtil.IS_4_13_0_OR_NEWER) {
-                i18nBuilder.fallback(translateFallback);
-            }
-            // packetevents patch end
+            i18nBuilder.fallback(translateFallback);
         } else if (scoreName != null && scoreObjective != null) {
             if (scoreValue == null) {
                 builder = Component.score().name(scoreName).objective(scoreObjective);
@@ -371,29 +353,15 @@ final class ComponentSerializerImpl extends TypeAdapter<Component> {
             final TranslatableComponent translatable = (TranslatableComponent) value;
             out.name(TRANSLATE);
             out.value(translatable.key());
-            // packetevents patch start
-            if (BackwardCompatUtil.IS_4_13_0_OR_NEWER) {
-                final @Nullable String fallback = translatable.fallback();
-                if (fallback != null) {
-                    out.name(TRANSLATE_FALLBACK);
-                    out.value(fallback);
-                }
+            final @Nullable String fallback = translatable.fallback();
+            if (fallback != null) {
+                out.name(TRANSLATE_FALLBACK);
+                out.value(fallback);
             }
-            boolean argsPresent;
-            if (BackwardCompatUtil.IS_4_15_0_OR_NEWER) {
-                argsPresent = !translatable.arguments().isEmpty();
-            } else {
-                argsPresent = !translatable.args().isEmpty();
-            }
-            if (argsPresent) {
+            if (!translatable.arguments().isEmpty()) {
                 out.name(TRANSLATE_WITH);
-                if (BackwardCompatUtil.IS_4_15_0_OR_NEWER) {
-                    this.gson.toJson(translatable.arguments(), TRANSLATABLE_ARGUMENT_LIST_TYPE, out);
-                } else {
-                    this.gson.toJson(translatable.args(), COMPONENT_LIST_TYPE, out);
-                }
+                this.gson.toJson(translatable.arguments(), TRANSLATABLE_ARGUMENT_LIST_TYPE, out);
             }
-            // packetevents patch end
         } else if (value instanceof ScoreComponent) {
             final ScoreComponent score = (ScoreComponent) value;
             out.name(SCORE);
@@ -434,7 +402,7 @@ final class ComponentSerializerImpl extends TypeAdapter<Component> {
             } else {
                 throw notSureHowToSerialize(value);
             }
-        } else if (BackwardCompatUtil.IS_4_25_0_OR_NEWER && value instanceof ObjectComponent) { // packetevents patch
+        } else if (value instanceof ObjectComponent) {
             final ObjectComponent objectComponent = (ObjectComponent) value;
             final ObjectContents contents = objectComponent.contents();
             if (contents instanceof SpriteObjectContents) {

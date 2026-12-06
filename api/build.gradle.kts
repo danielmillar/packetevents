@@ -69,10 +69,6 @@ mappingCompression {
 }
 
 tasks {
-    assemble {
-        setDependsOn(dependsOn.filterNot { it == "shadowNoAdventure" })
-    }
-
     javadoc {
         val options = options as StandardJavadocDocletOptions
         options.use(true)

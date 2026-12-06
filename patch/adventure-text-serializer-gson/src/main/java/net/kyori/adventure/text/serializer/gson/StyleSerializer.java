@@ -96,12 +96,11 @@ final class StyleSerializer extends TypeAdapter<Style> {
         }
     }
 
-    static TypeAdapter<Style> create(final net.kyori.adventure.text.serializer.json.@Nullable LegacyHoverEventSerializer legacyHover, final @Nullable BackwardCompatUtil.ShowAchievementToComponent compatShowAchievement, final OptionState features, final Gson gson) { // packetevents patch
+    static TypeAdapter<Style> create(final net.kyori.adventure.text.serializer.json.@Nullable LegacyHoverEventSerializer legacyHover, final OptionState features, final Gson gson) {
         final JSONOptions.HoverEventValueMode hoverMode = features.value(JSONOptions.EMIT_HOVER_EVENT_TYPE);
         final JSONOptions.ClickEventValueMode clickMode = features.value(JSONOptions.EMIT_CLICK_EVENT_TYPE);
         return new StyleSerializer(
                 legacyHover,
-                compatShowAchievement, // packetevents patch
                 hoverMode == JSONOptions.HoverEventValueMode.VALUE_FIELD || hoverMode == JSONOptions.HoverEventValueMode.ALL,
                 hoverMode == JSONOptions.HoverEventValueMode.CAMEL_CASE || hoverMode == JSONOptions.HoverEventValueMode.ALL,
                 hoverMode == JSONOptions.HoverEventValueMode.SNAKE_CASE || hoverMode == JSONOptions.HoverEventValueMode.ALL,
@@ -116,7 +115,6 @@ final class StyleSerializer extends TypeAdapter<Style> {
     }
 
     private final net.kyori.adventure.text.serializer.json.LegacyHoverEventSerializer legacyHover;
-    private final BackwardCompatUtil.ShowAchievementToComponent compatShowAchievement; // packetevents patch
     private final boolean emitValueFieldHover;
     private final boolean emitCamelCaseHover;
     private final boolean emitSnakeCaseHover;
@@ -130,7 +128,6 @@ final class StyleSerializer extends TypeAdapter<Style> {
 
     private StyleSerializer(
             final net.kyori.adventure.text.serializer.json.@Nullable LegacyHoverEventSerializer legacyHover,
-            final @Nullable BackwardCompatUtil.ShowAchievementToComponent compatShowAchievement, // packetevents patch
             final boolean emitValueFieldHover,
             final boolean emitCamelCaseHover,
             final boolean emitSnakeCaseHover,
@@ -143,7 +140,6 @@ final class StyleSerializer extends TypeAdapter<Style> {
             final Gson gson
     ) {
         this.legacyHover = legacyHover;
-        this.compatShowAchievement = compatShowAchievement; // packetevents patch
         this.emitValueFieldHover = emitValueFieldHover;
         this.emitCamelCaseHover = emitCamelCaseHover;
         this.emitSnakeCaseHover = emitSnakeCaseHover;
@@ -172,7 +168,7 @@ final class StyleSerializer extends TypeAdapter<Style> {
                 } else if (color.decoration != null) {
                     style.decoration(color.decoration, TextDecoration.State.TRUE);
                 }
-            } else if (BackwardCompatUtil.IS_4_18_0_OR_NEWER && fieldName.equals(SHADOW_COLOR)) { // packetevents patch
+            } else if (fieldName.equals(SHADOW_COLOR)) {
                 style.shadowColor(this.gson.fromJson(in, SerializerFactory.SHADOW_COLOR_TYPE));
             } else if (TextDecoration.NAMES.keys().contains(fieldName)) {
                 style.decoration(TextDecoration.NAMES.value(fieldName), GsonHacks.readBoolean(in));
@@ -245,11 +241,7 @@ final class StyleSerializer extends TypeAdapter<Style> {
                             break;
                         case "custom":
                             if (key != null) {
-                                if (BackwardCompatUtil.IS_4_23_0_OR_NEWER) {
-                                    style.clickEvent(ClickEvent.custom(key, BinaryTagHolder.binaryTagHolder(value)));
-                                } else {
-                                    style.clickEvent(ClickEvent.custom(key, value));
-                                }
+                                style.clickEvent(ClickEvent.custom(key, BinaryTagHolder.binaryTagHolder(value)));
                             }
                             break;
                     }
@@ -264,22 +256,14 @@ final class StyleSerializer extends TypeAdapter<Style> {
                         continue;
                     }
 
-                    // packetevents patch begin
                     final String actionString = this.gson.fromJson(serializedAction, SerializerFactory.STRING_TYPE);
-                    boolean isShowAchievement = false;
                     @SuppressWarnings("rawtypes")
                     HoverEvent.Action action;
                     if (actionString.equals("show_achievement")) {
-                        try {
-                            action = HoverEvent.Action.SHOW_ACHIEVEMENT;
-                        } catch (final NoSuchFieldError e) {
-                            action = HoverEvent.Action.SHOW_TEXT;
-                        }
-                        isShowAchievement = true;
+                        action = HoverEvent.Action.SHOW_TEXT;
                     } else {
                         action = this.gson.fromJson(serializedAction, SerializerFactory.HOVER_ACTION_TYPE);
                     }
-                    // packetevents patch end
                     if (action.readable()) {
                         final @Nullable Object value;
                         final Class<?> actionType = action.type();
@@ -307,15 +291,8 @@ final class StyleSerializer extends TypeAdapter<Style> {
                                 }
                                 value = null;
                             } else if (Component.class.isAssignableFrom(actionType)) {
-                                // packetevents patch begin
-                                if (isShowAchievement && this.compatShowAchievement != null) {
-                                    final String id = this.gson.fromJson(element, SerializerFactory.STRING_TYPE);
-                                    value = this.compatShowAchievement.convert(id);
-                                } else {
-                                    final Component rawValue = this.gson.fromJson(element, SerializerFactory.COMPONENT_TYPE);
-                                    value = this.legacyHoverEventContents(action, rawValue);
-                                }
-                                // packetevents patch end
+                                final Component rawValue = this.gson.fromJson(element, SerializerFactory.COMPONENT_TYPE);
+                                value = this.legacyHoverEventContents(action, rawValue);
                             } else if (String.class.isAssignableFrom(actionType)) {
                                 value = this.gson.fromJson(element, SerializerFactory.STRING_TYPE);
                             } else {
@@ -393,15 +370,11 @@ final class StyleSerializer extends TypeAdapter<Style> {
             this.gson.toJson(color, SerializerFactory.COLOR_TYPE, out);
         }
 
-        // packetevents patch start
-        if (BackwardCompatUtil.IS_4_18_0_OR_NEWER) {
-            final @Nullable ShadowColor shadowColor = value.shadowColor();
-            if (shadowColor != null && this.emitShadowColor) {
-                out.name(SHADOW_COLOR);
-                this.gson.toJson(shadowColor, SerializerFactory.SHADOW_COLOR_TYPE, out);
-            }
+        final @Nullable ShadowColor shadowColor = value.shadowColor();
+        if (shadowColor != null && this.emitShadowColor) {
+            out.name(SHADOW_COLOR);
+            this.gson.toJson(shadowColor, SerializerFactory.SHADOW_COLOR_TYPE, out);
         }
-        // packetevents patch end
 
         final @Nullable String insertion = value.insertion();
         if (insertion != null) {
@@ -420,10 +393,9 @@ final class StyleSerializer extends TypeAdapter<Style> {
                 this.gson.toJson(action, SerializerFactory.CLICK_ACTION_TYPE, out);
 
                 if (action.readable()) {
-                    final Object payload = BackwardCompatUtil.IS_4_22_0_OR_NEWER ? clickEvent.payload() : clickEvent.value(); // packetevents patch
+                    final ClickEvent.Payload payload = clickEvent.payload();
 
-                    if (payload instanceof String || payload instanceof ClickEvent.Payload.Text) { // packetevents patch
-                        // packetevents patch start
+                    if (payload instanceof ClickEvent.Payload.Text) {
                         switch (action.toString()) {
                             case "open_url":
                                 out.name(CLICK_EVENT_URL);
@@ -436,9 +408,8 @@ final class StyleSerializer extends TypeAdapter<Style> {
                                 out.name(CLICK_EVENT_VALUE);
                                 break;
                         }
-                        // packetevents patch end
-                        String payloadValue = payload instanceof String ? (String) payload : ((ClickEvent.Payload.Text) payload).value(); // packetevents patch
-                        if ("open_url".equals(action.toString()) && this.emitClickUrlHttps && !StyleSerializer.isValidUrlScheme(payloadValue)) { // packetevents patch
+                        String payloadValue = ((ClickEvent.Payload.Text) payload).value();
+                        if ("open_url".equals(action.toString()) && this.emitClickUrlHttps && !StyleSerializer.isValidUrlScheme(payloadValue)) {
                             payloadValue = StyleSerializer.FALLBACK_URL_PROTOCOL + payloadValue;
                         }
                         out.value(payloadValue);
@@ -446,18 +417,11 @@ final class StyleSerializer extends TypeAdapter<Style> {
                         final ClickEvent.Payload.Custom customPayload = (ClickEvent.Payload.Custom) payload;
                         out.name(CLICK_EVENT_ID);
                         this.gson.toJson(customPayload.key(), SerializerFactory.KEY_TYPE, out);
-                        // packetevents patch start
-                        if (BackwardCompatUtil.IS_4_23_0_OR_NEWER) {
-                            BinaryTagHolder tag = customPayload.nbt();
-                            if (tag != null) {
-                                out.name(CLICK_EVENT_PAYLOAD);
-                                out.value(tag.string());
-                            }
-                        } else {
+                        BinaryTagHolder tag = customPayload.nbt();
+                        if (tag != null) {
                             out.name(CLICK_EVENT_PAYLOAD);
-                            out.value(customPayload.data());
+                            out.value(tag.string());
                         }
-                        // packetevents patch end
                     } else if (payload instanceof ClickEvent.Payload.Int) {
                         final ClickEvent.Payload.Int intPayload = (ClickEvent.Payload.Int) payload;
                         out.name(CLICK_EVENT_PAGE);
@@ -472,21 +436,14 @@ final class StyleSerializer extends TypeAdapter<Style> {
                 out.endObject();
             }
 
-            if (this.emitCamelCaseClick && (!BackwardCompatUtil.IS_4_22_0_OR_NEWER || action.supports(ClickEvent.runCommand("text").payload()))) { // packetevents patch
+            if (this.emitCamelCaseClick && action.supports(ClickEvent.runCommand("text").payload())) {
                 out.name(CLICK_EVENT_CAMEL);
                 out.beginObject();
                 out.name(CLICK_EVENT_ACTION);
                 this.gson.toJson(action, SerializerFactory.CLICK_ACTION_TYPE, out);
                 out.name(CLICK_EVENT_VALUE);
-                // packetevents patch start
-                String payloadValue;
-                if (BackwardCompatUtil.IS_4_22_0_OR_NEWER) {
-                    payloadValue = ((ClickEvent.Payload.Text) clickEvent.payload()).value();
-                } else {
-                    payloadValue = clickEvent.value();
-                }
-                // packetevents patch end
-                if ("open_url".equals(action.toString()) && this.emitClickUrlHttps && !StyleSerializer.isValidUrlScheme(payloadValue)) { // packetevents patch
+                String payloadValue = ((ClickEvent.Payload.Text) clickEvent.payload()).value();
+                if ("open_url".equals(action.toString()) && this.emitClickUrlHttps && !StyleSerializer.isValidUrlScheme(payloadValue)) {
                     payloadValue = StyleSerializer.FALLBACK_URL_PROTOCOL + payloadValue;
                 }
                 out.value(payloadValue);

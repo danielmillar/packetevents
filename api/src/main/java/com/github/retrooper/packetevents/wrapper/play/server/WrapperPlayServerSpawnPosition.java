@@ -147,4 +147,57 @@ public class WrapperPlayServerSpawnPosition extends PacketWrapper<WrapperPlaySer
     public void setPitch(float pitch) {
         this.pitch = pitch;
     }
+
+    public static Builder builder() {
+        return new Builder();
+    }
+
+    public static Builder builder(Vector3i position) {
+        return new Builder().position(position);
+    }
+
+    public static final class Builder {
+        private ResourceLocation dimension = WorldBlockPosition.OVERWORLD_DIMENSION;
+        private Vector3i position = Vector3i.zero();
+        private float yaw;
+        private float pitch;
+
+        private Builder() {
+        }
+
+        public Builder dimension(ResourceLocation dimension) {
+            this.dimension = dimension;
+            return this;
+        }
+
+        public Builder position(Vector3i position) {
+            this.position = position;
+            return this;
+        }
+
+        public Builder position(int x, int y, int z) {
+            this.position = new Vector3i(x, y, z);
+            return this;
+        }
+
+        public Builder yaw(float yaw) {
+            this.yaw = yaw;
+            return this;
+        }
+
+        public Builder pitch(float pitch) {
+            this.pitch = pitch;
+            return this;
+        }
+
+        public Builder rotation(float yaw, float pitch) {
+            this.yaw = yaw;
+            this.pitch = pitch;
+            return this;
+        }
+
+        public WrapperPlayServerSpawnPosition build() {
+            return new WrapperPlayServerSpawnPosition(dimension, position, yaw, pitch);
+        }
+    }
 }

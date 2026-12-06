@@ -113,4 +113,47 @@ public class WrapperPlayServerDamageEvent extends PacketWrapper<WrapperPlayServe
     public void setSourcePosition(@Nullable Vector3d sourcePosition) {
         this.sourcePosition = sourcePosition;
     }
+
+    public static Builder builder(int entityId, DamageType sourceType) {
+        return new Builder(entityId, sourceType);
+    }
+
+    public static final class Builder {
+        private final int entityId;
+        private final DamageType sourceType;
+        private int sourceCauseId;
+        private int sourceDirectId;
+        private @Nullable Vector3d sourcePosition;
+
+        private Builder(int entityId, DamageType sourceType) {
+            this.entityId = entityId;
+            this.sourceType = sourceType;
+        }
+
+        public Builder sourceCauseId(int sourceCauseId) {
+            this.sourceCauseId = sourceCauseId;
+            return this;
+        }
+
+        public Builder sourceDirectId(int sourceDirectId) {
+            this.sourceDirectId = sourceDirectId;
+            return this;
+        }
+
+        public Builder sourcePosition(@Nullable Vector3d sourcePosition) {
+            this.sourcePosition = sourcePosition;
+            return this;
+        }
+
+        public Builder sourcePosition(double x, double y, double z) {
+            this.sourcePosition = new Vector3d(x, y, z);
+            return this;
+        }
+
+        public WrapperPlayServerDamageEvent build() {
+            return new WrapperPlayServerDamageEvent(
+                    entityId, sourceType, sourceCauseId, sourceDirectId, sourcePosition
+            );
+        }
+    }
 }

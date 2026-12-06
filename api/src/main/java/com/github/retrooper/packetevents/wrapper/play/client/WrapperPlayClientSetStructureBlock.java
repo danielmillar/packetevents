@@ -295,4 +295,121 @@ public class WrapperPlayClientSetStructureBlock extends PacketWrapper<WrapperPla
         CORNER,
         DATA,
     }
+
+    public static Builder builder(Vector3i position) {
+        return new Builder(position);
+    }
+
+    public static Builder builder(int x, int y, int z) {
+        return new Builder(new Vector3i(x, y, z));
+    }
+
+    public static final class Builder {
+        private final Vector3i position;
+        private UpdateType updateType = UpdateType.UPDATE_DATA;
+        private StructureMode mode = StructureMode.SAVE;
+        private String name = "";
+        private Vector3i offset = Vector3i.zero();
+        private Vector3i size = Vector3i.zero();
+        private StructureMirror mirror = StructureMirror.NONE;
+        private StructureRotation rotation = StructureRotation.NONE;
+        private String data = "";
+        private boolean ignoreEntities;
+        private boolean strict;
+        private boolean showAir;
+        private boolean showBoundingBox;
+        private float integrity = 1.0f;
+        private long seed;
+
+        private Builder(Vector3i position) {
+            this.position = position;
+        }
+
+        public Builder updateType(UpdateType updateType) {
+            this.updateType = updateType;
+            return this;
+        }
+
+        public Builder mode(StructureMode mode) {
+            this.mode = mode;
+            return this;
+        }
+
+        public Builder name(String name) {
+            this.name = name;
+            return this;
+        }
+
+        public Builder offset(Vector3i offset) {
+            this.offset = offset;
+            return this;
+        }
+
+        public Builder offset(int x, int y, int z) {
+            this.offset = new Vector3i(x, y, z);
+            return this;
+        }
+
+        public Builder size(Vector3i size) {
+            this.size = size;
+            return this;
+        }
+
+        public Builder size(int x, int y, int z) {
+            this.size = new Vector3i(x, y, z);
+            return this;
+        }
+
+        public Builder mirror(StructureMirror mirror) {
+            this.mirror = mirror;
+            return this;
+        }
+
+        public Builder rotation(StructureRotation rotation) {
+            this.rotation = rotation;
+            return this;
+        }
+
+        public Builder data(String data) {
+            this.data = data;
+            return this;
+        }
+
+        public Builder ignoreEntities(boolean ignoreEntities) {
+            this.ignoreEntities = ignoreEntities;
+            return this;
+        }
+
+        public Builder strict(boolean strict) {
+            this.strict = strict;
+            return this;
+        }
+
+        public Builder showAir(boolean showAir) {
+            this.showAir = showAir;
+            return this;
+        }
+
+        public Builder showBoundingBox(boolean showBoundingBox) {
+            this.showBoundingBox = showBoundingBox;
+            return this;
+        }
+
+        public Builder integrity(float integrity) {
+            this.integrity = integrity;
+            return this;
+        }
+
+        public Builder seed(long seed) {
+            this.seed = seed;
+            return this;
+        }
+
+        public WrapperPlayClientSetStructureBlock build() {
+            return new WrapperPlayClientSetStructureBlock(
+                    position, updateType, mode, name, offset, size, mirror, rotation,
+                    data, ignoreEntities, strict, showAir, showBoundingBox, integrity, seed
+            );
+        }
+    }
 }

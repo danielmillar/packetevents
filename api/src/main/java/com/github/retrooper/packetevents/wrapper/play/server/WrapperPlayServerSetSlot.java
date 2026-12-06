@@ -96,4 +96,34 @@ public class WrapperPlayServerSetSlot extends PacketWrapper<WrapperPlayServerSet
     public void setItem(ItemStack item) {
         this.item = item;
     }
+
+    public static Builder builder(int windowId, int slot) {
+        return new Builder(windowId, slot);
+    }
+
+    public static final class Builder {
+        private final int windowId;
+        private int stateId;
+        private final int slot;
+        private ItemStack item = ItemStack.EMPTY;
+
+        private Builder(int windowId, int slot) {
+            this.windowId = windowId;
+            this.slot = slot;
+        }
+
+        public Builder stateId(int stateId) {
+            this.stateId = stateId;
+            return this;
+        }
+
+        public Builder item(ItemStack item) {
+            this.item = item;
+            return this;
+        }
+
+        public WrapperPlayServerSetSlot build() {
+            return new WrapperPlayServerSetSlot(windowId, stateId, slot, item);
+        }
+    }
 }

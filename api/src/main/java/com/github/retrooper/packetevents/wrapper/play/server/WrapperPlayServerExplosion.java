@@ -436,4 +436,100 @@ public class WrapperPlayServerExplosion extends PacketWrapper<WrapperPlayServerE
             return this.speed;
         }
     }
+
+    public static Builder builder(Vector3d position) {
+        return new Builder(position);
+    }
+
+    public static Builder builder(double x, double y, double z) {
+        return new Builder(new Vector3d(x, y, z));
+    }
+
+    public static final class Builder {
+        private final Vector3d position;
+        private float strength;
+        private int blockCount;
+        private boolean blockCountExplicit;
+        private List<Vector3i> records = new ArrayList<>();
+        private @Nullable Vector3d knockback;
+        private Particle<?> smallParticle = new Particle<>(ParticleTypes.EXPLOSION);
+        private Particle<?> particle = new Particle<>(ParticleTypes.EXPLOSION_EMITTER);
+        private BlockInteraction blockInteraction = BlockInteraction.DESTROY_BLOCKS;
+        private Sound explosionSound = Sounds.ENTITY_GENERIC_EXPLODE;
+        private WeightedList<ParticleInfo> blockParticles = new WeightedList<>();
+        private boolean playSound = true;
+
+        private Builder(Vector3d position) {
+            this.position = position;
+        }
+
+        public Builder strength(float strength) {
+            this.strength = strength;
+            return this;
+        }
+
+        public Builder blockCount(int blockCount) {
+            this.blockCount = blockCount;
+            this.blockCountExplicit = true;
+            return this;
+        }
+
+        public Builder records(List<Vector3i> records) {
+            this.records = records;
+            return this;
+        }
+
+        public Builder knockback(@Nullable Vector3d knockback) {
+            this.knockback = knockback;
+            return this;
+        }
+
+        public Builder knockback(double x, double y, double z) {
+            this.knockback = new Vector3d(x, y, z);
+            return this;
+        }
+
+        public Builder smallParticle(Particle<?> smallParticle) {
+            this.smallParticle = smallParticle;
+            return this;
+        }
+
+        public Builder particle(Particle<?> particle) {
+            this.particle = particle;
+            return this;
+        }
+
+        public Builder blockInteraction(BlockInteraction blockInteraction) {
+            this.blockInteraction = blockInteraction;
+            return this;
+        }
+
+        public Builder explosionSound(Sound explosionSound) {
+            this.explosionSound = explosionSound;
+            return this;
+        }
+
+        public Builder blockParticles(WeightedList<ParticleInfo> blockParticles) {
+            this.blockParticles = blockParticles;
+            return this;
+        }
+
+        public Builder playSound(boolean playSound) {
+            this.playSound = playSound;
+            return this;
+        }
+
+        public WrapperPlayServerExplosion build() {
+            int resolvedBlockCount = this.blockCountExplicit ? this.blockCount : this.records.size();
+            WrapperPlayServerExplosion packet = new WrapperPlayServerExplosion(
+                    position, strength, resolvedBlockCount, knockback,
+                    particle, explosionSound, blockParticles
+            );
+            packet.records = records;
+            packet.smallParticle = smallParticle;
+            packet.blockInteraction = blockInteraction;
+            packet.playSound = playSound;
+            return packet;
+        }
+    }
 }

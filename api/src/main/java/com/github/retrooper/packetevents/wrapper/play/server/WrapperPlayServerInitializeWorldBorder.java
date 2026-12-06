@@ -147,4 +147,81 @@ public class WrapperPlayServerInitializeWorldBorder extends PacketWrapper<Wrappe
     public void setWarningTime(int warningTime) {
         this.warningTime = warningTime;
     }
+
+    public static Builder builder() {
+        return new Builder();
+    }
+
+    public static final class Builder {
+        private double x;
+        private double z;
+        private double oldDiameter = 60000000.0;
+        private double newDiameter = 60000000.0;
+        private long speed;
+        private int portalTeleportBoundary = 29999984;
+        private int warningBlocks = 5;
+        private int warningTime = 15;
+
+        private Builder() {
+        }
+
+        public Builder center(double x, double z) {
+            this.x = x;
+            this.z = z;
+            return this;
+        }
+
+        public Builder x(double x) {
+            this.x = x;
+            return this;
+        }
+
+        public Builder z(double z) {
+            this.z = z;
+            return this;
+        }
+
+        public Builder diameter(double diameter) {
+            this.oldDiameter = diameter;
+            this.newDiameter = diameter;
+            return this;
+        }
+
+        public Builder oldDiameter(double oldDiameter) {
+            this.oldDiameter = oldDiameter;
+            return this;
+        }
+
+        public Builder newDiameter(double newDiameter) {
+            this.newDiameter = newDiameter;
+            return this;
+        }
+
+        public Builder speed(long speed) {
+            this.speed = speed;
+            return this;
+        }
+
+        public Builder portalTeleportBoundary(int portalTeleportBoundary) {
+            this.portalTeleportBoundary = portalTeleportBoundary;
+            return this;
+        }
+
+        public Builder warningBlocks(int warningBlocks) {
+            this.warningBlocks = warningBlocks;
+            return this;
+        }
+
+        public Builder warningTime(int warningTime) {
+            this.warningTime = warningTime;
+            return this;
+        }
+
+        public WrapperPlayServerInitializeWorldBorder build() {
+            return new WrapperPlayServerInitializeWorldBorder(
+                    x, z, oldDiameter, newDiameter, speed,
+                    portalTeleportBoundary, warningBlocks, warningTime
+            );
+        }
+    }
 }

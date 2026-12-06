@@ -112,4 +112,44 @@ public class WrapperPlayServerEntityRotation extends PacketWrapper<WrapperPlaySe
     public void setOnGround(boolean onGround) {
         this.onGround = onGround;
     }
+
+    public static Builder builder(int entityId) {
+        return new Builder(entityId);
+    }
+
+    public static final class Builder {
+        private final int entityId;
+        private float yaw;
+        private float pitch;
+        private boolean onGround;
+
+        private Builder(int entityId) {
+            this.entityId = entityId;
+        }
+
+        public Builder yaw(float yaw) {
+            this.yaw = yaw;
+            return this;
+        }
+
+        public Builder pitch(float pitch) {
+            this.pitch = pitch;
+            return this;
+        }
+
+        public Builder rotation(float yaw, float pitch) {
+            this.yaw = yaw;
+            this.pitch = pitch;
+            return this;
+        }
+
+        public Builder onGround(boolean onGround) {
+            this.onGround = onGround;
+            return this;
+        }
+
+        public WrapperPlayServerEntityRotation build() {
+            return new WrapperPlayServerEntityRotation(entityId, yaw, pitch, onGround);
+        }
+    }
 }

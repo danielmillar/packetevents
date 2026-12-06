@@ -10,6 +10,7 @@ import com.github.retrooper.packetevents.wrapper.PacketWrapper;
 import org.jetbrains.annotations.Nullable;
 
 import java.time.Instant;
+import java.util.Collections;
 import java.util.List;
 
 public class WrapperPlayClientChatCommand extends PacketWrapper<WrapperPlayClientChatCommand> {
@@ -107,5 +108,54 @@ public class WrapperPlayClientChatCommand extends PacketWrapper<WrapperPlayClien
 
     public void setLegacyLastSeenMessages(@Nullable LastSeenMessages.LegacyUpdate lastSeenMessages) {
         this.legacyLastSeenMessages = lastSeenMessages;
+    }
+
+    public static Builder builder(String command) {
+        return new Builder(command);
+    }
+
+    public static final class Builder {
+        private final String command;
+        private @Nullable MessageSignData messageSignData;
+        private List<SignedCommandArgument> signedArguments = Collections.emptyList();
+        private @Nullable LastSeenMessages.Update lastSeenMessages;
+        private @Nullable LastSeenMessages.LegacyUpdate legacyLastSeenMessages;
+
+        private Builder(String command) {
+            this.command = command;
+        }
+
+        public Builder messageSignData(MessageSignData messageSignData) {
+            this.messageSignData = messageSignData;
+            return this;
+        }
+
+        public Builder signedArguments(List<SignedCommandArgument> signedArguments) {
+            this.signedArguments = signedArguments;
+            return this;
+        }
+
+        public Builder lastSeenMessages(@Nullable LastSeenMessages.Update lastSeenMessages) {
+            this.lastSeenMessages = lastSeenMessages;
+            return this;
+        }
+
+        public Builder legacyLastSeenMessages(@Nullable LastSeenMessages.LegacyUpdate legacyLastSeenMessages) {
+            this.legacyLastSeenMessages = legacyLastSeenMessages;
+            return this;
+        }
+
+        public WrapperPlayClientChatCommand build() {
+            MessageSignData signData = messageSignData != null
+                    ? messageSignData
+                    : new MessageSignData(new SaltSignature(0L, new byte[0]), Instant.now());
+            WrapperPlayClientChatCommand packet = new WrapperPlayClientChatCommand(
+                    command, signData, signedArguments, lastSeenMessages
+            );
+            if (legacyLastSeenMessages != null) {
+                packet.setLegacyLastSeenMessages(legacyLastSeenMessages);
+            }
+            return packet;
+        }
     }
 }

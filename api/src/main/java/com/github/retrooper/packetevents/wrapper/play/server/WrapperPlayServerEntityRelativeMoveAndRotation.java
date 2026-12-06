@@ -26,6 +26,7 @@ import com.github.retrooper.packetevents.protocol.vector.vecdelta.VecDelta;
 import com.github.retrooper.packetevents.util.Vector3d;
 import com.github.retrooper.packetevents.wrapper.PacketWrapper;
 import org.jetbrains.annotations.ApiStatus;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * Mojang name: ClientboundMoveEntityPacket$PosRot
@@ -241,5 +242,93 @@ public class WrapperPlayServerEntityRelativeMoveAndRotation extends PacketWrappe
 
     public void setOnGround(boolean onGround) {
         this.onGround = onGround;
+    }
+
+    public static Builder builder(int entityId) {
+        return new Builder(entityId);
+    }
+
+    public static final class Builder {
+        private final int entityId;
+        private @Nullable VecDelta delta;
+        private double deltaX;
+        private double deltaY;
+        private double deltaZ;
+        private float yaw;
+        private float pitch;
+        private boolean onGround;
+
+        private Builder(int entityId) {
+            this.entityId = entityId;
+        }
+
+        public Builder delta(VecDelta delta) {
+            this.delta = delta;
+            return this;
+        }
+
+        public Builder delta(Vector3d delta) {
+            this.delta = null;
+            this.deltaX = delta.x;
+            this.deltaY = delta.y;
+            this.deltaZ = delta.z;
+            return this;
+        }
+
+        public Builder delta(double deltaX, double deltaY, double deltaZ) {
+            this.delta = null;
+            this.deltaX = deltaX;
+            this.deltaY = deltaY;
+            this.deltaZ = deltaZ;
+            return this;
+        }
+
+        public Builder deltaX(double deltaX) {
+            this.delta = null;
+            this.deltaX = deltaX;
+            return this;
+        }
+
+        public Builder deltaY(double deltaY) {
+            this.delta = null;
+            this.deltaY = deltaY;
+            return this;
+        }
+
+        public Builder deltaZ(double deltaZ) {
+            this.delta = null;
+            this.deltaZ = deltaZ;
+            return this;
+        }
+
+        public Builder yaw(float yaw) {
+            this.yaw = yaw;
+            return this;
+        }
+
+        public Builder pitch(float pitch) {
+            this.pitch = pitch;
+            return this;
+        }
+
+        public Builder rotation(float yaw, float pitch) {
+            this.yaw = yaw;
+            this.pitch = pitch;
+            return this;
+        }
+
+        public Builder onGround(boolean onGround) {
+            this.onGround = onGround;
+            return this;
+        }
+
+        public WrapperPlayServerEntityRelativeMoveAndRotation build() {
+            if (this.delta != null) {
+                return new WrapperPlayServerEntityRelativeMoveAndRotation(entityId, delta, yaw, pitch, onGround);
+            }
+            return new WrapperPlayServerEntityRelativeMoveAndRotation(
+                    entityId, deltaX, deltaY, deltaZ, yaw, pitch, onGround
+            );
+        }
     }
 }

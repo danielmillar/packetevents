@@ -119,4 +119,42 @@ public class WrapperPlayServerServerData extends PacketWrapper<WrapperPlayServer
     public void setEnforceSecureChat(boolean enforceSecureChat) {
         this.enforceSecureChat = enforceSecureChat;
     }
+
+    public static Builder builder() {
+        return new Builder();
+    }
+
+    public static final class Builder {
+        private @Nullable Component motd = Component.empty();
+        private @Nullable String icon;
+        private boolean previewsChat;
+        private boolean enforceSecureChat;
+
+        private Builder() {
+        }
+
+        public Builder motd(@Nullable Component motd) {
+            this.motd = motd;
+            return this;
+        }
+
+        public Builder icon(@Nullable String icon) {
+            this.icon = icon;
+            return this;
+        }
+
+        public Builder previewsChat(boolean previewsChat) {
+            this.previewsChat = previewsChat;
+            return this;
+        }
+
+        public Builder enforceSecureChat(boolean enforceSecureChat) {
+            this.enforceSecureChat = enforceSecureChat;
+            return this;
+        }
+
+        public WrapperPlayServerServerData build() {
+            return new WrapperPlayServerServerData(motd, icon, previewsChat, enforceSecureChat);
+        }
+    }
 }

@@ -26,6 +26,7 @@ import com.github.retrooper.packetevents.protocol.world.BlockFace;
 import com.github.retrooper.packetevents.util.Vector3f;
 import com.github.retrooper.packetevents.util.Vector3i;
 import com.github.retrooper.packetevents.wrapper.PacketWrapper;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.Optional;
 
@@ -182,5 +183,86 @@ public class WrapperPlayClientPlayerBlockPlacement extends PacketWrapper<Wrapper
 
     public void setSequence(int sequence) {
         this.sequence = sequence;
+    }
+
+    public static Builder builder(Vector3i blockPosition) {
+        return new Builder(blockPosition);
+    }
+
+    public static Builder builder(int x, int y, int z) {
+        return new Builder(new Vector3i(x, y, z));
+    }
+
+    public static final class Builder {
+        private final Vector3i blockPosition;
+        private InteractionHand hand = InteractionHand.MAIN_HAND;
+        private BlockFace face = BlockFace.UP;
+        private @Nullable Integer faceId;
+        private Vector3f cursorPosition = Vector3f.zero();
+        private @Nullable ItemStack itemStack;
+        private @Nullable Boolean insideBlock = false;
+        private @Nullable Boolean worldBorderHit = false;
+        private int sequence;
+
+        private Builder(Vector3i blockPosition) {
+            this.blockPosition = blockPosition;
+        }
+
+        public Builder hand(InteractionHand hand) {
+            this.hand = hand;
+            return this;
+        }
+
+        public Builder face(BlockFace face) {
+            this.face = face;
+            this.faceId = null;
+            return this;
+        }
+
+        public Builder faceId(int faceId) {
+            this.faceId = faceId;
+            this.face = BlockFace.getBlockFaceByValue(faceId);
+            return this;
+        }
+
+        public Builder cursorPosition(Vector3f cursorPosition) {
+            this.cursorPosition = cursorPosition;
+            return this;
+        }
+
+        public Builder cursorPosition(float x, float y, float z) {
+            this.cursorPosition = new Vector3f(x, y, z);
+            return this;
+        }
+
+        public Builder itemStack(@Nullable ItemStack itemStack) {
+            this.itemStack = itemStack;
+            return this;
+        }
+
+        public Builder insideBlock(@Nullable Boolean insideBlock) {
+            this.insideBlock = insideBlock;
+            return this;
+        }
+
+        public Builder worldBorderHit(@Nullable Boolean worldBorderHit) {
+            this.worldBorderHit = worldBorderHit;
+            return this;
+        }
+
+        public Builder sequence(int sequence) {
+            this.sequence = sequence;
+            return this;
+        }
+
+        public WrapperPlayClientPlayerBlockPlacement build() {
+            WrapperPlayClientPlayerBlockPlacement packet = new WrapperPlayClientPlayerBlockPlacement(
+                    hand, blockPosition, face, cursorPosition, itemStack, insideBlock, worldBorderHit, sequence
+            );
+            if (faceId != null) {
+                packet.setFaceId(faceId);
+            }
+            return packet;
+        }
     }
 }

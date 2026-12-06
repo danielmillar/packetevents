@@ -4,6 +4,7 @@ import com.github.retrooper.packetevents.event.PacketSendEvent;
 import com.github.retrooper.packetevents.protocol.entity.EntityPositionData;
 import com.github.retrooper.packetevents.protocol.packettype.PacketType;
 import com.github.retrooper.packetevents.protocol.teleport.RelativeFlag;
+import com.github.retrooper.packetevents.protocol.world.Location;
 import com.github.retrooper.packetevents.util.Vector3d;
 import com.github.retrooper.packetevents.wrapper.PacketWrapper;
 import org.jetbrains.annotations.ApiStatus;
@@ -219,5 +220,105 @@ public class WrapperPlayServerPlayerPositionAndLook extends PacketWrapper<Wrappe
     @ApiStatus.Obsolete
     public void setDismountVehicle(boolean dismountVehicle) {
         this.dismountVehicle = dismountVehicle;
+    }
+
+    public static Builder builder() {
+        return new Builder();
+    }
+
+    public static Builder builder(int teleportId) {
+        return new Builder().teleportId(teleportId);
+    }
+
+    public static final class Builder {
+        private int teleportId;
+        private Vector3d position = Vector3d.zero();
+        private Vector3d deltaMovement = Vector3d.zero();
+        private float yaw;
+        private float pitch;
+        private RelativeFlag relativeFlags = RelativeFlag.NONE;
+        private boolean dismountVehicle;
+
+        private Builder() {
+        }
+
+        public Builder teleportId(int teleportId) {
+            this.teleportId = teleportId;
+            return this;
+        }
+
+        public Builder location(Location location) {
+            this.position = location.getPosition();
+            this.yaw = location.getYaw();
+            this.pitch = location.getPitch();
+            return this;
+        }
+
+        public Builder position(Vector3d position) {
+            this.position = position;
+            return this;
+        }
+
+        public Builder position(double x, double y, double z) {
+            this.position = new Vector3d(x, y, z);
+            return this;
+        }
+
+        public Builder deltaMovement(Vector3d deltaMovement) {
+            this.deltaMovement = deltaMovement;
+            return this;
+        }
+
+        public Builder deltaMovement(double x, double y, double z) {
+            this.deltaMovement = new Vector3d(x, y, z);
+            return this;
+        }
+
+        public Builder yaw(float yaw) {
+            this.yaw = yaw;
+            return this;
+        }
+
+        public Builder pitch(float pitch) {
+            this.pitch = pitch;
+            return this;
+        }
+
+        public Builder rotation(float yaw, float pitch) {
+            this.yaw = yaw;
+            this.pitch = pitch;
+            return this;
+        }
+
+        public Builder values(EntityPositionData values) {
+            this.position = values.getPosition();
+            this.deltaMovement = values.getDeltaMovement();
+            this.yaw = values.getYaw();
+            this.pitch = values.getPitch();
+            return this;
+        }
+
+        public Builder relativeFlags(RelativeFlag relativeFlags) {
+            this.relativeFlags = relativeFlags;
+            return this;
+        }
+
+        public Builder relative(RelativeFlag flag, boolean relative) {
+            this.relativeFlags = this.relativeFlags.set(flag, relative);
+            return this;
+        }
+
+        public Builder dismountVehicle(boolean dismountVehicle) {
+            this.dismountVehicle = dismountVehicle;
+            return this;
+        }
+
+        public WrapperPlayServerPlayerPositionAndLook build() {
+            WrapperPlayServerPlayerPositionAndLook packet = new WrapperPlayServerPlayerPositionAndLook(
+                    teleportId, new EntityPositionData(position, deltaMovement, yaw, pitch), relativeFlags
+            );
+            packet.dismountVehicle = dismountVehicle;
+            return packet;
+        }
     }
 }

@@ -164,4 +164,68 @@ public class WrapperPlayClientUpdateJigsawBlock extends PacketWrapper<WrapperPla
     public void setPlacementPriority(int placementPriority) {
         this.placementPriority = placementPriority;
     }
+
+    public static Builder builder(Vector3i position) {
+        return new Builder(position);
+    }
+
+    public static Builder builder(int x, int y, int z) {
+        return new Builder(new Vector3i(x, y, z));
+    }
+
+    public static final class Builder {
+        private final Vector3i position;
+        private ResourceLocation name = ResourceLocation.minecraft("empty");
+        private @Nullable ResourceLocation target = ResourceLocation.minecraft("empty");
+        private ResourceLocation pool = ResourceLocation.minecraft("empty");
+        private String finalState = "minecraft:air";
+        private @Nullable JointType jointType = JointType.ALIGNED;
+        private int selectionPriority;
+        private int placementPriority;
+
+        private Builder(Vector3i position) {
+            this.position = position;
+        }
+
+        public Builder name(ResourceLocation name) {
+            this.name = name;
+            return this;
+        }
+
+        public Builder target(@Nullable ResourceLocation target) {
+            this.target = target;
+            return this;
+        }
+
+        public Builder pool(ResourceLocation pool) {
+            this.pool = pool;
+            return this;
+        }
+
+        public Builder finalState(String finalState) {
+            this.finalState = finalState;
+            return this;
+        }
+
+        public Builder jointType(@Nullable JointType jointType) {
+            this.jointType = jointType;
+            return this;
+        }
+
+        public Builder selectionPriority(int selectionPriority) {
+            this.selectionPriority = selectionPriority;
+            return this;
+        }
+
+        public Builder placementPriority(int placementPriority) {
+            this.placementPriority = placementPriority;
+            return this;
+        }
+
+        public WrapperPlayClientUpdateJigsawBlock build() {
+            return new WrapperPlayClientUpdateJigsawBlock(
+                    position, name, target, pool, finalState, jointType, selectionPriority, placementPriority
+            );
+        }
+    }
 }

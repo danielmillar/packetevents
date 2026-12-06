@@ -106,4 +106,52 @@ public class WrapperPlayServerProjectilePower extends PacketWrapper<WrapperPlayS
     public void setPowerZ(double powerZ) {
         this.powerZ = powerZ;
     }
+
+    public static Builder builder(int entityId) {
+        return new Builder(entityId);
+    }
+
+    public static final class Builder {
+        private final int entityId;
+        private double powerX;
+        private double powerY;
+        private double powerZ;
+
+        private Builder(int entityId) {
+            this.entityId = entityId;
+        }
+
+        public Builder power(double power) {
+            this.powerX = power;
+            this.powerY = power;
+            this.powerZ = power;
+            return this;
+        }
+
+        public Builder power(double powerX, double powerY, double powerZ) {
+            this.powerX = powerX;
+            this.powerY = powerY;
+            this.powerZ = powerZ;
+            return this;
+        }
+
+        public Builder powerX(double powerX) {
+            this.powerX = powerX;
+            return this;
+        }
+
+        public Builder powerY(double powerY) {
+            this.powerY = powerY;
+            return this;
+        }
+
+        public Builder powerZ(double powerZ) {
+            this.powerZ = powerZ;
+            return this;
+        }
+
+        public WrapperPlayServerProjectilePower build() {
+            return new WrapperPlayServerProjectilePower(entityId, powerX, powerY, powerZ);
+        }
+    }
 }

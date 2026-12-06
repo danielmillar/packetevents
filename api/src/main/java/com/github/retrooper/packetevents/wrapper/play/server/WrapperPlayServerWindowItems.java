@@ -110,4 +110,43 @@ public class WrapperPlayServerWindowItems extends PacketWrapper<WrapperPlayServe
     public void setCarriedItem(@Nullable ItemStack carriedItem) {
         this.carriedItem = Optional.ofNullable(carriedItem);
     }
+
+    public static Builder builder(int windowId) {
+        return new Builder(windowId);
+    }
+
+    public static final class Builder {
+        private final int windowId;
+        private int stateId;
+        private List<ItemStack> items = new ArrayList<>();
+        private @Nullable ItemStack carriedItem;
+
+        private Builder(int windowId) {
+            this.windowId = windowId;
+        }
+
+        public Builder stateId(int stateId) {
+            this.stateId = stateId;
+            return this;
+        }
+
+        public Builder items(List<ItemStack> items) {
+            this.items = items;
+            return this;
+        }
+
+        public Builder addItem(ItemStack item) {
+            this.items.add(item);
+            return this;
+        }
+
+        public Builder carriedItem(@Nullable ItemStack carriedItem) {
+            this.carriedItem = carriedItem;
+            return this;
+        }
+
+        public WrapperPlayServerWindowItems build() {
+            return new WrapperPlayServerWindowItems(windowId, stateId, items, carriedItem);
+        }
+    }
 }

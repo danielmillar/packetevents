@@ -21,6 +21,7 @@ package com.github.retrooper.packetevents.wrapper.play.client;
 import com.github.retrooper.packetevents.event.PacketReceiveEvent;
 import com.github.retrooper.packetevents.protocol.packettype.PacketType;
 import com.github.retrooper.packetevents.protocol.player.HumanoidArm;
+import com.github.retrooper.packetevents.protocol.player.SkinSection;
 import com.github.retrooper.packetevents.wrapper.common.client.WrapperCommonClientSettings;
 import net.kyori.adventure.util.Index;
 
@@ -93,6 +94,87 @@ public class WrapperPlayClientSettings extends WrapperCommonClientSettings<Wrapp
 
         ChatVisibility(WrapperCommonClientSettings.ChatVisibility modern) {
             this.modern = modern;
+        }
+    }
+
+    public static Builder builder() {
+        return new Builder();
+    }
+
+    public static final class Builder {
+        private String locale = "en_us";
+        private int viewDistance = 10;
+        private WrapperCommonClientSettings.ChatVisibility chatVisibility = WrapperCommonClientSettings.ChatVisibility.FULL;
+        private boolean chatColors = true;
+        private byte skinMask = SkinSection.ALL.getMask();
+        private HumanoidArm mainHand = HumanoidArm.RIGHT;
+        private boolean textFilteringEnabled;
+        private boolean allowServerListings = true;
+        private ParticleStatus particleStatus = ParticleStatus.ALL;
+
+        private Builder() {
+        }
+
+        public Builder locale(String locale) {
+            this.locale = locale;
+            return this;
+        }
+
+        public Builder viewDistance(int viewDistance) {
+            this.viewDistance = viewDistance;
+            return this;
+        }
+
+        public Builder chatVisibility(WrapperCommonClientSettings.ChatVisibility chatVisibility) {
+            this.chatVisibility = chatVisibility;
+            return this;
+        }
+
+        public Builder chatColors(boolean chatColors) {
+            this.chatColors = chatColors;
+            return this;
+        }
+
+        public Builder skinMask(byte skinMask) {
+            this.skinMask = skinMask;
+            return this;
+        }
+
+        public Builder visibleSkinSections(SkinSection skinSection) {
+            this.skinMask = skinSection.getMask();
+            return this;
+        }
+
+        public Builder skinSectionVisible(SkinSection section, boolean visible) {
+            this.skinMask = section.set(this.skinMask, visible);
+            return this;
+        }
+
+        public Builder mainHand(HumanoidArm mainHand) {
+            this.mainHand = mainHand;
+            return this;
+        }
+
+        public Builder textFilteringEnabled(boolean textFilteringEnabled) {
+            this.textFilteringEnabled = textFilteringEnabled;
+            return this;
+        }
+
+        public Builder allowServerListings(boolean allowServerListings) {
+            this.allowServerListings = allowServerListings;
+            return this;
+        }
+
+        public Builder particleStatus(ParticleStatus particleStatus) {
+            this.particleStatus = particleStatus;
+            return this;
+        }
+
+        public WrapperPlayClientSettings build() {
+            return new WrapperPlayClientSettings(
+                    locale, viewDistance, chatVisibility, chatColors, skinMask,
+                    mainHand, textFilteringEnabled, allowServerListings, particleStatus
+            );
         }
     }
 }

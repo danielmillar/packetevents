@@ -26,6 +26,7 @@ import com.github.retrooper.packetevents.protocol.vector.vecdelta.VecDelta;
 import com.github.retrooper.packetevents.util.Vector3d;
 import com.github.retrooper.packetevents.wrapper.PacketWrapper;
 import org.jetbrains.annotations.ApiStatus;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * Mojang name: ClientboundMoveEntityPacket$Pos
@@ -207,5 +208,73 @@ public class WrapperPlayServerEntityRelativeMove extends PacketWrapper<WrapperPl
 
     public void setOnGround(boolean onGround) {
         this.onGround = onGround;
+    }
+
+    public static Builder builder(int entityId) {
+        return new Builder(entityId);
+    }
+
+    public static final class Builder {
+        private final int entityId;
+        private @Nullable VecDelta delta;
+        private double deltaX;
+        private double deltaY;
+        private double deltaZ;
+        private boolean onGround;
+
+        private Builder(int entityId) {
+            this.entityId = entityId;
+        }
+
+        public Builder delta(VecDelta delta) {
+            this.delta = delta;
+            return this;
+        }
+
+        public Builder delta(Vector3d delta) {
+            this.delta = null;
+            this.deltaX = delta.x;
+            this.deltaY = delta.y;
+            this.deltaZ = delta.z;
+            return this;
+        }
+
+        public Builder delta(double deltaX, double deltaY, double deltaZ) {
+            this.delta = null;
+            this.deltaX = deltaX;
+            this.deltaY = deltaY;
+            this.deltaZ = deltaZ;
+            return this;
+        }
+
+        public Builder deltaX(double deltaX) {
+            this.delta = null;
+            this.deltaX = deltaX;
+            return this;
+        }
+
+        public Builder deltaY(double deltaY) {
+            this.delta = null;
+            this.deltaY = deltaY;
+            return this;
+        }
+
+        public Builder deltaZ(double deltaZ) {
+            this.delta = null;
+            this.deltaZ = deltaZ;
+            return this;
+        }
+
+        public Builder onGround(boolean onGround) {
+            this.onGround = onGround;
+            return this;
+        }
+
+        public WrapperPlayServerEntityRelativeMove build() {
+            if (this.delta != null) {
+                return new WrapperPlayServerEntityRelativeMove(entityId, delta, onGround);
+            }
+            return new WrapperPlayServerEntityRelativeMove(entityId, deltaX, deltaY, deltaZ, onGround);
+        }
     }
 }

@@ -24,6 +24,7 @@ import com.github.retrooper.packetevents.protocol.ConnectionState;
 import com.github.retrooper.packetevents.protocol.packettype.PacketType;
 import com.github.retrooper.packetevents.protocol.player.ClientVersion;
 import com.github.retrooper.packetevents.wrapper.PacketWrapper;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * This packet is the first packet the client should send.
@@ -213,6 +214,62 @@ public class WrapperHandshakingClientHandshake extends PacketWrapper<WrapperHand
 
         public ConnectionState getTargetState() {
             return this.targetState;
+        }
+    }
+
+    public static Builder builder(String serverAddress) {
+        return new Builder(serverAddress);
+    }
+
+    public static Builder builder(int protocolVersion, String serverAddress) {
+        return new Builder(serverAddress).protocolVersion(protocolVersion);
+    }
+
+    public static Builder builder(ClientVersion clientVersion, String serverAddress) {
+        return new Builder(serverAddress).clientVersion(clientVersion);
+    }
+
+    public static final class Builder {
+        private int protocolVersion = ClientVersion.getLatest().getProtocolVersion();
+        private @Nullable ClientVersion clientVersion;
+        private final String serverAddress;
+        private int serverPort = 25565;
+        private ConnectionIntention intention = ConnectionIntention.LOGIN;
+
+        private Builder(String serverAddress) {
+            this.serverAddress = serverAddress;
+        }
+
+        public Builder protocolVersion(int protocolVersion) {
+            this.protocolVersion = protocolVersion;
+            this.clientVersion = null;
+            return this;
+        }
+
+        public Builder clientVersion(ClientVersion clientVersion) {
+            this.clientVersion = clientVersion;
+            this.protocolVersion = clientVersion.getProtocolVersion();
+            return this;
+        }
+
+        public Builder serverPort(int serverPort) {
+            this.serverPort = serverPort;
+            return this;
+        }
+
+        public Builder intention(ConnectionIntention intention) {
+            this.intention = intention;
+            return this;
+        }
+
+        public WrapperHandshakingClientHandshake build() {
+            WrapperHandshakingClientHandshake packet = new WrapperHandshakingClientHandshake(
+                    this.protocolVersion, this.serverAddress, this.serverPort, this.intention
+            );
+            if (this.clientVersion != null) {
+                packet.setClientVersion(this.clientVersion);
+            }
+            return packet;
         }
     }
 }

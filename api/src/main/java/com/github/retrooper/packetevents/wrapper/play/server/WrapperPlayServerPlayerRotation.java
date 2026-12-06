@@ -121,4 +121,60 @@ public class WrapperPlayServerPlayerRotation extends PacketWrapper<WrapperPlaySe
     public void setRelativePitch(boolean relativePitch) {
         this.relativePitch = relativePitch;
     }
+
+    public static Builder builder() {
+        return new Builder();
+    }
+
+    public static final class Builder {
+        private float yaw;
+        private boolean relativeYaw;
+        private float pitch;
+        private boolean relativePitch;
+
+        private Builder() {
+        }
+
+        public Builder yaw(float yaw) {
+            this.yaw = yaw;
+            return this;
+        }
+
+        public Builder yaw(float yaw, boolean relative) {
+            this.yaw = yaw;
+            this.relativeYaw = relative;
+            return this;
+        }
+
+        public Builder relativeYaw(boolean relativeYaw) {
+            this.relativeYaw = relativeYaw;
+            return this;
+        }
+
+        public Builder pitch(float pitch) {
+            this.pitch = pitch;
+            return this;
+        }
+
+        public Builder pitch(float pitch, boolean relative) {
+            this.pitch = pitch;
+            this.relativePitch = relative;
+            return this;
+        }
+
+        public Builder relativePitch(boolean relativePitch) {
+            this.relativePitch = relativePitch;
+            return this;
+        }
+
+        public Builder rotation(float yaw, float pitch) {
+            this.yaw = yaw;
+            this.pitch = pitch;
+            return this;
+        }
+
+        public WrapperPlayServerPlayerRotation build() {
+            return new WrapperPlayServerPlayerRotation(yaw, relativeYaw, pitch, relativePitch);
+        }
+    }
 }

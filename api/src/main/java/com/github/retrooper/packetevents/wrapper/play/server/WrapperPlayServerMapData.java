@@ -25,6 +25,7 @@ import com.github.retrooper.packetevents.wrapper.PacketWrapper;
 import net.kyori.adventure.text.Component;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class WrapperPlayServerMapData extends PacketWrapper<WrapperPlayServerMapData> {
@@ -281,5 +282,95 @@ public class WrapperPlayServerMapData extends PacketWrapper<WrapperPlayServerMap
 
     public void setData(byte @Nullable [] data) {
         this.data = data;
+    }
+
+    public static Builder builder(int mapId) {
+        return new Builder(mapId);
+    }
+
+    public static final class Builder {
+        private final int mapId;
+        private byte scale;
+        private boolean trackingPosition;
+        private boolean locked;
+        private @Nullable List<MapDecoration> decorations;
+        private int columns;
+        private int rows;
+        private int x;
+        private int z;
+        private byte @Nullable [] data;
+
+        private Builder(int mapId) {
+            this.mapId = mapId;
+        }
+
+        public Builder scale(byte scale) {
+            this.scale = scale;
+            return this;
+        }
+
+        public Builder trackingPosition(boolean trackingPosition) {
+            this.trackingPosition = trackingPosition;
+            return this;
+        }
+
+        public Builder locked(boolean locked) {
+            this.locked = locked;
+            return this;
+        }
+
+        public Builder decorations(@Nullable List<MapDecoration> decorations) {
+            this.decorations = decorations;
+            return this;
+        }
+
+        public Builder addDecoration(MapDecoration decoration) {
+            if (this.decorations == null) {
+                this.decorations = new ArrayList<>();
+            }
+            this.decorations.add(decoration);
+            return this;
+        }
+
+        public Builder columns(int columns) {
+            this.columns = columns;
+            return this;
+        }
+
+        public Builder rows(int rows) {
+            this.rows = rows;
+            return this;
+        }
+
+        public Builder x(int x) {
+            this.x = x;
+            return this;
+        }
+
+        public Builder z(int z) {
+            this.z = z;
+            return this;
+        }
+
+        public Builder data(byte @Nullable [] data) {
+            this.data = data;
+            return this;
+        }
+
+        public Builder data(int columns, int rows, int x, int z, byte @Nullable [] data) {
+            this.columns = columns;
+            this.rows = rows;
+            this.x = x;
+            this.z = z;
+            this.data = data;
+            return this;
+        }
+
+        public WrapperPlayServerMapData build() {
+            return new WrapperPlayServerMapData(
+                    mapId, scale, trackingPosition, locked, decorations,
+                    columns, rows, x, z, data
+            );
+        }
     }
 }

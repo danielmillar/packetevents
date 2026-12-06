@@ -38,6 +38,7 @@ import io.netty.channel.ChannelOutboundHandlerAdapter;
 import io.netty.channel.ChannelPromise;
 import io.netty.util.ReferenceCountUtil;
 import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.Component;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
 import org.jetbrains.annotations.ApiStatus;
@@ -215,7 +216,7 @@ public class PacketEventsEncoder extends ChannelOutboundHandlerAdapter {
                 }
                 ctx.channel().close();
                 if (player != null) {
-                    FoliaScheduler.getEntityScheduler().runDelayed(player, (Plugin) PacketEvents.getAPI().getPlugin(), (o) -> player.kickPlayer("Invalid packet"), null, 1);
+                    FoliaScheduler.getEntityScheduler().runDelayed(player, (Plugin) PacketEvents.getAPI().getPlugin(), (o) -> player.kick(Component.text("Invalid packet")), null, 1);
                 }
 
                 if (user != null && user.getProfile().getName() != null) {

@@ -28,6 +28,7 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.net.HttpURLConnection;
+import java.net.URI;
 import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
@@ -39,7 +40,7 @@ public class MojangAPIUtil {
         String uuidStr = UUIDUtil.toStringWithoutDashes(uuid);
         try {
             List<TextureProperty> textureProperties = new ArrayList<>();
-            URL url = new URL("https://sessionserver.mojang.com/session/minecraft/profile/" + uuidStr + "?unsigned=false");
+            URL url = URI.create("https://sessionserver.mojang.com/session/minecraft/profile/" + uuidStr + "?unsigned=false").toURL();
             HttpURLConnection connection = (HttpURLConnection) url.openConnection();
             connection.setRequestMethod("GET");
             //Bad request, this UUID is not valid
@@ -81,7 +82,7 @@ public class MojangAPIUtil {
         //Remove the "-"s from the UUID
         String uuidStr = UUIDUtil.toStringWithoutDashes(uuid);
         try {
-            URL url = new URL("https://sessionserver.mojang.com/session/minecraft/profile/" + uuidStr);
+            URL url = URI.create("https://sessionserver.mojang.com/session/minecraft/profile/" + uuidStr).toURL();
             HttpURLConnection connection = (HttpURLConnection) url.openConnection();
             connection.setRequestMethod("GET");
             //Bad request, this UUID is not valid
@@ -108,7 +109,7 @@ public class MojangAPIUtil {
 
     public static UUID requestPlayerUUID(String name) {
         try {
-            URL url = new URL("https://api.mojang.com/users/profiles/minecraft/" + name);
+            URL url = URI.create("https://api.mojang.com/users/profiles/minecraft/" + name).toURL();
             HttpURLConnection connection = (HttpURLConnection) url.openConnection();
             connection.setRequestMethod("GET");
             //Bad request, this name is not valid

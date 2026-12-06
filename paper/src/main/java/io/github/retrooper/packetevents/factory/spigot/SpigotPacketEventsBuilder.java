@@ -257,7 +257,7 @@ public class SpigotPacketEventsBuilder {
                 //If ViaVersion is present, it must be 4.5.0 or higher
                 Plugin viaPlugin = Bukkit.getPluginManager().getPlugin("ViaVersion");
                 if (viaPlugin != null) {
-                    String[] ver = viaPlugin.getDescription().getVersion().split("\\.", 3);
+                    String[] ver = viaPlugin.getPluginMeta().getVersion().split("\\.", 3);
                     int major = Integer.parseInt(ver[0]);
                     int minor = Integer.parseInt(ver[1]);
                     if (major < 4 || major == 4 && minor < 5) {
@@ -271,7 +271,7 @@ public class SpigotPacketEventsBuilder {
                 //If ProtocolLib is present, it needs to be v5.0.0 or newer
                 Plugin protocolLibPlugin = Bukkit.getPluginManager().getPlugin("ProtocolLib");
                 if (protocolLibPlugin != null) {
-                    int majorVersion = Integer.parseInt(protocolLibPlugin.getDescription().getVersion().split("\\.", 2)[0]);
+                    int majorVersion = Integer.parseInt(protocolLibPlugin.getPluginMeta().getVersion().split("\\.", 2)[0]);
                     if (majorVersion < 5) {
                         PacketEvents.getAPI().getLogManager().severe("You are attempting to combine 2.0 PacketEvents with a " +
                                 "ProtocolLib version older than v5.0.0. " +

@@ -26,6 +26,7 @@ import com.github.retrooper.packetevents.util.FakeChannelUtil;
 import io.github.retrooper.packetevents.injector.SpigotChannelInjector;
 import io.github.retrooper.packetevents.manager.player.PlayerManagerImpl;
 import io.github.retrooper.packetevents.util.folia.FoliaScheduler;
+import net.kyori.adventure.text.Component;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -105,7 +106,7 @@ public class InternalBukkitListener implements Listener {
         FoliaScheduler.getEntityScheduler().runDelayed(player, this.plugin, __ -> {
             // only kick if the player is actually still connected
             if (channel != null ? ChannelHelper.isOpen(channel) : player.isOnline()) {
-                player.kickPlayer(KICK_MESSAGE);
+                player.kick(Component.text(KICK_MESSAGE));
             }
         }, null, 0);
     }

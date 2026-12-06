@@ -45,7 +45,6 @@ import org.bukkit.World;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.material.MaterialData;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -826,30 +825,6 @@ public final class SpigotReflectionUtil {
         } finally {
             ByteBufHelper.release(buffer);
         }
-    }
-
-    public static int getBlockDataCombinedId(MaterialData materialData) {
-        return -1;
-    }
-
-    public static MaterialData getBlockDataByCombinedId(int combinedID) {
-        Object iBlockDataObj = null;
-        try {
-            iBlockDataObj = GET_BY_COMBINED_ID.invoke(null, combinedID);
-        } catch (IllegalAccessException | InvocationTargetException e) {
-            e.printStackTrace();
-        }
-
-        try {
-            Class<?> blockData = Reflection.getClassByNameWithoutException("org.bukkit.block.data.BlockData");
-            Object bd = (blockData.cast(GET_CRAFT_BLOCK_DATA_FROM_IBLOCKDATA.invoke(null, iBlockDataObj)));
-            Method materialMethod = Reflection.getMethod(blockData, Material.class, 0);
-            return new MaterialData((Material) materialMethod.invoke(bd));
-        } catch (IllegalAccessException | InvocationTargetException e) {
-            e.printStackTrace();
-        }
-
-        return null;
     }
 
     public static Object createNMSItemStack(int itemID, int count) {

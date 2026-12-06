@@ -41,6 +41,8 @@ import com.github.retrooper.packetevents.resources.ResourceLocation;
 import com.github.retrooper.packetevents.util.mappings.SimpleTypesBuilderData;
 import com.github.retrooper.packetevents.wrapper.PacketWrapper;
 import org.bukkit.World;
+import org.bukkit.NamespacedKey;
+import org.bukkit.Registry;
 import org.bukkit.block.data.BlockData;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Pose;
@@ -64,13 +66,12 @@ public final class SpigotConversionUtil {
     }
 
     public static PotionType fromBukkitPotionEffectType(org.bukkit.potion.PotionEffectType potionEffectType) {
-        ServerVersion version = PacketEvents.getAPI().getServerManager().getVersion();
-        return PotionTypes.getById(potionEffectType.getId() - 1, version);
+        return PotionTypes.getByName(potionEffectType.getKey().toString());
     }
 
     public static org.bukkit.potion.PotionEffectType toBukkitPotionEffectType(PotionType potionType) {
-        ClientVersion version = PacketEvents.getAPI().getServerManager().getVersion().toClientVersion();
-        return org.bukkit.potion.PotionEffectType.getById(potionType.getId(version) + 1);
+        NamespacedKey key = NamespacedKey.fromString(potionType.getName().toString());
+        return key != null ? Registry.EFFECT.get(key) : null;
     }
 
     public static GameMode fromBukkitGameMode(org.bukkit.GameMode gameMode) {
@@ -95,7 +96,8 @@ public final class SpigotConversionUtil {
     }
 
     public static org.bukkit.entity.EntityType toBukkitEntityType(EntityType entityType) {
-        return org.bukkit.entity.EntityType.fromName(entityType.getName().getKey());
+        NamespacedKey key = NamespacedKey.fromString(entityType.getName().toString());
+        return key != null ? Registry.ENTITY_TYPE.get(key) : null;
     }
 
     //This is sort of a lazy approach, but likely works.
@@ -110,31 +112,6 @@ public final class SpigotConversionUtil {
         ItemStack stack = ItemStack.builder().type(itemType).build();
         org.bukkit.inventory.ItemStack bukkitStack = toBukkitItemStack(stack);
         return bukkitStack.getType();
-    }
-
-    /**
-     * Converts a Bukkit {@link org.bukkit.material.MaterialData} object to a {@link WrappedBlockState} object.
-     * <p>
-     * This method is compatible with Minecraft versions from 1.8.8 to 1.12.2.
-     * </p>
-     *
-     * @param materialData The Bukkit {@link org.bukkit.material.MaterialData} object to convert.
-     * @return The corresponding {@link WrappedBlockState} object.
-     */
-    public static WrappedBlockState fromBukkitMaterialData(org.bukkit.material.MaterialData materialData) {
-        int combinedID = SpigotReflectionUtil.getBlockDataCombinedId(materialData);
-        ServerVersion serverVersion = PacketEvents.getAPI().getServerManager().getVersion();
-        return WrappedBlockState.getByGlobalId(serverVersion.toClientVersion(), combinedID);
-    }
-
-    /**
-     * Converts a {@link WrappedBlockState} object to a Bukkit {@link org.bukkit.material.MaterialData} object.
-     *
-     * @param state The {@link WrappedBlockState} object to convert.
-     * @return The corresponding Bukkit {@link org.bukkit.material.MaterialData} object.
-     */
-    public static org.bukkit.material.MaterialData toBukkitMaterialData(WrappedBlockState state) {
-        return SpigotReflectionUtil.getBlockDataByCombinedId(state.getGlobalId());
     }
 
     public static ItemStack fromBukkitItemStack(org.bukkit.inventory.ItemStack itemStack) {

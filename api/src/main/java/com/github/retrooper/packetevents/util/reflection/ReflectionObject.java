@@ -130,9 +130,7 @@ public class ReflectionObject implements ReflectionObjectReader, ReflectionObjec
     public Object readAnyObject(int index) {
         try {
             Field f = clazz.getDeclaredFields()[index];
-            if (!f.isAccessible()) {
-                f.setAccessible(true);
-            }
+            f.trySetAccessible();
             try {
                 return f.get(object);
             } catch (IllegalAccessException | NullPointerException | ArrayIndexOutOfBoundsException e) {
@@ -308,9 +306,7 @@ public class ReflectionObject implements ReflectionObjectReader, ReflectionObjec
         List<Field> ret = new ArrayList<>();
         for (Field field : fields) {
             if (field.getType().equals(type)) {
-                if (!field.isAccessible()) {
-                    field.setAccessible(true);
-                }
+                field.trySetAccessible();
                 ret.add(field);
             }
         }

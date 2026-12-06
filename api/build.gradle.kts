@@ -31,6 +31,7 @@ dependencies {
         excludeAdventure()
     }
     compileOnly(libs.gson)
+    compileOnly(libs.slf4j.api)
     compileOnly(libs.adventure.text.logger.slf4j)
     compileOnly(libs.checkerqual)
 

@@ -34,6 +34,7 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.function.Consumer;
 import java.util.regex.Pattern;
+import net.kyori.adventure.builder.AbstractBuilder;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.TextComponent;
 import net.kyori.adventure.text.TextReplacementConfig;
@@ -197,11 +198,15 @@ final class LegacyComponentSerializerImpl implements LegacyComponentSerializer {
     return Character.toString(this.formats.characters.charAt(index));
   }
 
+  private static TextComponent buildText(final AbstractBuilder<TextComponent> builder) {
+    return builder.build();
+  }
+
   private TextComponent extractUrl(final TextComponent component) {
     if (this.urlReplacementConfig == null) return component;
     final Component newComponent = component.replaceText(this.urlReplacementConfig);
     if (newComponent instanceof TextComponent) return (TextComponent) newComponent;
-    return Component.text().append(newComponent).build();
+    return buildText(Component.text().append(newComponent));
   }
 
   @Override
@@ -224,11 +229,11 @@ final class LegacyComponentSerializerImpl implements LegacyComponentSerializer {
         if (from != pos) {
           if (current != null) {
             if (reset) {
-              parts.add(current.build());
+              parts.add(buildText(current));
               reset = false;
               current = Component.text();
             } else {
-              current = Component.text().append(current.build());
+              current = Component.text().append(buildText(current));
             }
           } else {
             current = Component.text();
@@ -255,7 +260,7 @@ final class LegacyComponentSerializerImpl implements LegacyComponentSerializer {
     } while (next != -1);
 
     if (current != null) {
-      parts.add(current.build());
+      parts.add(buildText(current));
     }
 
     final String remaining = pos > 0 ? input.substring(0, pos) : "";
@@ -263,7 +268,7 @@ final class LegacyComponentSerializerImpl implements LegacyComponentSerializer {
       return this.extractUrl(parts.get(0));
     } else {
       Collections.reverse(parts);
-      return this.extractUrl(Component.text().content(remaining).append(parts).build());
+      return this.extractUrl(buildText(Component.text().content(remaining).append(parts)));
     }
   }
 

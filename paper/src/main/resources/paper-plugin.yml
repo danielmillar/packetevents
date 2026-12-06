@@ -4,6 +4,7 @@ main: io.github.retrooper.packetevents.PacketEventsPlugin
 api-version: '1.21.11'
 author: danielmillar
 folia-supported: true
+has-open-classloader: true
 dependencies:
   server:
     ProtocolLib:

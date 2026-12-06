@@ -166,6 +166,38 @@ public class VanillaWireOracleTest extends BaseDummyAPITest {
         JsonObject loginIn = packets.getAsJsonObject("login").getAsJsonObject("serverbound");
         assertEquals(loginIn.get("minecraft:hello").getAsInt(),
                 PacketType.Login.Client.LOGIN_START.getId(clientVersion));
+
+        for (String phase : List.of("handshake", "status", "login", "configuration", "play")) {
+            if (!packets.has(phase)) {
+                continue;
+            }
+            com.github.retrooper.packetevents.protocol.ConnectionState state = switch (phase) {
+                case "handshake" -> com.github.retrooper.packetevents.protocol.ConnectionState.HANDSHAKING;
+                case "status" -> com.github.retrooper.packetevents.protocol.ConnectionState.STATUS;
+                case "login" -> com.github.retrooper.packetevents.protocol.ConnectionState.LOGIN;
+                case "configuration" -> com.github.retrooper.packetevents.protocol.ConnectionState.CONFIGURATION;
+                case "play" -> com.github.retrooper.packetevents.protocol.ConnectionState.PLAY;
+                default -> throw new IllegalStateException(phase);
+            };
+            JsonObject phaseObj = packets.getAsJsonObject(phase);
+            for (String dir : List.of("clientbound", "serverbound")) {
+                if (!phaseObj.has(dir)) {
+                    continue;
+                }
+                com.github.retrooper.packetevents.protocol.PacketSide side = dir.equals("clientbound")
+                        ? com.github.retrooper.packetevents.protocol.PacketSide.SERVER
+                        : com.github.retrooper.packetevents.protocol.PacketSide.CLIENT;
+                JsonObject dirObj = phaseObj.getAsJsonObject(dir);
+                for (String packetName : dirObj.keySet()) {
+                    int id = dirObj.get(packetName).getAsInt();
+                    PacketTypeCommon mapped = PacketType.getById(side, state, clientVersion, id);
+                    assertNotNull(mapped, "Unmapped vanilla packet " + phase + "/" + dir + " " + packetName
+                            + " (id=" + id + ") on " + clientVersion);
+                    assertEquals(id, mapped.getId(clientVersion),
+                            "Round-trip ID mismatch for " + phase + "/" + dir + " " + packetName + " on " + clientVersion);
+                }
+            }
+        }
     }
 
     @ParameterizedTest

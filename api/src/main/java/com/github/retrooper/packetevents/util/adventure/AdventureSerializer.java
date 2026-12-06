@@ -30,7 +30,6 @@ import net.kyori.adventure.text.ComponentLike;
 import net.kyori.adventure.text.flattener.ComponentFlattener;
 import net.kyori.adventure.text.serializer.gson.GsonComponentSerializer;
 import net.kyori.adventure.text.serializer.json.JSONOptions;
-import net.kyori.adventure.text.serializer.json.legacyimpl.NBTLegacyHoverEventSerializer;
 import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import org.jetbrains.annotations.Contract;
 import org.jetbrains.annotations.Nullable;
@@ -249,7 +248,6 @@ public final class AdventureSerializer implements NbtEncoder<Component>, NbtDeco
                         builder.value(JSONOptions.EMIT_CLICK_URL_HTTPS, true);
                         builder.value(JSONOptions.EMIT_CHANGE_PAGE_CLICK_EVENT_PAGE_AS_STRING, false);
                     })
-                    .legacyHoverEventSerializer(NBTLegacyHoverEventSerializer.get())
                     .build();
         }
         return this.gson;

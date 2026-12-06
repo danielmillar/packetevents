@@ -151,14 +151,19 @@ public class EventContainer {
      * Unregister all dynamic packet event listeners.
      */
     public void unregisterAllListeners() {
-        this.listenersMap.clear();
-        synchronized (this) {//like booky10 said, the synchronization is necessary here
+        synchronized (this) {
+            this.listenersMap.clear();
             this.listeners = new PacketListenerCommon[0];
         }
     }
 
     public boolean isEmpty() {
-        return this.listenersMap.isEmpty();
+        for (Set<PacketListenerCommon> set : this.listenersMap.values()) {
+            if (!set.isEmpty()) {
+                return false;
+            }
+        }
+        return true;
     }
 
     @ApiStatus.Internal
@@ -189,7 +194,13 @@ public class EventContainer {
     @ApiStatus.Internal
     boolean unregisterListenerNoRecalculation(PacketListenerCommon listener) {
         Set<PacketListenerCommon> listenerSet = this.listenersMap.get(listener.getPriority());
-        return listenerSet != null && listenerSet.remove(listener);
+        if (listenerSet == null || !listenerSet.remove(listener)) {
+            return false;
+        }
+        if (listenerSet.isEmpty()) {
+            this.listenersMap.remove(listener.getPriority(), listenerSet);
+        }
+        return true;
     }
 
     @ApiStatus.OverrideOnly

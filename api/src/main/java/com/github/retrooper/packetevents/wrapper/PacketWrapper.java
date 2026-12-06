@@ -275,7 +275,8 @@ public class PacketWrapper<T extends PacketWrapper<T>> {
 
     @ApiStatus.Internal
     public final void prepareForSend(Object channel, boolean outgoing) {
-        prepareForSend(channel, outgoing, PacketEvents.getAPI().getInjector().isProxy());
+        boolean isProxy = PacketEvents.getAPI().getInjector() != null && PacketEvents.getAPI().getInjector().isProxy();
+        prepareForSend(channel, outgoing, isProxy);
     }
 
     public void read() {
@@ -564,16 +565,16 @@ public class PacketWrapper<T extends PacketWrapper<T>> {
 
     public String readString(int maxLen) {
         int j = readVarInt();
-        // TODO: Don't throw an exception if the string is too long (but still cut it off and probably kick the player)
-        if (j > maxLen * 4) {
-            throw new RuntimeException("The received encoded string buffer length is longer than maximum allowed (" + j + " > " + maxLen * 4 + ")");
+        long maxBytes = (long) maxLen * 4L;
+        if (j > maxBytes) {
+            throw new RuntimeException("The received encoded string buffer length is longer than maximum allowed (" + j + " > " + maxBytes + ")");
         } else if (j < 0) {
             throw new RuntimeException("The received encoded string buffer length is less than zero! Weird string!");
         } else {
             String s = ByteBufHelper.toString(buffer, ByteBufHelper.readerIndex(buffer), j, StandardCharsets.UTF_8);
             ByteBufHelper.readerIndex(buffer, ByteBufHelper.readerIndex(buffer) + j);
             if (s.length() > maxLen) {
-                throw new RuntimeException("The received string length is longer than maximum allowed (" + j + " > " + maxLen + ")");
+                throw new RuntimeException("The received string length is longer than maximum allowed (" + s.length() + " > " + maxLen + ")");
             } else {
                 return s;
             }
@@ -719,6 +720,9 @@ public class PacketWrapper<T extends PacketWrapper<T>> {
         int b;
         while (((b = readByte()) & 0x80) == 0x80) {
             value |= (long) (b & 0x7F) << (size++ * 7);
+            if (size >= 10) {
+                throw new RuntimeException("VarLong is too big");
+            }
         }
         return value | ((long) (b & 0x7F) << (size * 7));
     }
@@ -753,6 +757,9 @@ public class PacketWrapper<T extends PacketWrapper<T>> {
     }
 
     public byte[] readBytes(int size) {
+        if (size < 0) {
+            throw new IllegalArgumentException("Byte array size cannot be negative: " + size);
+        }
         byte[] bytes = new byte[size];
         ByteBufHelper.readBytes(buffer, bytes);
         return bytes;
@@ -764,8 +771,15 @@ public class PacketWrapper<T extends PacketWrapper<T>> {
 
     public byte[] readByteArray(int maxLength) {
         int len = readVarInt();
+        if (len < 0) {
+            throw new IllegalArgumentException("The received byte array length is less than zero: " + len);
+        }
         if (len > maxLength) {
             throw new RuntimeException("The received byte array length is longer than maximum allowed (" + len + " > " + maxLength + ")");
+        }
+        int readable = ByteBufHelper.readableBytes(buffer);
+        if (len > readable) {
+            throw new IllegalStateException("ByteArray with size " + len + " is bigger than allowed " + readable);
         }
         return readBytes(len);
     }
@@ -780,8 +794,11 @@ public class PacketWrapper<T extends PacketWrapper<T>> {
     }
 
     public int[] readVarIntArray() {
-        int readableBytes = ByteBufHelper.readableBytes(buffer);
         int size = readVarInt();
+        if (size < 0) {
+            throw new IllegalArgumentException("VarIntArray size cannot be negative: " + size);
+        }
+        int readableBytes = ByteBufHelper.readableBytes(buffer);
         if (size > readableBytes) {
             throw new IllegalStateException("VarIntArray with size " + size + " is bigger than allowed " + readableBytes);
         }
@@ -834,8 +851,11 @@ public class PacketWrapper<T extends PacketWrapper<T>> {
     }
 
     public long[] readLongArray() {
-        int readableBytes = ByteBufHelper.readableBytes(buffer) / 8;
         int size = readVarInt();
+        if (size < 0) {
+            throw new IllegalArgumentException("LongArray size cannot be negative: " + size);
+        }
+        int readableBytes = ByteBufHelper.readableBytes(buffer) / 8;
         if (size > readableBytes) {
             throw new IllegalStateException("LongArray with size " + size + " is bigger than allowed " + readableBytes);
         }
@@ -1310,6 +1330,9 @@ public class PacketWrapper<T extends PacketWrapper<T>> {
     }
 
     private int checkElementCount(int count) {
+        if (count < 0) {
+            throw new IllegalArgumentException("Collection size cannot be negative: " + count);
+        }
         int readableBytes = ByteBufHelper.readableBytes(this.buffer);
         if (count > readableBytes) {
             throw new IllegalStateException("Collection with size " + count
@@ -1546,6 +1569,9 @@ public class PacketWrapper<T extends PacketWrapper<T>> {
 
     public <Z> Z readLengthPrefixed(int maxLength, Reader<Z> reader) {
         int length = this.readVarInt();
+        if (length < 0) {
+            throw new IllegalArgumentException("Buffer size cannot be negative: " + length);
+        }
         if (length > maxLength) {
             throw new RuntimeException("Buffer size " + length + " is larger than allowed limit of " + maxLength);
         }
@@ -1563,15 +1589,19 @@ public class PacketWrapper<T extends PacketWrapper<T>> {
         Object payloadBuffer = ByteBufHelper.allocateNewBuffer(this.buffer);
         Object prevBuffer = this.buffer;
         try {
-            // temporarily replace wrapped buffer with payload buffer
-            this.buffer = payloadBuffer;
-            writer.accept(this, value);
+            try {
+                // temporarily replace wrapped buffer with payload buffer
+                this.buffer = payloadBuffer;
+                writer.accept(this, value);
+            } finally {
+                this.buffer = prevBuffer;
+            }
+            // write length to real buffer copy payload afterwards
+            this.writeVarInt(ByteBufHelper.readableBytes(payloadBuffer));
+            ByteBufHelper.writeBytes(prevBuffer, payloadBuffer);
         } finally {
-            this.buffer = prevBuffer;
+            ByteBufHelper.release(payloadBuffer);
         }
-        // write length to real buffer copy payload afterwards
-        this.writeVarInt(ByteBufHelper.readableBytes(payloadBuffer));
-        ByteBufHelper.writeBytes(prevBuffer, payloadBuffer);
     }
 
     @FunctionalInterface

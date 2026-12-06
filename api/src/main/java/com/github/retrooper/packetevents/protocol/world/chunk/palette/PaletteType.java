@@ -69,7 +69,7 @@ public enum PaletteType {
     }
 
     public static void write(PacketWrapper<?> wrapper, DataPalette palette) {
-        DataPalette.write(new NetStreamOutputWrapper(wrapper), palette, false);
+        DataPalette.write(wrapper, palette);
     }
 
     public DataPalette read(PacketWrapper<?> wrapper) {

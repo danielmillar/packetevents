@@ -54,13 +54,21 @@ public class ServerConnectionInitializer {
     }
 
     public static void destroyChannel(Channel channel) {
-        channel.pipeline().remove(PacketEvents.DECODER_NAME);
-        channel.pipeline().remove(PacketEvents.ENCODER_NAME);
+        if (channel.pipeline().get(PacketEvents.DECODER_NAME) != null) {
+            channel.pipeline().remove(PacketEvents.DECODER_NAME);
+        }
+        if (channel.pipeline().get(PacketEvents.ENCODER_NAME) != null) {
+            channel.pipeline().remove(PacketEvents.ENCODER_NAME);
+        }
     }
 
     public static void reloadChannel(Channel channel) {
-        PacketEventsDecoder decoder = (PacketEventsDecoder) channel.pipeline().remove(PacketEvents.DECODER_NAME);
-        PacketEventsEncoder encoder = (PacketEventsEncoder) channel.pipeline().remove(PacketEvents.ENCODER_NAME);
-        addChannelHandlers(channel, decoder, encoder);
+        PacketEventsDecoder decoder = channel.pipeline().get(PacketEvents.DECODER_NAME) != null
+                ? (PacketEventsDecoder) channel.pipeline().remove(PacketEvents.DECODER_NAME) : null;
+        PacketEventsEncoder encoder = channel.pipeline().get(PacketEvents.ENCODER_NAME) != null
+                ? (PacketEventsEncoder) channel.pipeline().remove(PacketEvents.ENCODER_NAME) : null;
+        if (decoder != null && encoder != null) {
+            addChannelHandlers(channel, decoder, encoder);
+        }
     }
 }

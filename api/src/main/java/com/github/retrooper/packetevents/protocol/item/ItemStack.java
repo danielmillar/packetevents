@@ -213,6 +213,9 @@ public class ItemStack {
     }
 
     public ItemStack split(int toTake) {
+        if (toTake <= 0 || this.isEmpty()) {
+            return EMPTY;
+        }
         int i = Math.min(toTake, getAmount());
         ItemStack itemstack = this.copy();
         itemstack.setAmount(i);
@@ -457,10 +460,22 @@ public class ItemStack {
             return this.type.equals(itemStack.type)
                     && this.amount == itemStack.amount
                     && Objects.equals(this.nbt, itemStack.nbt)
-                    && Objects.equals(this.components, itemStack.components)
+                    && componentsEqual(this.components, itemStack.components)
                     && this.legacyData == itemStack.legacyData;
         }
         return false;
+    }
+
+    private static boolean componentsEqual(@Nullable PatchableComponentMap a, @Nullable PatchableComponentMap b) {
+        if (a == b) {
+            return true;
+        }
+        boolean aEmpty = a == null || a.getPatches().isEmpty();
+        boolean bEmpty = b == null || b.getPatches().isEmpty();
+        if (aEmpty && bEmpty) {
+            return true;
+        }
+        return Objects.equals(a, b);
     }
 
     @Override

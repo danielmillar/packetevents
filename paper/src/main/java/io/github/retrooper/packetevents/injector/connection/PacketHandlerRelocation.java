@@ -174,13 +174,14 @@ public final class PacketHandlerRelocation {
 
     public static void compressBuffer(ChannelHandlerContext ctx, ByteBuf buffer) throws InvocationTargetException {
         ChannelHandler compressor = ctx.pipeline().get(COMPRESS_NAME);
+        if (compressor == null) {
+            return;
+        }
         ByteBuf compressed = ctx.alloc().buffer();
         try {
-            if (compressor != null) {
-                CustomPipelineUtil.callEncode(compressor, ctx, buffer, compressed);
-            }
-        } finally {
+            CustomPipelineUtil.callEncode(compressor, ctx, buffer, compressed);
             buffer.clear().writeBytes(compressed);
+        } finally {
             compressed.release();
         }
     }
@@ -190,11 +191,19 @@ public final class PacketHandlerRelocation {
         if (decompressor == null) {
             return;
         }
-        ByteBuf decompressed = (ByteBuf) CustomPipelineUtil.callDecode(decompressor, ctx, buffer).get(0);
+        List<Object> decoded = CustomPipelineUtil.callDecode(decompressor, ctx, buffer);
+        if (decoded.isEmpty()) {
+            return;
+        }
         try {
+            ByteBuf decompressed = (ByteBuf) decoded.get(0);
             buffer.clear().writeBytes(decompressed);
         } finally {
-            decompressed.release();
+            for (Object obj : decoded) {
+                if (obj instanceof ByteBuf) {
+                    ((ByteBuf) obj).release();
+                }
+            }
         }
     }
 
@@ -256,7 +265,7 @@ public final class PacketHandlerRelocation {
                 return found;
             }
         }
-        return found;
+        return false;
     }
 
     private static void scheduleInjection(Channel channel, User user, Slot slot) {

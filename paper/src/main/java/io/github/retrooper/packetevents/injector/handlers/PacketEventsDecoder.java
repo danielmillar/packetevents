@@ -107,9 +107,9 @@ public class PacketEventsDecoder extends MessageToMessageDecoder<ByteBuf> {
         // We log exceptions only if the server is in debug mode or the player is fully connected to the server.
         if (debug || (user != null && user.getDecoderState() != ConnectionState.HANDSHAKING)) {
             if (PacketEvents.getAPI().getSettings().isFullStackTraceEnabled()) {
-                String state = user != null ? user.getDecoderState().name() : "null";
-                String clientVersion = user != null ? user.getClientVersion().getReleaseName() : "null";
-                String username = user != null && user.getProfile().getName() != null ? user.getProfile().getName() : player != null ? player.getName() : "null";
+                String state = user != null && user.getDecoderState() != null ? user.getDecoderState().name() : "null";
+                String clientVersion = user != null && user.getClientVersion() != null ? user.getClientVersion().getReleaseName() : "null";
+                String username = user != null && user.getProfile() != null && user.getProfile().getName() != null ? user.getProfile().getName() : player != null ? player.getName() : "null";
 
                 PacketEvents.getAPI().getLogManager().warn("An error occurred while processing a packet from " + username +
                         " (state: " + state +

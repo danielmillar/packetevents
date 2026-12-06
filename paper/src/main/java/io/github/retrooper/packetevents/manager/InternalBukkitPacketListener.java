@@ -55,7 +55,7 @@ public class InternalBukkitPacketListener extends com.github.retrooper.packeteve
             this.tryUpdatePlayerReference(event, event.getUser(), event.getUser().getUUID());
         } else if (event.getPacketType() == PacketType.Login.Server.SET_COMPRESSION) {
             WrapperLoginServerSetCompression packet = new WrapperLoginServerSetCompression(event);
-            if (packet.getThreshold() > 0) {
+            if (packet.getThreshold() >= 0) {
                 // start handling compression relocation (both normal and client-versioned handlers)
                 SpigotChannelInjector injector = (SpigotChannelInjector) PacketEvents.getAPI().getInjector();
                 injector.setCompressionEnabled((Channel) event.getUser().getChannel());
@@ -64,6 +64,9 @@ public class InternalBukkitPacketListener extends com.github.retrooper.packeteve
     }
 
     private void tryUpdatePlayerReference(PacketSendEvent event, User user, UUID playerId) {
+        if (playerId == null) {
+            return;
+        }
         PacketEventsAPI<?> api = PacketEvents.getAPI();
         Map<UUID, WeakReference<Player>> map = ((PlayerManagerImpl) api.getPlayerManager()).joiningPlayers;
         WeakReference<Player> playerRef = map.remove(playerId);

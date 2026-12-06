@@ -165,7 +165,7 @@ public class Vector3d {
     public boolean equals(Object obj) {
         if (obj instanceof Vector3d) {
             Vector3d vec = (Vector3d) obj;
-            return x == vec.x && y == vec.y && z == vec.z;
+            return Double.compare(x, vec.x) == 0 && Double.compare(y, vec.y) == 0 && Double.compare(z, vec.z) == 0;
         } else if (obj instanceof Vector3f) {
             Vector3f vec = (Vector3f) obj;
             return x == vec.x && y == vec.y && z == vec.z;
@@ -178,7 +178,7 @@ public class Vector3d {
 
     @Override
     public int hashCode() {
-        return Objects.hash(x, y, z);
+        return Objects.hash(x == 0.0 ? 0.0 : x, y == 0.0 ? 0.0 : y, z == 0.0 ? 0.0 : z);
     }
 
     public Vector3d add(double x, double y, double z) {

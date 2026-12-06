@@ -61,6 +61,15 @@ public class PacketSendEvent extends ProtocolPacketEvent {
         super(packetID, packetType, serverVersion, channel, user, player, byteBuf);
     }
 
+    protected PacketSendEvent(
+            int packetID, PacketTypeCommon packetType, ServerVersion serverVersion,
+            Object channel, User user,
+            @UnknownNullability Object player, Object byteBuf,
+            ConnectionState connectionState, boolean autoProtocolTranslation
+    ) throws PacketProcessException {
+        super(packetID, packetType, serverVersion, channel, user, player, byteBuf, connectionState, autoProtocolTranslation);
+    }
+
     @Override
     public void call(PacketListenerCommon listener) {
         listener.onPacketSend(this);
@@ -82,6 +91,7 @@ public class PacketSendEvent extends ProtocolPacketEvent {
     public PacketSendEvent clone() {
         Object clonedBuffer = ByteBufHelper.retainedDuplicate(getByteBuf());
         return new PacketSendEvent(getPacketId(), getPacketType(), getServerVersion(),
-                getChannel(), getUser(), getPlayer(), clonedBuffer);
+                getChannel(), getUser(), getPlayer(), clonedBuffer,
+                getConnectionState(), isAutoProtocolTranslation());
     }
 }

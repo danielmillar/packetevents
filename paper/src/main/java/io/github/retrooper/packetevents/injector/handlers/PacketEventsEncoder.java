@@ -100,6 +100,15 @@ public class PacketEventsEncoder extends ChannelOutboundHandlerAdapter {
         if (!hold && !this.queuedMessages.isEmpty()) {
             ChannelHandlerContext ctx = ch.pipeline().context(this);
             QueuedMessage queued;
+            if (ctx == null) {
+                while ((queued = this.queuedMessages.poll()) != null) {
+                    ReferenceCountUtil.safeRelease(queued.message);
+                    if (NETTY_4_1_0 && queued.promise != null && !queued.promise.isVoid()) {
+                        queued.promise.tryFailure(new IllegalStateException(this + " is no longer in pipeline " + ch));
+                    }
+                }
+                return;
+            }
             while ((queued = this.queuedMessages.poll()) != null) {
                 this.write(ctx, queued.message, queued.promise);
             }
@@ -142,33 +151,38 @@ public class PacketEventsEncoder extends ChannelOutboundHandlerAdapter {
         this.promise = promise;
 
         if (msg instanceof ByteBuf) {
-            boolean needsRecompression = this.maybeRelocateForCompression(ctx, (ByteBuf) msg);
-            ConnectionState connectionState = this.preVia == PreViaState.PRE_VIA ? this.user.getClientEncoderState() : this.user.getEncoderState();
-            this.handleClientBoundPacket(ctx.channel(), this.user, this.player, (ByteBuf) msg,
-                    this.preVia != PreViaState.PRE_VIA, connectionState, this.preVia == PreViaState.PRE_VIA, this.promise);
-
-            // check if the packet got canceled
-            if (!((ByteBuf) msg).isReadable()) {
-                ReferenceCountUtil.release(msg);
-                promise.trySuccess(); // TODO how to properly handle this?
-                return; // abort handling
-            }
-
-            // no viaversion present, still call fallback handlers
-            if (this.preVia == PreViaState.FALLBACK) {
+            try {
+                boolean needsRecompression = this.maybeRelocateForCompression(ctx, (ByteBuf) msg);
+                ConnectionState connectionState = this.preVia == PreViaState.PRE_VIA ? this.user.getClientEncoderState() : this.user.getEncoderState();
                 this.handleClientBoundPacket(ctx.channel(), this.user, this.player, (ByteBuf) msg,
-                        false, this.user.getClientEncoderState(), true, this.promise);
+                        this.preVia != PreViaState.PRE_VIA, connectionState, this.preVia == PreViaState.PRE_VIA, this.promise);
 
-                // check if the packet got canceled by a client-versioned listener
+                // check if the packet got canceled
                 if (!((ByteBuf) msg).isReadable()) {
                     ReferenceCountUtil.release(msg);
-                    promise.trySuccess();
-                    return;
+                    promise.trySuccess(); // TODO how to properly handle this?
+                    return; // abort handling
                 }
-            }
 
-            if (needsRecompression) {
-                PacketHandlerRelocation.compressBuffer(ctx, (ByteBuf) msg);
+                // no viaversion present, still call fallback handlers
+                if (this.preVia == PreViaState.FALLBACK) {
+                    this.handleClientBoundPacket(ctx.channel(), this.user, this.player, (ByteBuf) msg,
+                            false, this.user.getClientEncoderState(), true, this.promise);
+
+                    // check if the packet got canceled by a client-versioned listener
+                    if (!((ByteBuf) msg).isReadable()) {
+                        ReferenceCountUtil.release(msg);
+                        promise.trySuccess();
+                        return;
+                    }
+                }
+
+                if (needsRecompression) {
+                    PacketHandlerRelocation.compressBuffer(ctx, (ByteBuf) msg);
+                }
+            } catch (Throwable t) {
+                ReferenceCountUtil.safeRelease(msg);
+                throw t;
             }
         }
 
@@ -183,7 +197,7 @@ public class PacketEventsEncoder extends ChannelOutboundHandlerAdapter {
         while ((entry = this.queuedMessages.poll()) != null) {
             ReferenceCountUtil.release(entry.message);
             if (NETTY_4_1_0 && entry.promise != null && !entry.promise.isVoid()) {
-                entry.promise.setFailure(new IllegalStateException(this + " got dropped from pipeline " + ctx.channel()));
+                entry.promise.tryFailure(new IllegalStateException(this + " got dropped from pipeline " + ctx.channel()));
             }
         }
     }

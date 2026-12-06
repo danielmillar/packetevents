@@ -114,10 +114,39 @@ public abstract class ProtocolPacketEvent extends PacketEvent implements PlayerE
         this.packetType = packetType;
     }
 
+    private boolean cleanedUp;
+
     public ProtocolPacketEvent(
             int packetID, PacketTypeCommon packetType, ServerVersion serverVersion,
             Object channel, User user,
             @UnknownNullability Object player, Object byteBuf
+    ) {
+        this(packetID, packetType, serverVersion, channel, user, player, byteBuf,
+                resolveStateForPacketType(packetType, user),
+                false);
+    }
+
+    private static ConnectionState resolveStateForPacketType(@Nullable PacketTypeCommon packetType, User user) {
+        if (packetType instanceof PacketType.Play.Server || packetType instanceof PacketType.Play.Client) {
+            return ConnectionState.PLAY;
+        } else if (packetType instanceof PacketType.Configuration.Server || packetType instanceof PacketType.Configuration.Client) {
+            return ConnectionState.CONFIGURATION;
+        } else if (packetType instanceof PacketType.Login.Server || packetType instanceof PacketType.Login.Client) {
+            return ConnectionState.LOGIN;
+        } else if (packetType instanceof PacketType.Status.Server || packetType instanceof PacketType.Status.Client) {
+            return ConnectionState.STATUS;
+        } else if (packetType instanceof PacketType.Handshaking.Client || packetType instanceof PacketType.Handshaking.Server) {
+            return ConnectionState.HANDSHAKING;
+        }
+        return (packetType != null && packetType.getSide() == PacketSide.SERVER)
+                ? user.getEncoderState() : user.getDecoderState();
+    }
+
+    public ProtocolPacketEvent(
+            int packetID, PacketTypeCommon packetType, ServerVersion serverVersion,
+            Object channel, User user,
+            @UnknownNullability Object player, Object byteBuf,
+            ConnectionState connectionState, boolean autoProtocolTranslation
     ) {
         this.channel = channel;
         this.user = user;
@@ -126,9 +155,8 @@ public abstract class ProtocolPacketEvent extends PacketEvent implements PlayerE
         this.byteBuf = byteBuf;
         this.packetID = packetID;
         this.packetType = packetType;
-
-        this.connectionState = (packetType != null && packetType.getSide() == PacketSide.SERVER)
-                ? user.getEncoderState() : user.getDecoderState();
+        this.connectionState = connectionState;
+        this.autoProtocolTranslation = autoProtocolTranslation;
         this.cloned = true;
     }
 
@@ -274,7 +302,8 @@ public abstract class ProtocolPacketEvent extends PacketEvent implements PlayerE
     }
 
     public void cleanUp() {
-        if (isClone()) {
+        if (isClone() && !this.cleanedUp) {
+            this.cleanedUp = true;
             ByteBufHelper.release(byteBuf);
         }
     }

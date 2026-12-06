@@ -69,7 +69,7 @@ public interface NBTLimiter {
             public void increment(int amount) {
                 if (amount < 0) {
                     throw new IllegalArgumentException("Can't increment NBT limiter by negative amount: " + amount);
-                } else if (this.bytes + amount > maxBytes) {
+                } else if (amount > maxBytes - this.bytes) {
                     throw new IllegalArgumentException("NBT size limit reached (" + this.bytes + " + " + amount + " > " + maxBytes + ")");
                 }
                 this.bytes += amount;

@@ -20,6 +20,19 @@ dependencies {
     shadow(project(":netty-common"))
     compileShadowOnly(libs.bstats.velocity)
     // Velocity already bundles with adventure
+
+    testImplementation(libs.netty)
+    testImplementation(libs.velocity)
+    testImplementation(libs.gson)
+    testImplementation(testlibs.bundles.adventure)
+    testImplementation(testlibs.bundles.adventure.serializers)
+    testImplementation(project(":api"))
+    testImplementation(project(":netty-common"))
+    testImplementation(testlibs.bundles.junit)
+}
+
+tasks.withType<Test> {
+    useJUnitPlatform()
 }
 
 configure<JavaPluginExtension> {

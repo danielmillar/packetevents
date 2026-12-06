@@ -222,29 +222,43 @@ public class SpigotChannelInjector implements ChannelInjector {
 
     @Override
     public void updateUser(Object channel, User user) {
-        PacketEventsEncoder encoder = getEncoder((Channel) channel);
-        if (encoder != null) {
-            encoder.user = user;
+        if (!(channel instanceof Channel)) {
+            return;
         }
-
-        PacketEventsDecoder decoder = getDecoder((Channel) channel);
-        if (decoder != null) {
-            decoder.user = user;
+        Channel ch = (Channel) channel;
+        for (Slot slot : Slot.values()) {
+            ChannelHandler encoder = ch.pipeline().get(slot.encoderName());
+            if (encoder instanceof PacketEventsEncoder) {
+                ((PacketEventsEncoder) encoder).user = user;
+            }
+            ChannelHandler decoder = ch.pipeline().get(slot.decoderName());
+            if (decoder instanceof PacketEventsDecoder) {
+                ((PacketEventsDecoder) decoder).user = user;
+            }
         }
     }
 
     @Override
     public void setPlayer(Object channel, Object player) {
-        PacketEventsEncoder encoder = getEncoder((Channel) channel);
-        if (encoder != null) {
-            encoder.player = (Player) player;
+        if (!(channel instanceof Channel) || !(player instanceof Player)) {
+            return;
         }
-
-        PacketEventsDecoder decoder = getDecoder((Channel) channel);
-        if (decoder != null) {
-            decoder.player = (Player) player;
-            decoder.user.getProfile().setName(((Player) player).getName());
-            decoder.user.getProfile().setUUID(((Player) player).getUniqueId());
+        Channel ch = (Channel) channel;
+        Player bukkitPlayer = (Player) player;
+        for (Slot slot : Slot.values()) {
+            ChannelHandler encoder = ch.pipeline().get(slot.encoderName());
+            if (encoder instanceof PacketEventsEncoder) {
+                ((PacketEventsEncoder) encoder).player = bukkitPlayer;
+            }
+            ChannelHandler decoder = ch.pipeline().get(slot.decoderName());
+            if (decoder instanceof PacketEventsDecoder) {
+                PacketEventsDecoder peDecoder = (PacketEventsDecoder) decoder;
+                peDecoder.player = bukkitPlayer;
+                if (peDecoder.user != null && peDecoder.user.getProfile() != null) {
+                    peDecoder.user.getProfile().setName(bukkitPlayer.getName());
+                    peDecoder.user.getProfile().setUUID(bukkitPlayer.getUniqueId());
+                }
+            }
         }
     }
 

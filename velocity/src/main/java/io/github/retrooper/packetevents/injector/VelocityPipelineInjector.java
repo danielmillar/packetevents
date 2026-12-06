@@ -114,34 +114,51 @@ public class VelocityPipelineInjector implements ChannelInjector {
 
     @Override
     public void updateUser(Object channel, User user) {
-        PacketEventsDecoder decoder = (PacketEventsDecoder) ((Channel) channel).pipeline().get(PacketEvents.DECODER_NAME);
-        decoder.user = user;
+        if (!(channel instanceof Channel)) {
+            return;
+        }
+        Channel ch = (Channel) channel;
+        PacketEventsDecoder decoder = (PacketEventsDecoder) ch.pipeline().get(PacketEvents.DECODER_NAME);
+        if (decoder != null) {
+            decoder.user = user;
+        }
 
-        PacketEventsEncoder encoder = (PacketEventsEncoder) ((Channel) channel).pipeline().get(PacketEvents.ENCODER_NAME);
-        encoder.user = user;
+        PacketEventsEncoder encoder = (PacketEventsEncoder) ch.pipeline().get(PacketEvents.ENCODER_NAME);
+        if (encoder != null) {
+            encoder.user = user;
+        }
     }
 
     @Override
     public boolean isPlayerSet(Object ch) {
-        if (ch == null) return false;
+        if (!(ch instanceof Channel)) return false;
         Channel channel = (Channel) ch;
         PacketEventsEncoder encoder = (PacketEventsEncoder) channel.pipeline().get(PacketEvents.ENCODER_NAME);
-        if (encoder.player != null) return true;
+        if (encoder != null && encoder.player != null) return true;
 
         PacketEventsDecoder decoder = (PacketEventsDecoder) channel.pipeline().get(PacketEvents.DECODER_NAME);
-        return decoder.player != null;
+        return decoder != null && decoder.player != null;
     }
 
     @Override
     public void setPlayer(Object ch, Object p) {
+        if (!(ch instanceof Channel) || !(p instanceof Player)) {
+            return;
+        }
         Channel channel = (Channel) ch;
         Player player = (Player) p;
         PacketEventsDecoder decoder = (PacketEventsDecoder) channel.pipeline().get(PacketEvents.DECODER_NAME);
-        decoder.player = player;
-        decoder.user.getProfile().setUUID(player.getUniqueId());
-        decoder.user.getProfile().setName(player.getUsername());
+        if (decoder != null) {
+            decoder.player = player;
+            if (decoder.user != null && decoder.user.getProfile() != null) {
+                decoder.user.getProfile().setUUID(player.getUniqueId());
+                decoder.user.getProfile().setName(player.getUsername());
+            }
+        }
         PacketEventsEncoder encoder = (PacketEventsEncoder) channel.pipeline().get(PacketEvents.ENCODER_NAME);
-        encoder.player = player;
+        if (encoder != null) {
+            encoder.player = player;
+        }
     }
 
     @Override

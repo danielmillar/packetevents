@@ -132,7 +132,7 @@ public class VelocityPacketEventsBuilder {
                 private @Nullable Object getTargetServer(Player player) {
                     ServerConnection server = player.getCurrentServer().orElse(null);
                     if (server != null) {
-                        return server;
+                        return server.getServer();
                     }
                     try {
                         Object connection = this.connectionInFlight.get(player);
@@ -144,8 +144,15 @@ public class VelocityPacketEventsBuilder {
 
                 @Override
                 public Object getRegistryCacheKey(User user, ClientVersion version) {
+                    if (user.getUUID() == null) {
+                        return null;
+                    }
                     Player player = server.getPlayer(user.getUUID()).orElse(null);
-                    return player == null ? null : Objects.hash(this.getTargetServer(player), version);
+                    if (player == null) {
+                        return null;
+                    }
+                    Object targetServer = this.getTargetServer(player);
+                    return targetServer == null ? null : Objects.hash(targetServer, version);
                 }
             };
 

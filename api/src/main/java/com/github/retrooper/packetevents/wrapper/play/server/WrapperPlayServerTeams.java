@@ -284,7 +284,8 @@ public class WrapperPlayServerTeams extends PacketWrapper<WrapperPlayServerTeams
                 OptionData optionData = wrapper.readEnum(OptionData.values());
                 NameTagVisibility nameTagVisibility = wrapper.readEnum(NameTagVisibility.class);
                 CollisionRule collisionRule = wrapper.readEnum(CollisionRule.class);
-                NamedTextColor color = ColorUtil.fromId(wrapper.readByte());
+                int colorId = wrapper.readVarInt();
+                NamedTextColor color = colorId == 21 ? null : ColorUtil.fromId(colorId);
                 LegacyComponent prefix = LegacyComponent.wrapOrEmpty(wrapper.readComponent());
                 LegacyComponent suffix = LegacyComponent.wrapOrEmpty(wrapper.readComponent());
 

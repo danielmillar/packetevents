@@ -33,12 +33,13 @@ public abstract class PlayerManagerAbstract implements PlayerManager {
 
     @Override
     public @NotNull ClientVersion getClientVersion(@NotNull Object player) {
-        return getUser(player).getClientVersion();
+        User user = getUser(player);
+        return user != null ? user.getClientVersion() : ClientVersion.UNKNOWN;
     }
 
     @Override
     public User getUser(@NotNull Object player) {
         Object channel = getChannel(player);
-        return PacketEvents.getAPI().getProtocolManager().getUser(channel);
+        return channel != null ? PacketEvents.getAPI().getProtocolManager().getUser(channel) : null;
     }
 }

@@ -24,7 +24,7 @@ import com.github.retrooper.packetevents.netty.channel.ChannelHelper;
 import com.github.retrooper.packetevents.protocol.ProtocolVersion;
 import com.github.retrooper.packetevents.protocol.player.ClientVersion;
 import com.github.retrooper.packetevents.protocol.player.User;
-import io.netty.buffer.ByteBuf;
+import io.netty.util.ReferenceCountUtil;
 
 public abstract class ProtocolManagerAbstract implements ProtocolManager {
     @Override
@@ -35,7 +35,7 @@ public abstract class ProtocolManagerAbstract implements ProtocolManager {
         if (ChannelHelper.isOpen(channel)) {
             ChannelHelper.writeAndFlush(channel, byteBuf);
         } else {
-            ((ByteBuf) byteBuf).release();
+            ReferenceCountUtil.safeRelease(byteBuf);
         }
     }
 
@@ -44,7 +44,7 @@ public abstract class ProtocolManagerAbstract implements ProtocolManager {
         if (ChannelHelper.isOpen(channel)) {
             ChannelHelper.writeAndFlushInContext(channel, PacketEvents.ENCODER_NAME, byteBuf);
         } else {
-            ((ByteBuf) byteBuf).release();
+            ReferenceCountUtil.safeRelease(byteBuf);
         }
     }
 
@@ -53,7 +53,7 @@ public abstract class ProtocolManagerAbstract implements ProtocolManager {
         if (ChannelHelper.isOpen(channel)) {
             ChannelHelper.write(channel, byteBuf);
         } else {
-            ((ByteBuf) byteBuf).release();
+            ReferenceCountUtil.safeRelease(byteBuf);
         }
     }
 
@@ -62,7 +62,7 @@ public abstract class ProtocolManagerAbstract implements ProtocolManager {
         if (ChannelHelper.isOpen(channel)) {
             ChannelHelper.writeInContext(channel, PacketEvents.ENCODER_NAME, byteBuf);
         } else {
-            ((ByteBuf) byteBuf).release();
+            ReferenceCountUtil.safeRelease(byteBuf);
         }
     }
 
@@ -71,7 +71,7 @@ public abstract class ProtocolManagerAbstract implements ProtocolManager {
         if (ChannelHelper.isOpen(channel)) {
             ChannelHelper.fireChannelRead(channel, byteBuf);
         } else {
-            ((ByteBuf) byteBuf).release();
+            ReferenceCountUtil.safeRelease(byteBuf);
         }
     }
 
@@ -80,17 +80,18 @@ public abstract class ProtocolManagerAbstract implements ProtocolManager {
         if (ChannelHelper.isOpen(channel)) {
             ChannelHelper.fireChannelReadInContext(channel, PacketEvents.DECODER_NAME, byteBuf);
         } else {
-            ((ByteBuf) byteBuf).release();
+            ReferenceCountUtil.safeRelease(byteBuf);
         }
     }
 
     @Override
     public ClientVersion getClientVersion(Object channel) {
         User user = getUser(channel);
+        if (user == null) {
+            return ClientVersion.UNKNOWN;
+        }
         ClientVersion version = user.getClientVersion();
         if (version == null) {
-            //TODO Change to getPlatformVersion()
-            //Assume client version is same as the server version
             version = ClientVersion.getById(PacketEvents.getAPI().getServerManager().getVersion().getProtocolVersion());
         }
         return version;

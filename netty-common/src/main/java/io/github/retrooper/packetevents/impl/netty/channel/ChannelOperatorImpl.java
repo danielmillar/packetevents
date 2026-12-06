@@ -20,6 +20,8 @@ package io.github.retrooper.packetevents.impl.netty.channel;
 
 import com.github.retrooper.packetevents.netty.channel.ChannelOperator;
 import io.netty.channel.Channel;
+import io.netty.channel.ChannelHandlerContext;
+import io.netty.util.ReferenceCountUtil;
 
 import java.net.SocketAddress;
 import java.util.List;
@@ -37,7 +39,7 @@ public class ChannelOperatorImpl implements ChannelOperator {
 
     @Override
     public boolean isOpen(Object channel) {
-        return ((Channel) channel).isOpen();
+        return channel != null && ((Channel) channel).isOpen();
     }
 
     @Override
@@ -67,22 +69,38 @@ public class ChannelOperatorImpl implements ChannelOperator {
 
     @Override
     public Object writeInContext(Object channel, String ctx, Object buffer) {
-        return ((Channel) channel).pipeline().context(ctx).write(buffer);
+        ChannelHandlerContext handlerContext = ((Channel) channel).pipeline().context(ctx);
+        if (handlerContext == null) {
+            ReferenceCountUtil.safeRelease(buffer);
+            return null;
+        }
+        return handlerContext.write(buffer);
     }
 
     @Override
     public Object flushInContext(Object channel, String ctx) {
-        return ((Channel) channel).pipeline().context(ctx).flush();
+        ChannelHandlerContext handlerContext = ((Channel) channel).pipeline().context(ctx);
+        return handlerContext != null ? handlerContext.flush() : null;
     }
 
     @Override
     public Object writeAndFlushInContext(Object channel, String ctx, Object buffer) {
-        return ((Channel) channel).pipeline().context(ctx).writeAndFlush(buffer);
+        ChannelHandlerContext handlerContext = ((Channel) channel).pipeline().context(ctx);
+        if (handlerContext == null) {
+            ReferenceCountUtil.safeRelease(buffer);
+            return null;
+        }
+        return handlerContext.writeAndFlush(buffer);
     }
 
     @Override
     public Object fireChannelReadInContext(Object channel, String ctx, Object buffer) {
-        return ((Channel) channel).pipeline().context(ctx).fireChannelRead(buffer);
+        ChannelHandlerContext handlerContext = ((Channel) channel).pipeline().context(ctx);
+        if (handlerContext == null) {
+            ReferenceCountUtil.safeRelease(buffer);
+            return null;
+        }
+        return handlerContext.fireChannelRead(buffer);
     }
 
     @Override

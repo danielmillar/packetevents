@@ -130,4 +130,44 @@ public class WrapperPlayServerResourcePackSend extends PacketWrapper<WrapperPlay
     public void setPrompt(Component prompt) {
         this.prompt = prompt;
     }
+
+    public static Builder builder(String url) {
+        return new Builder(url);
+    }
+
+    public static final class Builder {
+        private UUID id = UUID.randomUUID();
+        private final String url;
+        private String hash = "";
+        private boolean required;
+        private @Nullable Component prompt;
+
+        private Builder(String url) {
+            this.url = url;
+        }
+
+        public Builder id(UUID id) {
+            this.id = id;
+            return this;
+        }
+
+        public Builder hash(String hash) {
+            this.hash = hash;
+            return this;
+        }
+
+        public Builder required(boolean required) {
+            this.required = required;
+            return this;
+        }
+
+        public Builder prompt(@Nullable Component prompt) {
+            this.prompt = prompt;
+            return this;
+        }
+
+        public WrapperPlayServerResourcePackSend build() {
+            return new WrapperPlayServerResourcePackSend(id, url, hash, required, prompt);
+        }
+    }
 }

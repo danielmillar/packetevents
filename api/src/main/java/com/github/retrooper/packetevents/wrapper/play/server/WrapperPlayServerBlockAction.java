@@ -18,8 +18,10 @@
 
 package com.github.retrooper.packetevents.wrapper.play.server;
 
+import com.github.retrooper.packetevents.PacketEvents;
 import com.github.retrooper.packetevents.event.PacketSendEvent;
 import com.github.retrooper.packetevents.protocol.packettype.PacketType;
+import com.github.retrooper.packetevents.protocol.world.BlockFace;
 import com.github.retrooper.packetevents.protocol.world.states.WrappedBlockState;
 import com.github.retrooper.packetevents.protocol.world.states.type.StateType;
 import com.github.retrooper.packetevents.protocol.world.states.type.StateTypes;
@@ -109,6 +111,27 @@ public class WrapperPlayServerBlockAction extends PacketWrapper<WrapperPlayServe
 
     public void setStateType(StateType stateType) {
         this.blockTypeID = stateType.getMapped().getId(this.serverVersion.toClientVersion());
+    }
+
+    public static WrapperPlayServerBlockAction of(Vector3i position, int actionId, int actionData, StateType blockType) {
+        int id = blockType.getMapped().getId(PacketEvents.getAPI().getServerManager().getVersion().toClientVersion());
+        return new WrapperPlayServerBlockAction(position, actionId, actionData, id);
+    }
+
+    public static WrapperPlayServerBlockAction chestOpenCount(Vector3i position, StateType chestType, int viewerCount) {
+        return of(position, 1, viewerCount, chestType);
+    }
+
+    public static WrapperPlayServerBlockAction noteBlockPlay(Vector3i position) {
+        return of(position, 0, 0, StateTypes.NOTE_BLOCK);
+    }
+
+    public static WrapperPlayServerBlockAction pistonMove(Vector3i position, StateType pistonType, boolean extend, BlockFace direction) {
+        return of(position, extend ? 0 : 1, direction.getFaceValue(), pistonType);
+    }
+
+    public static WrapperPlayServerBlockAction bellRing(Vector3i position, BlockFace direction) {
+        return of(position, 1, direction.getFaceValue(), StateTypes.BELL);
     }
 
     @Deprecated

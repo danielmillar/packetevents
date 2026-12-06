@@ -211,4 +211,113 @@ public class WrapperPlayServerBossBar extends PacketWrapper<WrapperPlayServerBos
     public enum Action {
         ADD, REMOVE, UPDATE_HEALTH, UPDATE_TITLE, UPDATE_STYLE, UPDATE_FLAGS;
     }
+
+    public static AddBuilder add(UUID uuid) {
+        return new AddBuilder(uuid);
+    }
+
+    public static WrapperPlayServerBossBar remove(UUID uuid) {
+        return new WrapperPlayServerBossBar(uuid, Action.REMOVE);
+    }
+
+    public static WrapperPlayServerBossBar updateHealth(UUID uuid, float health) {
+        WrapperPlayServerBossBar packet = new WrapperPlayServerBossBar(uuid, Action.UPDATE_HEALTH);
+        packet.setHealth(health);
+        return packet;
+    }
+
+    public static WrapperPlayServerBossBar updateTitle(UUID uuid, Component title) {
+        WrapperPlayServerBossBar packet = new WrapperPlayServerBossBar(uuid, Action.UPDATE_TITLE);
+        packet.setTitle(title);
+        return packet;
+    }
+
+    public static WrapperPlayServerBossBar updateStyle(UUID uuid, BossBar.Color color, BossBar.Overlay overlay) {
+        WrapperPlayServerBossBar packet = new WrapperPlayServerBossBar(uuid, Action.UPDATE_STYLE);
+        packet.setColor(color);
+        packet.setOverlay(overlay);
+        return packet;
+    }
+
+    public static WrapperPlayServerBossBar updateFlags(UUID uuid, EnumSet<BossBar.Flag> flags) {
+        WrapperPlayServerBossBar packet = new WrapperPlayServerBossBar(uuid, Action.UPDATE_FLAGS);
+        packet.setFlags(flags);
+        return packet;
+    }
+
+    public static WrapperPlayServerBossBar updateFlags(UUID uuid, BossBar.Flag... flags) {
+        EnumSet<BossBar.Flag> set = EnumSet.noneOf(BossBar.Flag.class);
+        if (flags != null) {
+            for (BossBar.Flag flag : flags) {
+                if (flag != null) {
+                    set.add(flag);
+                }
+            }
+        }
+        return updateFlags(uuid, set);
+    }
+
+    public static final class AddBuilder {
+        private final UUID uuid;
+        private Component title = Component.empty();
+        private float health = 1.0f;
+        private BossBar.Color color = BossBar.Color.PINK;
+        private BossBar.Overlay overlay = BossBar.Overlay.PROGRESS;
+        private final EnumSet<BossBar.Flag> flags = EnumSet.noneOf(BossBar.Flag.class);
+
+        private AddBuilder(UUID uuid) {
+            this.uuid = uuid;
+        }
+
+        public AddBuilder title(Component title) {
+            this.title = title;
+            return this;
+        }
+
+        public AddBuilder health(float health) {
+            this.health = health;
+            return this;
+        }
+
+        public AddBuilder color(BossBar.Color color) {
+            this.color = color;
+            return this;
+        }
+
+        public AddBuilder overlay(BossBar.Overlay overlay) {
+            this.overlay = overlay;
+            return this;
+        }
+
+        public AddBuilder darkenScreen(boolean darkenScreen) {
+            return flag(BossBar.Flag.DARKEN_SCREEN, darkenScreen);
+        }
+
+        public AddBuilder playBossMusic(boolean playBossMusic) {
+            return flag(BossBar.Flag.PLAY_BOSS_MUSIC, playBossMusic);
+        }
+
+        public AddBuilder createWorldFog(boolean createWorldFog) {
+            return flag(BossBar.Flag.CREATE_WORLD_FOG, createWorldFog);
+        }
+
+        public AddBuilder flag(BossBar.Flag flag, boolean enabled) {
+            if (enabled) {
+                this.flags.add(flag);
+            } else {
+                this.flags.remove(flag);
+            }
+            return this;
+        }
+
+        public WrapperPlayServerBossBar build() {
+            WrapperPlayServerBossBar packet = new WrapperPlayServerBossBar(uuid, Action.ADD);
+            packet.setTitle(title);
+            packet.setHealth(health);
+            packet.setColor(color);
+            packet.setOverlay(overlay);
+            packet.setFlags(EnumSet.copyOf(flags));
+            return packet;
+        }
+    }
 }

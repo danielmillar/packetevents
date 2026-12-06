@@ -405,4 +405,116 @@ public class WrapperPlayServerTeams extends PacketWrapper<WrapperPlayServerTeams
             this.optionData = optionData;
         }
     }
+
+    public static TeamBuilder create(String teamName) {
+        return new TeamBuilder(teamName, TeamMode.CREATE);
+    }
+
+    public static TeamBuilder update(String teamName) {
+        return new TeamBuilder(teamName, TeamMode.UPDATE);
+    }
+
+    public static WrapperPlayServerTeams remove(String teamName) {
+        return new WrapperPlayServerTeams(teamName, TeamMode.REMOVE, (ScoreBoardTeamInfo) null);
+    }
+
+    public static WrapperPlayServerTeams addEntities(String teamName, String... entities) {
+        return new WrapperPlayServerTeams(teamName, TeamMode.ADD_ENTITIES, (ScoreBoardTeamInfo) null, entities);
+    }
+
+    public static WrapperPlayServerTeams addEntities(String teamName, Collection<String> entities) {
+        return new WrapperPlayServerTeams(teamName, TeamMode.ADD_ENTITIES, (ScoreBoardTeamInfo) null, entities);
+    }
+
+    public static WrapperPlayServerTeams removeEntities(String teamName, String... entities) {
+        return new WrapperPlayServerTeams(teamName, TeamMode.REMOVE_ENTITIES, (ScoreBoardTeamInfo) null, entities);
+    }
+
+    public static WrapperPlayServerTeams removeEntities(String teamName, Collection<String> entities) {
+        return new WrapperPlayServerTeams(teamName, TeamMode.REMOVE_ENTITIES, (ScoreBoardTeamInfo) null, entities);
+    }
+
+    public static final class TeamBuilder {
+        private final String teamName;
+        private final TeamMode mode;
+        private Component displayName = Component.empty();
+        private Component prefix = Component.empty();
+        private Component suffix = Component.empty();
+        private NameTagVisibility tagVisibility = NameTagVisibility.ALWAYS;
+        private CollisionRule collisionRule = CollisionRule.ALWAYS;
+        private @Nullable NamedTextColor color = NamedTextColor.WHITE;
+        private boolean friendlyFire;
+        private boolean canSeeFriendlyInvisibles;
+        private final Collection<String> entities = new ArrayList<>();
+
+        private TeamBuilder(String teamName, TeamMode mode) {
+            this.teamName = teamName;
+            this.mode = mode;
+        }
+
+        public TeamBuilder displayName(Component displayName) {
+            this.displayName = displayName;
+            return this;
+        }
+
+        public TeamBuilder prefix(Component prefix) {
+            this.prefix = prefix;
+            return this;
+        }
+
+        public TeamBuilder suffix(Component suffix) {
+            this.suffix = suffix;
+            return this;
+        }
+
+        public TeamBuilder nameTagVisibility(NameTagVisibility tagVisibility) {
+            this.tagVisibility = tagVisibility;
+            return this;
+        }
+
+        public TeamBuilder collisionRule(CollisionRule collisionRule) {
+            this.collisionRule = collisionRule;
+            return this;
+        }
+
+        public TeamBuilder color(@Nullable NamedTextColor color) {
+            this.color = color;
+            return this;
+        }
+
+        public TeamBuilder friendlyFire(boolean friendlyFire) {
+            this.friendlyFire = friendlyFire;
+            return this;
+        }
+
+        public TeamBuilder canSeeFriendlyInvisibles(boolean canSeeFriendlyInvisibles) {
+            this.canSeeFriendlyInvisibles = canSeeFriendlyInvisibles;
+            return this;
+        }
+
+        public TeamBuilder entities(String... entities) {
+            this.entities.addAll(Arrays.asList(entities));
+            return this;
+        }
+
+        public TeamBuilder entities(Collection<String> entities) {
+            this.entities.addAll(entities);
+            return this;
+        }
+
+        public WrapperPlayServerTeams build() {
+            byte mask = 0;
+            if (friendlyFire) {
+                mask |= OptionData.FRIENDLY_FIRE.getByteValue();
+            }
+            if (canSeeFriendlyInvisibles) {
+                mask |= OptionData.FRIENDLY_CAN_SEE_INVISIBLE.getByteValue();
+            }
+            OptionData optionData = OptionData.fromValue(mask);
+            ScoreBoardTeamInfo info = new ScoreBoardTeamInfo(
+                    displayName, prefix, suffix, tagVisibility, collisionRule, color, optionData
+            );
+            return new WrapperPlayServerTeams(teamName, mode, info, new ArrayList<>(entities));
+        }
+    }
 }

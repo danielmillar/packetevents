@@ -230,4 +230,55 @@ public class WrapperPlayServerSoundEffect extends PacketWrapper<WrapperPlayServe
     public void setSeed(long seed) {
         this.seed = seed;
     }
+
+    public static Builder builder(Sound sound) {
+        return new Builder(sound);
+    }
+
+    public static final class Builder {
+        private final Sound sound;
+        private SoundCategory category = SoundCategory.MASTER;
+        private Vector3d position = Vector3d.zero();
+        private float volume = 1.0f;
+        private float pitch = 1.0f;
+        private long seed = ThreadLocalRandom.current().nextLong();
+
+        private Builder(Sound sound) {
+            this.sound = sound;
+        }
+
+        public Builder category(SoundCategory category) {
+            this.category = category;
+            return this;
+        }
+
+        public Builder position(Vector3d position) {
+            this.position = position;
+            return this;
+        }
+
+        public Builder position(double x, double y, double z) {
+            this.position = new Vector3d(x, y, z);
+            return this;
+        }
+
+        public Builder volume(float volume) {
+            this.volume = volume;
+            return this;
+        }
+
+        public Builder pitch(float pitch) {
+            this.pitch = pitch;
+            return this;
+        }
+
+        public Builder seed(long seed) {
+            this.seed = seed;
+            return this;
+        }
+
+        public WrapperPlayServerSoundEffect build() {
+            return new WrapperPlayServerSoundEffect(sound, category, position, volume, pitch, seed);
+        }
+    }
 }

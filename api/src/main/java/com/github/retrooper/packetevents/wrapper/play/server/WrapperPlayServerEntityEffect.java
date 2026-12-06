@@ -144,4 +144,80 @@ public class WrapperPlayServerEntityEffect extends PacketWrapper<WrapperPlayServ
     public void setShowIcon(boolean showIcon) {
         setFlags(constructFlags(isAmbient(), isVisible(), showIcon));
     }
+
+    public boolean isBlend() {
+        return (getFlags() & 0x08) == 0x08;
+    }
+
+    public static Builder builder(int entityId, PotionType potionType) {
+        return new Builder(entityId, potionType);
+    }
+
+    public static final class Builder {
+        private final int entityId;
+        private final PotionType potionType;
+        private int amplifier;
+        private int durationTicks = 200;
+        private boolean ambient;
+        private boolean showParticles = true;
+        private boolean showIcon = true;
+        private boolean blend;
+
+        private Builder(int entityId, PotionType potionType) {
+            this.entityId = entityId;
+            this.potionType = potionType;
+        }
+
+        public Builder amplifier(int amplifier) {
+            this.amplifier = amplifier;
+            return this;
+        }
+
+        public Builder durationTicks(int durationTicks) {
+            this.durationTicks = durationTicks;
+            return this;
+        }
+
+        public Builder infiniteDuration() {
+            this.durationTicks = -1;
+            return this;
+        }
+
+        public Builder ambient(boolean ambient) {
+            this.ambient = ambient;
+            return this;
+        }
+
+        public Builder showParticles(boolean showParticles) {
+            this.showParticles = showParticles;
+            return this;
+        }
+
+        public Builder showIcon(boolean showIcon) {
+            this.showIcon = showIcon;
+            return this;
+        }
+
+        public Builder blend(boolean blend) {
+            this.blend = blend;
+            return this;
+        }
+
+        public WrapperPlayServerEntityEffect build() {
+            byte mask = 0;
+            if (ambient) {
+                mask |= FLAG_AMBIENT;
+            }
+            if (showParticles) {
+                mask |= FLAG_VISIBLE;
+            }
+            if (showIcon) {
+                mask |= FLAG_SHOW_ICONS;
+            }
+            if (blend) {
+                mask |= 0x08;
+            }
+            return new WrapperPlayServerEntityEffect(entityId, potionType, amplifier, durationTicks, mask);
+        }
+    }
 }

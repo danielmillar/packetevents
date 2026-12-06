@@ -94,4 +94,58 @@ public class WrapperPlayServerEntityEquipment extends PacketWrapper<WrapperPlayS
     public void setEquipment(List<Equipment> equipment) {
         this.equipment = equipment;
     }
+
+    public static Builder builder(int entityId) {
+        return new Builder(entityId);
+    }
+
+    public static final class Builder {
+        private final int entityId;
+        private final List<Equipment> equipment = new ArrayList<>();
+
+        private Builder(int entityId) {
+            this.entityId = entityId;
+        }
+
+        public Builder slot(EquipmentSlot slot, ItemStack item) {
+            this.equipment.add(new Equipment(slot, item));
+            return this;
+        }
+
+        public Builder mainHand(ItemStack item) {
+            return slot(EquipmentSlot.MAIN_HAND, item);
+        }
+
+        public Builder offHand(ItemStack item) {
+            return slot(EquipmentSlot.OFF_HAND, item);
+        }
+
+        public Builder helmet(ItemStack item) {
+            return slot(EquipmentSlot.HELMET, item);
+        }
+
+        public Builder chestplate(ItemStack item) {
+            return slot(EquipmentSlot.CHEST_PLATE, item);
+        }
+
+        public Builder leggings(ItemStack item) {
+            return slot(EquipmentSlot.LEGGINGS, item);
+        }
+
+        public Builder boots(ItemStack item) {
+            return slot(EquipmentSlot.BOOTS, item);
+        }
+
+        public Builder body(ItemStack item) {
+            return slot(EquipmentSlot.BODY, item);
+        }
+
+        public Builder saddle(ItemStack item) {
+            return slot(EquipmentSlot.SADDLE, item);
+        }
+
+        public WrapperPlayServerEntityEquipment build() {
+            return new WrapperPlayServerEntityEquipment(entityId, new ArrayList<>(equipment));
+        }
+    }
 }

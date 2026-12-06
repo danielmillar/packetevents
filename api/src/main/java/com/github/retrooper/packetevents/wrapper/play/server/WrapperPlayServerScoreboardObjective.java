@@ -174,4 +174,48 @@ public class WrapperPlayServerScoreboardObjective extends PacketWrapper<WrapperP
             return VALUES[id];
         }
     }
+
+    public static Builder create(String name) {
+        return new Builder(name, ObjectiveMode.CREATE);
+    }
+
+    public static Builder update(String name) {
+        return new Builder(name, ObjectiveMode.UPDATE);
+    }
+
+    public static WrapperPlayServerScoreboardObjective remove(String name) {
+        return new WrapperPlayServerScoreboardObjective(name, ObjectiveMode.REMOVE, Component.empty(), null, null);
+    }
+
+    public static final class Builder {
+        private final String name;
+        private final ObjectiveMode mode;
+        private Component displayName = Component.empty();
+        private @Nullable RenderType renderType = RenderType.INTEGER;
+        private @Nullable ScoreFormat scoreFormat;
+
+        private Builder(String name, ObjectiveMode mode) {
+            this.name = name;
+            this.mode = mode;
+        }
+
+        public Builder displayName(Component displayName) {
+            this.displayName = displayName;
+            return this;
+        }
+
+        public Builder renderType(@Nullable RenderType renderType) {
+            this.renderType = renderType;
+            return this;
+        }
+
+        public Builder scoreFormat(@Nullable ScoreFormat scoreFormat) {
+            this.scoreFormat = scoreFormat;
+            return this;
+        }
+
+        public WrapperPlayServerScoreboardObjective build() {
+            return new WrapperPlayServerScoreboardObjective(name, mode, displayName, renderType, scoreFormat);
+        }
+    }
 }

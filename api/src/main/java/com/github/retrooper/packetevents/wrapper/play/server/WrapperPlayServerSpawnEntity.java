@@ -23,7 +23,10 @@ import com.github.retrooper.packetevents.protocol.entity.type.EntityType;
 import com.github.retrooper.packetevents.protocol.entity.type.EntityTypes;
 import com.github.retrooper.packetevents.protocol.packettype.PacketType;
 import com.github.retrooper.packetevents.protocol.util.LpVector3d;
+import com.github.retrooper.packetevents.protocol.world.BlockFace;
 import com.github.retrooper.packetevents.protocol.world.Location;
+import com.github.retrooper.packetevents.protocol.world.states.WrappedBlockState;
+import com.github.retrooper.packetevents.protocol.world.states.type.StateType;
 import com.github.retrooper.packetevents.util.MathUtil;
 import com.github.retrooper.packetevents.util.Vector3d;
 import com.github.retrooper.packetevents.wrapper.PacketWrapper;
@@ -191,5 +194,112 @@ public class WrapperPlayServerSpawnEntity extends PacketWrapper<WrapperPlayServe
 
     public void setVelocity(Optional<Vector3d> velocity) {
         this.velocity = velocity;
+    }
+
+    public static Builder builder(int entityId, EntityType entityType) {
+        return new Builder(entityId, entityType);
+    }
+
+    public static final class Builder {
+        private final int entityId;
+        private final EntityType entityType;
+        private UUID uuid = UUID.randomUUID();
+        private Vector3d position = Vector3d.zero();
+        private float pitch;
+        private float yaw;
+        private float headYaw;
+        private boolean headYawExplicit;
+        private int data;
+        private Vector3d velocity = Vector3d.zero();
+
+        private Builder(int entityId, EntityType entityType) {
+            this.entityId = entityId;
+            this.entityType = entityType;
+        }
+
+        public Builder uuid(UUID uuid) {
+            this.uuid = uuid;
+            return this;
+        }
+
+        public Builder location(Location location) {
+            this.position = location.getPosition();
+            this.yaw = location.getYaw();
+            this.pitch = location.getPitch();
+            if (!this.headYawExplicit) {
+                this.headYaw = location.getYaw();
+            }
+            return this;
+        }
+
+        public Builder position(Vector3d position) {
+            this.position = position;
+            return this;
+        }
+
+        public Builder position(double x, double y, double z) {
+            this.position = new Vector3d(x, y, z);
+            return this;
+        }
+
+        public Builder yaw(float yaw) {
+            this.yaw = yaw;
+            if (!this.headYawExplicit) {
+                this.headYaw = yaw;
+            }
+            return this;
+        }
+
+        public Builder pitch(float pitch) {
+            this.pitch = pitch;
+            return this;
+        }
+
+        public Builder headYaw(float headYaw) {
+            this.headYaw = headYaw;
+            this.headYawExplicit = true;
+            return this;
+        }
+
+        public Builder data(int data) {
+            this.data = data;
+            return this;
+        }
+
+        public Builder fallingBlock(StateType stateType) {
+            return this.fallingBlock(WrappedBlockState.getDefaultState(stateType));
+        }
+
+        public Builder fallingBlock(WrappedBlockState state) {
+            this.data = state.getGlobalId();
+            return this;
+        }
+
+        public Builder ownerEntityId(int ownerEntityId) {
+            this.data = ownerEntityId;
+            return this;
+        }
+
+        public Builder facing(BlockFace face) {
+            this.data = face.getFaceValue();
+            return this;
+        }
+
+        public Builder velocity(Vector3d velocity) {
+            this.velocity = velocity;
+            return this;
+        }
+
+        public Builder velocity(double x, double y, double z) {
+            this.velocity = new Vector3d(x, y, z);
+            return this;
+        }
+
+        public WrapperPlayServerSpawnEntity build() {
+            return new WrapperPlayServerSpawnEntity(
+                    entityId, Optional.ofNullable(uuid), entityType,
+                    position, pitch, yaw, headYaw, data, Optional.ofNullable(velocity)
+            );
+        }
     }
 }

@@ -147,4 +147,46 @@ public class WrapperPlayServerEntitySoundEffect extends PacketWrapper<WrapperPla
     public void setSeed(long seed) {
         this.seed = seed;
     }
+
+    public static Builder builder(Sound sound, int entityId) {
+        return new Builder(sound, entityId);
+    }
+
+    public static final class Builder {
+        private final Sound sound;
+        private final int entityId;
+        private SoundCategory category = SoundCategory.MASTER;
+        private float volume = 1.0f;
+        private float pitch = 1.0f;
+        private long seed = ThreadLocalRandom.current().nextLong();
+
+        private Builder(Sound sound, int entityId) {
+            this.sound = sound;
+            this.entityId = entityId;
+        }
+
+        public Builder category(SoundCategory category) {
+            this.category = category;
+            return this;
+        }
+
+        public Builder volume(float volume) {
+            this.volume = volume;
+            return this;
+        }
+
+        public Builder pitch(float pitch) {
+            this.pitch = pitch;
+            return this;
+        }
+
+        public Builder seed(long seed) {
+            this.seed = seed;
+            return this;
+        }
+
+        public WrapperPlayServerEntitySoundEffect build() {
+            return new WrapperPlayServerEntitySoundEffect(sound, category, entityId, volume, pitch, seed);
+        }
+    }
 }

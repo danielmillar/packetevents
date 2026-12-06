@@ -148,4 +148,38 @@ public class WrapperPlayServerUpdateScore extends PacketWrapper<WrapperPlayServe
 
         public static final Action[] VALUES = values();
     }
+
+    public static Builder set(String entityName, String objectiveName, int value) {
+        return new Builder(entityName, objectiveName, value);
+    }
+
+    public static final class Builder {
+        private final String entityName;
+        private final String objectiveName;
+        private final int value;
+        private @Nullable Component displayName;
+        private @Nullable ScoreFormat scoreFormat;
+
+        private Builder(String entityName, String objectiveName, int value) {
+            this.entityName = entityName;
+            this.objectiveName = objectiveName;
+            this.value = value;
+        }
+
+        public Builder displayName(@Nullable Component displayName) {
+            this.displayName = displayName;
+            return this;
+        }
+
+        public Builder scoreFormat(@Nullable ScoreFormat scoreFormat) {
+            this.scoreFormat = scoreFormat;
+            return this;
+        }
+
+        public WrapperPlayServerUpdateScore build() {
+            return new WrapperPlayServerUpdateScore(
+                    entityName, Action.CREATE_OR_UPDATE_ITEM, objectiveName, value, displayName, scoreFormat
+            );
+        }
+    }
 }

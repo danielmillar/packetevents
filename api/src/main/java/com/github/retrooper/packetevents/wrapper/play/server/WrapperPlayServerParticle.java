@@ -22,6 +22,8 @@ import com.github.retrooper.packetevents.event.PacketSendEvent;
 import com.github.retrooper.packetevents.manager.server.ServerVersion;
 import com.github.retrooper.packetevents.protocol.packettype.PacketType;
 import com.github.retrooper.packetevents.protocol.particle.Particle;
+import com.github.retrooper.packetevents.protocol.particle.data.ParticleData;
+import com.github.retrooper.packetevents.protocol.particle.type.ParticleType;
 import com.github.retrooper.packetevents.util.Vector3d;
 import com.github.retrooper.packetevents.util.Vector3f;
 import com.github.retrooper.packetevents.wrapper.PacketWrapper;
@@ -269,5 +271,93 @@ public class WrapperPlayServerParticle extends PacketWrapper<WrapperPlayServerPa
          * Same as {@link #ALTERNATIVE}, but also applies a uniformly distributed random-generated factor to the speed/velocity.
          */
         ALTERNATIVE_WITH_SPEED,
+    }
+
+    public static Builder builder(Particle<?> particle) {
+        return new Builder(particle);
+    }
+
+    public static Builder builder(ParticleType<?> particleType) {
+        return new Builder(new Particle<>(particleType));
+    }
+
+    public static <T extends ParticleData> Builder builder(ParticleType<T> particleType, T data) {
+        return new Builder(new Particle<>(particleType, data));
+    }
+
+    public static final class Builder {
+        private final Particle<?> particle;
+        private boolean longDistance;
+        private Vector3d position = Vector3d.zero();
+        private Vector3f offset = Vector3f.zero();
+        private Vector3f maxSpeed = Vector3f.zero();
+        private int count = 1;
+        private boolean alwaysShow;
+        private RandomizationType randomizationType = RandomizationType.DEFAULT;
+
+        private Builder(Particle<?> particle) {
+            this.particle = particle;
+        }
+
+        public Builder longDistance(boolean longDistance) {
+            this.longDistance = longDistance;
+            return this;
+        }
+
+        public Builder position(Vector3d position) {
+            this.position = position;
+            return this;
+        }
+
+        public Builder position(double x, double y, double z) {
+            this.position = new Vector3d(x, y, z);
+            return this;
+        }
+
+        public Builder offset(Vector3f offset) {
+            this.offset = offset;
+            return this;
+        }
+
+        public Builder offset(float x, float y, float z) {
+            this.offset = new Vector3f(x, y, z);
+            return this;
+        }
+
+        public Builder offset(float spread) {
+            this.offset = new Vector3f(spread, spread, spread);
+            return this;
+        }
+
+        public Builder maxSpeed(float maxSpeed) {
+            this.maxSpeed = new Vector3f(maxSpeed, maxSpeed, maxSpeed);
+            return this;
+        }
+
+        public Builder maxSpeed(Vector3f maxSpeed) {
+            this.maxSpeed = maxSpeed;
+            return this;
+        }
+
+        public Builder count(int count) {
+            this.count = count;
+            return this;
+        }
+
+        public Builder alwaysShow(boolean alwaysShow) {
+            this.alwaysShow = alwaysShow;
+            return this;
+        }
+
+        public Builder randomizationType(RandomizationType randomizationType) {
+            this.randomizationType = randomizationType;
+            return this;
+        }
+
+        public WrapperPlayServerParticle build() {
+            return new WrapperPlayServerParticle(
+                    particle, longDistance, position, offset, maxSpeed, count, alwaysShow, randomizationType
+            );
+        }
     }
 }

@@ -30,7 +30,7 @@ configure<JavaPluginExtension> {
 
 tasks {
     named<RunVelocity>("runVelocity") {
-        velocityVersion("4.1.1")
+        velocityVersion("4.3.1")
         runDirectory = rootDir.resolve("run/velocity/")
 
         javaLauncher = project.javaToolchains.launcherFor {

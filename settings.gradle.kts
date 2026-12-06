@@ -30,3 +30,5 @@ include("velocity")
 // Patch modules
 include(":patch:adventure-text-serializer-gson")
 include(":patch:adventure-text-serializer-legacy")
+// Live server integration tests (opt-in via :integration-tests:integrationTest)
+include("integration-tests")

@@ -79,6 +79,7 @@ public enum PaletteType {
     public DataPalette create() {
         int bitsPerEntry = this.getMaxBitsPerEntryForList();
         Palette palette = new ListPalette(bitsPerEntry);
+        palette.stateToId(0);
         BitStorage storage = new BitStorage(bitsPerEntry, this.getStorageSize());
         return new DataPalette(palette, storage, this);
     }

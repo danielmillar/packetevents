@@ -56,7 +56,11 @@ public interface DimensionTypeRef {
     }
 
     static void write(PacketWrapper<?> wrapper, DimensionTypeRef ref) {
-        wrapper.writeVarInt(ref.getId());
+        if (ref instanceof DirectRef) {
+            wrapper.writeVarInt(((DirectRef) ref).getDimensionType().getId(wrapper.getServerVersion().toClientVersion()));
+        } else {
+            wrapper.writeVarInt(ref.getId());
+        }
     }
 
     final class DirectRef implements DimensionTypeRef {

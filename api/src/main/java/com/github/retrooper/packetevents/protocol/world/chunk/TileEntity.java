@@ -18,7 +18,11 @@
 
 package com.github.retrooper.packetevents.protocol.world.chunk;
 
+import com.github.retrooper.packetevents.PacketEvents;
 import com.github.retrooper.packetevents.protocol.nbt.NBTCompound;
+import com.github.retrooper.packetevents.protocol.player.ClientVersion;
+import com.github.retrooper.packetevents.protocol.world.blockentity.BlockEntityType;
+import org.jetbrains.annotations.Nullable;
 
 public class TileEntity {
     // 1.18+
@@ -27,6 +31,7 @@ public class TileEntity {
     short y;
     // 1.18+
     int type;
+    @Nullable BlockEntityType blockEntityType;
     // Exists on all versions
     NBTCompound data;
 
@@ -40,6 +45,14 @@ public class TileEntity {
         this.packedByte = packedByte;
         this.y = y;
         this.type = type;
+        this.data = data;
+    }
+
+    public TileEntity(final byte packedByte, final short y, final BlockEntityType blockEntityType, final NBTCompound data) {
+        this.packedByte = packedByte;
+        this.y = y;
+        this.blockEntityType = blockEntityType;
+        this.type = blockEntityType.getId(PacketEvents.getAPI().getServerManager().getVersion().toClientVersion());
         this.data = data;
     }
 
@@ -67,9 +80,22 @@ public class TileEntity {
         this.packedByte = (byte) ((this.packedByte & 0xF0) | (z & 0xF));
     }
 
-    // How do we get the type? Does anyone need this?
     public int getType() {
         return this.type;
+    }
+
+    public int getType(ClientVersion version) {
+        if (this.blockEntityType != null) {
+            int resolved = this.blockEntityType.getId(version);
+            if (resolved != -1) {
+                return resolved;
+            }
+        }
+        return this.type;
+    }
+
+    public @Nullable BlockEntityType getBlockEntityType() {
+        return this.blockEntityType;
     }
 
     public byte getPackedByte() {

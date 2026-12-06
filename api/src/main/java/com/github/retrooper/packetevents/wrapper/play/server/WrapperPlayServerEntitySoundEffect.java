@@ -41,6 +41,7 @@ public class WrapperPlayServerEntitySoundEffect extends PacketWrapper<WrapperPla
         super(event);
     }
 
+    @Deprecated
     public WrapperPlayServerEntitySoundEffect(int soundId, SoundCategory soundCategory, int entityId, float volume, float pitch) {
         this(Sounds.getById(PacketEvents.getAPI().getServerManager().getVersion().toClientVersion(), soundId),
                 soundCategory, entityId, volume, pitch);

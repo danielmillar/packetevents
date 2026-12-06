@@ -24,12 +24,14 @@ import com.github.retrooper.packetevents.protocol.entity.data.EntityData;
 import com.github.retrooper.packetevents.protocol.entity.data.EntityMetadataProvider;
 import com.github.retrooper.packetevents.protocol.packettype.PacketType;
 import com.github.retrooper.packetevents.wrapper.PacketWrapper;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
 public class WrapperPlayServerEntityMetadata extends PacketWrapper<WrapperPlayServerEntityMetadata> {
     private int entityID;
     private List<EntityData<?>> entityMetadata;
+    private @Nullable EntityMetadataProvider metadataProvider;
 
     public WrapperPlayServerEntityMetadata(PacketSendEvent event) {
         super(event);
@@ -43,24 +45,31 @@ public class WrapperPlayServerEntityMetadata extends PacketWrapper<WrapperPlaySe
 
     public WrapperPlayServerEntityMetadata(int entityID, EntityMetadataProvider metadata) {
         this(entityID, metadata.entityData(PacketEvents.getAPI().getServerManager().getVersion().toClientVersion()));
+        this.metadataProvider = metadata;
     }
 
     @Override
     public void read() {
         entityID = readVarInt();
         entityMetadata = readEntityMetadata();
+        metadataProvider = null;
     }
 
     @Override
     public void write() {
         writeVarInt(entityID);
-        writeEntityMetadata(entityMetadata);
+        if (this.metadataProvider != null) {
+            writeEntityMetadata(this.metadataProvider);
+        } else {
+            writeEntityMetadata(entityMetadata);
+        }
     }
 
     @Override
     public void copy(WrapperPlayServerEntityMetadata wrapper) {
         entityID = wrapper.entityID;
         entityMetadata = wrapper.entityMetadata;
+        metadataProvider = wrapper.metadataProvider;
     }
 
     public int getEntityId() {
@@ -77,9 +86,11 @@ public class WrapperPlayServerEntityMetadata extends PacketWrapper<WrapperPlaySe
 
     public void setEntityMetadata(List<EntityData<?>> entityMetadata) {
         this.entityMetadata = entityMetadata;
+        this.metadataProvider = null;
     }
 
     public void setEntityMetadata(EntityMetadataProvider metadata) {
+        this.metadataProvider = metadata;
         this.entityMetadata = metadata.entityData(serverVersion.toClientVersion());
     }
 }

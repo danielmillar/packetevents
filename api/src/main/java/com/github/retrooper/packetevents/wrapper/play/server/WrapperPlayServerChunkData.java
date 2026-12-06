@@ -21,6 +21,9 @@ package com.github.retrooper.packetevents.wrapper.play.server;
 import com.github.retrooper.packetevents.event.PacketSendEvent;
 import com.github.retrooper.packetevents.netty.buffer.ByteBufHelper;
 import com.github.retrooper.packetevents.protocol.packettype.PacketType;
+import com.github.retrooper.packetevents.protocol.player.ClientVersion;
+import com.github.retrooper.packetevents.protocol.world.blockentity.BlockEntityType;
+import com.github.retrooper.packetevents.protocol.world.blockentity.BlockEntityTypes;
 import com.github.retrooper.packetevents.protocol.world.chunk.BaseChunk;
 import com.github.retrooper.packetevents.protocol.world.chunk.Column;
 import com.github.retrooper.packetevents.protocol.world.chunk.HeightmapType;
@@ -86,8 +89,17 @@ public class WrapperPlayServerChunkData extends PacketWrapper<WrapperPlayServerC
 
         int tileEntityCount = readVarInt();
         TileEntity[] tileEntities = new TileEntity[tileEntityCount];
+        ClientVersion wireVersion = serverVersion.toClientVersion();
         for (int i = 0; i < tileEntities.length; i++) {
-            tileEntities[i] = new TileEntity(readByte(), readShort(), readVarInt(), readNBT());
+            byte packedPos = readByte();
+            short y = readShort();
+            int typeId = readVarInt();
+            BlockEntityType blockEntityType = BlockEntityTypes.getById(wireVersion, typeId);
+            if (blockEntityType != null) {
+                tileEntities[i] = new TileEntity(packedPos, y, blockEntityType, readNBT());
+            } else {
+                tileEntities[i] = new TileEntity(packedPos, y, typeId, readNBT());
+            }
         }
 
         this.lightData = LightData.read(this);
@@ -120,11 +132,12 @@ public class WrapperPlayServerChunkData extends PacketWrapper<WrapperPlayServerC
         ByteBufHelper.writeBytes(this.buffer, dataBuffer);
         ByteBufHelper.release(dataBuffer);
 
+        ClientVersion wireVersion = serverVersion.toClientVersion();
         writeVarInt(column.getTileEntities().length);
         for (TileEntity tileEntity : column.getTileEntities()) {
             writeByte(tileEntity.getPackedByte());
             writeShort(tileEntity.getYShort());
-            writeVarInt(tileEntity.getType());
+            writeVarInt(tileEntity.getType(wireVersion));
             writeNBT(tileEntity.getNBT());
         }
 

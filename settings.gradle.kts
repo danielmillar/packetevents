@@ -25,7 +25,7 @@ rootProject.name = "packetevents"
 include("api")
 include("netty-common")
 // Platform modules
-include("spigot")
+include("paper")
 include("velocity")
 // Patch modules
 include(":patch:adventure-text-serializer-gson")

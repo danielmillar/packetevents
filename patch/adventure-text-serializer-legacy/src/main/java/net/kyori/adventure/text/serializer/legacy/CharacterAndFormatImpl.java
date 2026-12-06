@@ -26,7 +26,6 @@ package net.kyori.adventure.text.serializer.legacy;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import net.kyori.adventure.internal.Internals;
 import net.kyori.adventure.text.format.TextFormat;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -77,7 +76,7 @@ final class CharacterAndFormatImpl implements CharacterAndFormat {
 
   @Override
   public @NotNull String toString() {
-    return Internals.toString(this);
+    return "CharacterAndFormatImpl{character=" + this.character + ", format=" + this.format + ", caseInsensitive=" + this.caseInsensitive + '}';
   }
 
   static final class Defaults {

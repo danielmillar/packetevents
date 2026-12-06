@@ -1,0 +1,9 @@
+name: PacketEventsIntegrationTest
+version: 1.0.0
+main: io.github.retrooper.packetevents.it.PeIntegrationTestPlugin
+api-version: '1.21'
+dependencies:
+  server:
+    packetevents:
+      load: BEFORE
+      required: true

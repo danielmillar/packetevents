@@ -21,6 +21,7 @@ package com.github.retrooper.packetevents.wrapper.play.server;
 import com.github.retrooper.packetevents.event.PacketSendEvent;
 import com.github.retrooper.packetevents.protocol.packettype.PacketType;
 import com.github.retrooper.packetevents.protocol.world.states.WrappedBlockState;
+import com.github.retrooper.packetevents.protocol.world.states.type.StateType;
 import com.github.retrooper.packetevents.util.Vector3i;
 import com.github.retrooper.packetevents.wrapper.PacketWrapper;
 import org.jetbrains.annotations.Nullable;
@@ -43,6 +44,22 @@ public class WrapperPlayServerBlockChange extends PacketWrapper<WrapperPlayServe
         super(PacketType.Play.Server.BLOCK_CHANGE);
         this.blockPosition = blockPosition;
         this.blockID = blockID;
+    }
+
+    public static WrapperPlayServerBlockChange of(int x, int y, int z, StateType stateType) {
+        return new WrapperPlayServerBlockChange(new Vector3i(x, y, z), WrappedBlockState.getDefaultState(stateType));
+    }
+
+    public static WrapperPlayServerBlockChange of(Vector3i blockPosition, StateType stateType) {
+        return new WrapperPlayServerBlockChange(blockPosition, WrappedBlockState.getDefaultState(stateType));
+    }
+
+    public static WrapperPlayServerBlockChange of(int x, int y, int z, WrappedBlockState state) {
+        return new WrapperPlayServerBlockChange(new Vector3i(x, y, z), state);
+    }
+
+    public static WrapperPlayServerBlockChange of(Vector3i blockPosition, WrappedBlockState state) {
+        return new WrapperPlayServerBlockChange(blockPosition, state);
     }
 
     @Override

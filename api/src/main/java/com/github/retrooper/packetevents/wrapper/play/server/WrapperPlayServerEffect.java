@@ -24,6 +24,7 @@ import com.github.retrooper.packetevents.protocol.world.states.WrappedBlockState
 import com.github.retrooper.packetevents.protocol.world.states.type.StateType;
 import com.github.retrooper.packetevents.util.Vector3i;
 import com.github.retrooper.packetevents.wrapper.PacketWrapper;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * Mojang name: ClientboundLevelEventPacket
@@ -33,6 +34,7 @@ public class WrapperPlayServerEffect extends PacketWrapper<WrapperPlayServerEffe
     private int type;
     private Vector3i position;
     private int data;
+    private @Nullable WrappedBlockState blockState;
     private boolean globalEvent;
 
     public WrapperPlayServerEffect(PacketSendEvent type) {
@@ -52,6 +54,7 @@ public class WrapperPlayServerEffect extends PacketWrapper<WrapperPlayServerEffe
         this.type = this.readInt();
         this.position = this.readBlockPosition();
         this.data = this.readInt();
+        this.blockState = null;
         this.globalEvent = this.readBoolean();
     }
 
@@ -59,7 +62,14 @@ public class WrapperPlayServerEffect extends PacketWrapper<WrapperPlayServerEffe
     public void write() {
         this.writeInt(this.type);
         this.writeBlockPosition(this.position);
-        this.writeInt(this.data);
+        int dataToWrite = this.data;
+        if (this.blockState != null) {
+            int resolved = this.blockState.getGlobalId(this.serverVersion.toClientVersion());
+            if (resolved != -1) {
+                dataToWrite = resolved;
+            }
+        }
+        this.writeInt(dataToWrite);
         this.writeBoolean(this.globalEvent);
     }
 
@@ -68,6 +78,7 @@ public class WrapperPlayServerEffect extends PacketWrapper<WrapperPlayServerEffe
         this.type = wrapper.type;
         this.position = wrapper.position;
         this.data = wrapper.data;
+        this.blockState = wrapper.blockState;
         this.globalEvent = wrapper.globalEvent;
     }
 
@@ -93,6 +104,7 @@ public class WrapperPlayServerEffect extends PacketWrapper<WrapperPlayServerEffe
 
     public void setData(int data) {
         this.data = data;
+        this.blockState = null;
     }
 
     public boolean isGlobalEvent() {
@@ -108,7 +120,11 @@ public class WrapperPlayServerEffect extends PacketWrapper<WrapperPlayServerEffe
     }
 
     public static WrapperPlayServerEffect blockBreak(Vector3i position, WrappedBlockState state) {
-        return new WrapperPlayServerEffect(LevelEvent.PARTICLES_AND_SOUND_DESTROY_BLOCK, position, state.getGlobalId(), false);
+        WrapperPlayServerEffect packet = new WrapperPlayServerEffect(
+                LevelEvent.PARTICLES_AND_SOUND_DESTROY_BLOCK, position, state.getGlobalId(), false
+        );
+        packet.blockState = state;
+        return packet;
     }
 
     public static WrapperPlayServerEffect boneMeal(Vector3i position, int particleCount) {
@@ -135,12 +151,19 @@ public class WrapperPlayServerEffect extends PacketWrapper<WrapperPlayServerEffe
         public static final int PARTICLES_BEE_GROWTH = 2011;
         public static final int PARTICLES_TURTLE_EGG_PLACEMENT = 2012;
         public static final int PARTICLES_SMASH_ATTACK = 2013;
+        /** @versions 26.2+ */
         public static final int PARTICLES_DESTROY_BLOCK = 2014;
+        /** @versions 26.2+ */
         public static final int PARTICLES_DRAGON_EGG_TELEPORT = 2015;
+        /** @versions 26.2+ */
         public static final int PARTICLES_SHULKER_TELEPORT = 2016;
+        /** @versions 26.2+ */
         public static final int PARTICLES_CONSUME_EFFECT_TELEPORT = 2017;
+        /** @versions 26.2+ */
         public static final int PARTICLES_ENDERMAN_TELEPORT = 2018;
+        /** @versions 26.2+ */
         public static final int PARTICLES_DESTROY_PROGRESS = 2019;
+        /** @versions 26.2+ */
         public static final int PARTICLES_AND_SOUND_DESTROY_PROGRESS = 2020;
         public static final int ANIMATION_END_GATEWAY_SPAWN = 3000;
         public static final int ANIMATION_DRAGON_SUMMON_ROAR = 3001;

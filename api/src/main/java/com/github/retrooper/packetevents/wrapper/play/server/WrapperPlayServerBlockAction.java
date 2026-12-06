@@ -27,6 +27,7 @@ import com.github.retrooper.packetevents.protocol.world.states.type.StateType;
 import com.github.retrooper.packetevents.protocol.world.states.type.StateTypes;
 import com.github.retrooper.packetevents.util.Vector3i;
 import com.github.retrooper.packetevents.wrapper.PacketWrapper;
+import org.jetbrains.annotations.Nullable;
 
 /**
  * Mojang name: ClientboundBlockEventPacket
@@ -36,6 +37,7 @@ public class WrapperPlayServerBlockAction extends PacketWrapper<WrapperPlayServe
     private int actionID;
     private int actionData;
     private int blockTypeID;
+    private @Nullable StateType stateType;
 
     public WrapperPlayServerBlockAction(PacketSendEvent event) {
         super(event);
@@ -55,6 +57,7 @@ public class WrapperPlayServerBlockAction extends PacketWrapper<WrapperPlayServe
         this.actionID = readUnsignedByte();
         this.actionData = readUnsignedByte();
         this.blockTypeID = readVarInt();
+        this.stateType = null;
     }
 
     @Override
@@ -62,7 +65,14 @@ public class WrapperPlayServerBlockAction extends PacketWrapper<WrapperPlayServe
         writeBlockPosition(blockPosition);
         writeByte(actionID);
         writeByte(actionData);
-        writeVarInt(blockTypeID);
+        int idToWrite = blockTypeID;
+        if (this.stateType != null) {
+            int resolved = this.stateType.getMapped().getId(this.serverVersion.toClientVersion());
+            if (resolved != -1) {
+                idToWrite = resolved;
+            }
+        }
+        writeVarInt(idToWrite);
     }
 
     @Override
@@ -71,6 +81,7 @@ public class WrapperPlayServerBlockAction extends PacketWrapper<WrapperPlayServe
         this.actionID = wrapper.actionID;
         this.actionData = wrapper.actionData;
         this.blockTypeID = wrapper.blockTypeID;
+        this.stateType = wrapper.stateType;
     }
 
     public Vector3i getBlockPosition() {
@@ -103,19 +114,25 @@ public class WrapperPlayServerBlockAction extends PacketWrapper<WrapperPlayServe
 
     public void setBlockTypeId(int blockTypeID) {
         this.blockTypeID = blockTypeID;
+        this.stateType = null;
     }
 
     public StateType getStateType() {
-        return StateTypes.getById(this.serverVersion.toClientVersion(), this.blockTypeID);
+        return this.stateType != null
+                ? this.stateType
+                : StateTypes.getById(this.serverVersion.toClientVersion(), this.blockTypeID);
     }
 
     public void setStateType(StateType stateType) {
+        this.stateType = stateType;
         this.blockTypeID = stateType.getMapped().getId(this.serverVersion.toClientVersion());
     }
 
     public static WrapperPlayServerBlockAction of(Vector3i position, int actionId, int actionData, StateType blockType) {
         int id = blockType.getMapped().getId(PacketEvents.getAPI().getServerManager().getVersion().toClientVersion());
-        return new WrapperPlayServerBlockAction(position, actionId, actionData, id);
+        WrapperPlayServerBlockAction packet = new WrapperPlayServerBlockAction(position, actionId, actionData, id);
+        packet.stateType = blockType;
+        return packet;
     }
 
     public static WrapperPlayServerBlockAction chestOpenCount(Vector3i position, StateType chestType, int viewerCount) {

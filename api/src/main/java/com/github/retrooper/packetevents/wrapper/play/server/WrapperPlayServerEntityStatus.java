@@ -136,8 +136,12 @@ public class WrapperPlayServerEntityStatus extends PacketWrapper<WrapperPlayServ
         public static final int DROWN_PARTICLES = 67;
         public static final int SADDLE_BREAK = 68;
         public static final int RAVAGER_ROARED = 69;
+        /** @versions 26.2+ */
         public static final int TNT_PRIME = 70;
+        /** @versions 26.2+ */
         public static final int BOAT_SINK = 71;
+        /** @versions 26.2+ */
+        public static final int BOAT_LAUNCH = 72;
 
         private Status() {
         }

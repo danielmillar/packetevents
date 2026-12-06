@@ -17,11 +17,13 @@
  */
 package com.github.retrooper.packetevents.test;
 
+import com.github.retrooper.packetevents.manager.server.ServerVersion;
 import com.github.retrooper.packetevents.protocol.attribute.Attributes;
 import com.github.retrooper.packetevents.protocol.entity.type.EntityTypes;
 import com.github.retrooper.packetevents.protocol.item.ItemStack;
 import com.github.retrooper.packetevents.protocol.item.type.ItemTypes;
 import com.github.retrooper.packetevents.protocol.particle.type.ParticleTypes;
+import com.github.retrooper.packetevents.protocol.player.ClientVersion;
 import com.github.retrooper.packetevents.protocol.player.EquipmentSlot;
 import com.github.retrooper.packetevents.protocol.player.GameMode;
 import com.github.retrooper.packetevents.protocol.player.UserProfile;
@@ -60,6 +62,8 @@ import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerTe
 import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerUpdateAttributes;
 import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerUpdateScore;
 import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerWindowProperty;
+import io.netty.buffer.ByteBuf;
+import io.netty.buffer.Unpooled;
 import net.kyori.adventure.bossbar.BossBar;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
@@ -246,5 +250,84 @@ public class PlayServerBuildersTest extends BaseDummyAPITest {
         WrapperPlayServerChangeGameState gm = WrapperPlayServerChangeGameState.changeGameMode(GameMode.SPECTATOR);
         assertEquals(WrapperPlayServerChangeGameState.Reason.CHANGE_GAME_MODE, gm.getReason());
         assertEquals(GameMode.SPECTATOR.getId(), gm.getValue());
+    }
+
+    @Test
+    @DisplayName("Block-referencing builders resolve block IDs at write() time for both 1.21.11 and 26.3")
+    public void testCrossVersionBlockIdResolutionAtWriteTime() {
+        WrappedBlockState target = WrappedBlockState.getDefaultState(StateTypes.COPPER_BULB);
+        int id12111 = target.getGlobalId(ClientVersion.V_1_21_11);
+        int id263 = target.getGlobalId(ClientVersion.V_26_3);
+
+        WrapperPlayServerEffect effect = WrapperPlayServerEffect.blockBreak(new Vector3i(1, 2, 3), target);
+        assertEquals(id12111, encodeAndReadEffectData(effect, ServerVersion.V_1_21_11));
+        assertEquals(id263, encodeAndReadEffectData(effect, ServerVersion.V_26_3));
+
+        WrapperPlayServerSpawnEntity falling = WrapperPlayServerSpawnEntity.builder(10, EntityTypes.FALLING_BLOCK)
+                .position(1, 2, 3)
+                .fallingBlock(target)
+                .build();
+        assertEquals(id12111, encodeAndReadSpawnData(falling, ServerVersion.V_1_21_11));
+        assertEquals(id263, encodeAndReadSpawnData(falling, ServerVersion.V_26_3));
+
+        WrapperPlayServerBlockAction action = WrapperPlayServerBlockAction.chestOpenCount(
+                new Vector3i(1, 2, 3), StateTypes.COPPER_CHEST, 1
+        );
+        assertEquals(
+                StateTypes.COPPER_CHEST.getMapped().getId(ClientVersion.V_1_21_11),
+                encodeAndReadBlockActionTypeId(action, ServerVersion.V_1_21_11)
+        );
+        assertEquals(
+                StateTypes.COPPER_CHEST.getMapped().getId(ClientVersion.V_26_3),
+                encodeAndReadBlockActionTypeId(action, ServerVersion.V_26_3)
+        );
+    }
+
+    private static int encodeAndReadEffectData(WrapperPlayServerEffect packet, ServerVersion version) {
+        ByteBuf buf = Unpooled.buffer();
+        try {
+            packet.setBuffer(buf);
+            packet.setServerVersion(version);
+            packet.write();
+            WrapperPlayServerEffect reader = new WrapperPlayServerEffect(0, Vector3i.zero(), 0, false);
+            reader.setBuffer(buf);
+            reader.setServerVersion(version);
+            reader.read();
+            return reader.getData();
+        } finally {
+            buf.release();
+        }
+    }
+
+    private static int encodeAndReadSpawnData(WrapperPlayServerSpawnEntity packet, ServerVersion version) {
+        ByteBuf buf = Unpooled.buffer();
+        try {
+            packet.setBuffer(buf);
+            packet.setServerVersion(version);
+            packet.write();
+            WrapperPlayServerSpawnEntity reader = WrapperPlayServerSpawnEntity.builder(0, EntityTypes.FALLING_BLOCK).build();
+            reader.setBuffer(buf);
+            reader.setServerVersion(version);
+            reader.read();
+            return reader.getData();
+        } finally {
+            buf.release();
+        }
+    }
+
+    private static int encodeAndReadBlockActionTypeId(WrapperPlayServerBlockAction packet, ServerVersion version) {
+        ByteBuf buf = Unpooled.buffer();
+        try {
+            packet.setBuffer(buf);
+            packet.setServerVersion(version);
+            packet.write();
+            WrapperPlayServerBlockAction reader = new WrapperPlayServerBlockAction(Vector3i.zero(), 0, 0, 0);
+            reader.setBuffer(buf);
+            reader.setServerVersion(version);
+            reader.read();
+            return reader.getBlockTypeId();
+        } finally {
+            buf.release();
+        }
     }
 }

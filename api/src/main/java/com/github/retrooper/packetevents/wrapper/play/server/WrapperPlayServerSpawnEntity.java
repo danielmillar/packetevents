@@ -48,6 +48,7 @@ public class WrapperPlayServerSpawnEntity extends PacketWrapper<WrapperPlayServe
     private float yaw;
     private float headYaw;
     private int data;
+    private @Nullable WrappedBlockState fallingBlockState;
     private Optional<Vector3d> velocity;
 
     public WrapperPlayServerSpawnEntity(PacketSendEvent event) {
@@ -94,6 +95,7 @@ public class WrapperPlayServerSpawnEntity extends PacketWrapper<WrapperPlayServe
         yaw = readByte() / ROTATION_FACTOR;
         headYaw = readByte() / ROTATION_FACTOR;
         data = readVarInt();
+        fallingBlockState = null;
     }
 
     @Override
@@ -108,7 +110,14 @@ public class WrapperPlayServerSpawnEntity extends PacketWrapper<WrapperPlayServe
         writeByte(MathUtil.floor(pitch * ROTATION_FACTOR));
         writeByte(MathUtil.floor(yaw * ROTATION_FACTOR));
         writeByte(MathUtil.floor(headYaw * ROTATION_FACTOR));
-        writeVarInt(data);
+        int dataToWrite = data;
+        if (fallingBlockState != null) {
+            int resolved = fallingBlockState.getGlobalId(serverVersion.toClientVersion());
+            if (resolved != -1) {
+                dataToWrite = resolved;
+            }
+        }
+        writeVarInt(dataToWrite);
     }
 
     @Override
@@ -121,6 +130,7 @@ public class WrapperPlayServerSpawnEntity extends PacketWrapper<WrapperPlayServe
         yaw = wrapper.yaw;
         headYaw = wrapper.headYaw;
         data = wrapper.data;
+        fallingBlockState = wrapper.fallingBlockState;
         velocity = wrapper.velocity;
     }
 
@@ -186,6 +196,7 @@ public class WrapperPlayServerSpawnEntity extends PacketWrapper<WrapperPlayServe
 
     public void setData(int data) {
         this.data = data;
+        this.fallingBlockState = null;
     }
 
     public Optional<Vector3d> getVelocity() {
@@ -210,6 +221,7 @@ public class WrapperPlayServerSpawnEntity extends PacketWrapper<WrapperPlayServe
         private float headYaw;
         private boolean headYawExplicit;
         private int data;
+        private @Nullable WrappedBlockState fallingBlockState;
         private Vector3d velocity = Vector3d.zero();
 
         private Builder(int entityId, EntityType entityType) {
@@ -263,6 +275,7 @@ public class WrapperPlayServerSpawnEntity extends PacketWrapper<WrapperPlayServe
 
         public Builder data(int data) {
             this.data = data;
+            this.fallingBlockState = null;
             return this;
         }
 
@@ -272,6 +285,7 @@ public class WrapperPlayServerSpawnEntity extends PacketWrapper<WrapperPlayServe
 
         public Builder fallingBlock(WrappedBlockState state) {
             this.data = state.getGlobalId();
+            this.fallingBlockState = state;
             return this;
         }
 
@@ -296,10 +310,12 @@ public class WrapperPlayServerSpawnEntity extends PacketWrapper<WrapperPlayServe
         }
 
         public WrapperPlayServerSpawnEntity build() {
-            return new WrapperPlayServerSpawnEntity(
+            WrapperPlayServerSpawnEntity packet = new WrapperPlayServerSpawnEntity(
                     entityId, Optional.ofNullable(uuid), entityType,
                     position, pitch, yaw, headYaw, data, Optional.ofNullable(velocity)
             );
+            packet.fallingBlockState = fallingBlockState;
+            return packet;
         }
     }
 }

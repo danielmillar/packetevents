@@ -610,6 +610,10 @@ public final class ComponentTypes {
             ItemWaxed::read, ItemWaxed::write);
     public static final ComponentType<CushionColorComponent> CUSHION_COLOR = define("cushion/color",
             CushionColorComponent::read, CushionColorComponent::write);
+    /**
+     * @versions 26.4+
+     */
+    public static final ComponentType<Dummy> DISPENSE_BEHAVIOR = define("dispense_behavior");
 
     /**
      * Returns an immutable view of the component types.

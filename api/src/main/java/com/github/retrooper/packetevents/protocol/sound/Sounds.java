@@ -3401,6 +3401,68 @@ public final class Sounds {
      * @versions 26.3+
      */
     public static final Sound BLOCK_RED_SHRUB_PLACE = define("block.red_shrub.place");
+    /**
+     * @versions 26.4+
+     */
+    public static final Sound BLOCK_BLUE_ICE_BREAK = define("block.blue_ice.break");
+    public static final Sound BLOCK_BLUE_ICE_FALL = define("block.blue_ice.fall");
+    public static final Sound BLOCK_BLUE_ICE_HIT = define("block.blue_ice.hit");
+    public static final Sound BLOCK_BLUE_ICE_PLACE = define("block.blue_ice.place");
+    public static final Sound BLOCK_BLUE_ICE_STEP = define("block.blue_ice.step");
+    public static final Sound BLOCK_BRITTLE_ICE_BREAK = define("block.brittle_ice.break");
+    public static final Sound BLOCK_BRITTLE_ICE_CRACK = define("block.brittle_ice.crack");
+    public static final Sound BLOCK_BRITTLE_ICE_FALL = define("block.brittle_ice.fall");
+    public static final Sound BLOCK_BRITTLE_ICE_HIT = define("block.brittle_ice.hit");
+    public static final Sound BLOCK_BRITTLE_ICE_PLACE = define("block.brittle_ice.place");
+    public static final Sound BLOCK_BRITTLE_ICE_STEP = define("block.brittle_ice.step");
+    public static final Sound BLOCK_CHISELED_SOULSHALE_BREAK = define("block.chiseled_soulshale.break");
+    public static final Sound BLOCK_CHISELED_SOULSHALE_FALL = define("block.chiseled_soulshale.fall");
+    public static final Sound BLOCK_CHISELED_SOULSHALE_HIT = define("block.chiseled_soulshale.hit");
+    public static final Sound BLOCK_CHISELED_SOULSHALE_PLACE = define("block.chiseled_soulshale.place");
+    public static final Sound BLOCK_CHISELED_SOULSHALE_STEP = define("block.chiseled_soulshale.step");
+    public static final Sound BLOCK_FROSTED_ICE_BREAK = define("block.frosted_ice.break");
+    public static final Sound BLOCK_FROSTED_ICE_FALL = define("block.frosted_ice.fall");
+    public static final Sound BLOCK_FROSTED_ICE_HIT = define("block.frosted_ice.hit");
+    public static final Sound BLOCK_FROSTED_ICE_PLACE = define("block.frosted_ice.place");
+    public static final Sound BLOCK_FROSTED_ICE_STEP = define("block.frosted_ice.step");
+    public static final Sound BLOCK_ICE_AMBIENT = define("block.ice.ambient");
+    public static final Sound BLOCK_ICE_BREAK = define("block.ice.break");
+    public static final Sound BLOCK_ICE_FALL = define("block.ice.fall");
+    public static final Sound BLOCK_ICE_HIT = define("block.ice.hit");
+    public static final Sound BLOCK_ICE_PLACE = define("block.ice.place");
+    public static final Sound BLOCK_ICE_STEP = define("block.ice.step");
+    public static final Sound BLOCK_ICE_CRYSTAL_AMBIENT = define("block.ice_crystal.ambient");
+    public static final Sound BLOCK_ICE_CRYSTAL_BREAK = define("block.ice_crystal.break");
+    public static final Sound BLOCK_ICE_CRYSTAL_FALL = define("block.ice_crystal.fall");
+    public static final Sound BLOCK_ICE_CRYSTAL_HIT = define("block.ice_crystal.hit");
+    public static final Sound BLOCK_ICE_CRYSTAL_PLACE = define("block.ice_crystal.place");
+    public static final Sound BLOCK_ICE_CRYSTAL_STEP = define("block.ice_crystal.step");
+    public static final Sound BLOCK_ICICLE_BREAK = define("block.icicle.break");
+    public static final Sound BLOCK_ICICLE_FALL = define("block.icicle.fall");
+    public static final Sound BLOCK_ICICLE_HIT = define("block.icicle.hit");
+    public static final Sound BLOCK_ICICLE_LAND = define("block.icicle.land");
+    public static final Sound BLOCK_ICICLE_PLACE = define("block.icicle.place");
+    public static final Sound BLOCK_ICICLE_STEP = define("block.icicle.step");
+    public static final Sound BLOCK_PACKED_ICE_BREAK = define("block.packed_ice.break");
+    public static final Sound BLOCK_PACKED_ICE_FALL = define("block.packed_ice.fall");
+    public static final Sound BLOCK_PACKED_ICE_HIT = define("block.packed_ice.hit");
+    public static final Sound BLOCK_PACKED_ICE_PLACE = define("block.packed_ice.place");
+    public static final Sound BLOCK_PACKED_ICE_STEP = define("block.packed_ice.step");
+    public static final Sound ENTITY_CHICKEN_PICKY_STEP = define("entity.chicken_picky.step");
+    public static final Sound ENTITY_DROWNED_CONVERTED_TO_ZOMBIE = define("entity.drowned.converted_to_zombie");
+    public static final Sound ENTITY_FROSTBITE_AMBIENT = define("entity.frostbite.ambient");
+    public static final Sound ENTITY_FROSTBITE_CONVERTED_TO_ZOMBIE = define("entity.frostbite.converted_to_zombie");
+    public static final Sound ENTITY_FROSTBITE_DEATH = define("entity.frostbite.death");
+    public static final Sound ENTITY_FROSTBITE_HURT = define("entity.frostbite.hurt");
+    public static final Sound ENTITY_FROSTBITE_STEP = define("entity.frostbite.step");
+    public static final Sound ENTITY_FROSTBITE_THROW = define("entity.frostbite.throw");
+    public static final Sound ENTITY_ICE_BALL_BREAK = define("entity.ice_ball.break");
+    public static final Sound ENTITY_ICE_BALL_THROW = define("entity.ice_ball.throw");
+    public static final Sound ENTITY_PARROT_IMITATE_FROSTBITE = define("entity.parrot.imitate.frostbite");
+    public static final Sound ENTITY_ZOMBIE_CONVERTED_TO_FROSTBITE = define("entity.zombie.converted_to_frostbite");
+    public static final Sound ENTITY_ZOMBIE_NAUTILUS_RIDING = define("entity.zombie_nautilus.riding");
+    public static final Sound EVENT_MOB_EFFECT_FREEZING = define("event.mob_effect.freezing");
+    public static final Sound MUSIC_DISC_FLURRY = define("music_disc.flurry");
 
     /**
      * Returns an immutable view of the sounds.

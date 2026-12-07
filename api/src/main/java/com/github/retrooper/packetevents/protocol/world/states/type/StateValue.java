@@ -111,6 +111,7 @@ public enum StateValue {
     PART("part", Part.class, Part::valueOf),
     PERSISTENT("persistent", boolean.class, Boolean::parseBoolean),
     PICKLES("pickles", int.class, Integer::parseInt),
+    PLAYLIST_MODE("playlist_mode", boolean.class, Boolean::parseBoolean),
     POWER("power", int.class, Integer::parseInt),
     POWERED("powered", boolean.class, Boolean::parseBoolean),
     ROTATION("rotation", int.class, Integer::parseInt),

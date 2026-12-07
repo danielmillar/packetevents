@@ -211,6 +211,11 @@ public final class EnvironmentAttributes {
      */
     @ApiStatus.Obsolete
     public static final EnvironmentAttribute<Float> GAMEPLAY_CREATURE_WORLD_GEN_SPAWN_PROBABILITY = defineUnsynced("gameplay/creature_world_gen_spawn_probability", AttributeTypes.FLOAT, 0.1f);
+    /**
+     * @versions 26.4+
+     */
+    public static final EnvironmentAttribute<Boolean> VISUAL_HAS_SKY_OCCLUDER = define("visual/has_sky_occluder",
+            AttributeTypes.BOOLEAN, true);
 
     static {
         REGISTRY.unloadMappings();

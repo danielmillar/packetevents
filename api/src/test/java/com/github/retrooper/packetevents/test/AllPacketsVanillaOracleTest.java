@@ -57,7 +57,7 @@ public class AllPacketsVanillaOracleTest extends BaseDummyAPITest {
     private static final HexFormat HEX = HexFormat.of();
 
     @ParameterizedTest
-    @EnumSource(value = ServerVersion.class, names = {"V_1_21_11", "V_26_1", "V_26_2", "V_26_3"})
+    @EnumSource(value = ServerVersion.class, names = {"V_1_21_11", "V_26_1", "V_26_2", "V_26_3", "V_26_4"})
     @DisplayName("All synthesized Mojang StreamCodec packets round-trip byte-for-byte through PacketEvents wrappers")
     public void testAllVanillaStreamCodecPackets(ServerVersion version) throws Exception {
         ClientVersion clientVersion = version.toClientVersion();

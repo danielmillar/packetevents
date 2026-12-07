@@ -69,18 +69,22 @@ public class WrapperPlayServerExplosion extends PacketWrapper<WrapperPlayServerE
     @ApiStatus.Obsolete
     private Particle<?> smallParticle;
     /**
+     * Only nullable on 26.4+
+     *
      * @versions 1.20.3+
      */
-    private Particle<?> particle;
+    private @Nullable Particle<?> particle;
     /**
      * @versions 1.20.3-1.21.2
      */
     @ApiStatus.Obsolete
     private BlockInteraction blockInteraction;
     /**
+     * Only nullable on 26.4+
+     *
      * @versions 1.20.3+
      */
-    private Sound explosionSound;
+    private @Nullable Sound explosionSound;
     /**
      * @versions 1.21.9+
      */
@@ -180,12 +184,20 @@ public class WrapperPlayServerExplosion extends PacketWrapper<WrapperPlayServerE
         this.position = Vector3d.read(this);
         this.strength = this.readFloat();
         this.blockCount = this.readInt();
-        this.knockback = this.readOptional(Vector3d::read);
-        this.particle = Particle.read(this);
-        this.explosionSound = Sound.read(this);
-        this.blockParticles = WeightedList.read(this, ParticleInfo::read);
-        if (this.serverVersion.isNewerThanOrEquals(ServerVersion.V_26_3)) {
-            this.playSound = this.readBoolean();
+        if (this.serverVersion.isNewerThanOrEquals(ServerVersion.V_26_4)) {
+            this.knockback = null;
+            this.particle = this.readOptional(Particle::read);
+            this.explosionSound = this.readOptional(Sound::read);
+            this.blockParticles = WeightedList.read(this, ParticleInfo::read);
+            this.playSound = this.explosionSound != null;
+        } else {
+            this.knockback = this.readOptional(Vector3d::read);
+            this.particle = Particle.read(this);
+            this.explosionSound = Sound.read(this);
+            this.blockParticles = WeightedList.read(this, ParticleInfo::read);
+            if (this.serverVersion.isNewerThanOrEquals(ServerVersion.V_26_3)) {
+                this.playSound = this.readBoolean();
+            }
         }
         // legacy fields
         this.blockInteraction = BlockInteraction.DESTROY_BLOCKS;
@@ -196,12 +208,18 @@ public class WrapperPlayServerExplosion extends PacketWrapper<WrapperPlayServerE
         Vector3d.write(this, this.position);
         this.writeFloat(this.strength);
         this.writeInt(this.blockCount);
-        this.writeOptional(this.knockback, Vector3d::write);
-        Particle.write(this, this.particle);
-        Sound.write(this, this.explosionSound);
-        WeightedList.write(this, this.blockParticles, ParticleInfo::write);
-        if (this.serverVersion.isNewerThanOrEquals(ServerVersion.V_26_3)) {
-            this.writeBoolean(this.playSound);
+        if (this.serverVersion.isNewerThanOrEquals(ServerVersion.V_26_4)) {
+            this.writeOptional(this.particle, Particle::write);
+            this.writeOptional(this.explosionSound, Sound::write);
+            WeightedList.write(this, this.blockParticles, ParticleInfo::write);
+        } else {
+            this.writeOptional(this.knockback, Vector3d::write);
+            Particle.write(this, this.particle);
+            Sound.write(this, this.explosionSound);
+            WeightedList.write(this, this.blockParticles, ParticleInfo::write);
+            if (this.serverVersion.isNewerThanOrEquals(ServerVersion.V_26_3)) {
+                this.writeBoolean(this.playSound);
+            }
         }
     }
 

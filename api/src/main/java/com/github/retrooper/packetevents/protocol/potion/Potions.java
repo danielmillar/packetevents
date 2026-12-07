@@ -101,6 +101,14 @@ public final class Potions {
     public static final Potion WEAVING = define("weaving");
     public static final Potion OOZING = define("oozing");
     public static final Potion INFESTED = define("infested");
+    /**
+     * @versions 26.4+
+     */
+    public static final Potion FREEZING = define("freezing");
+    /**
+     * @versions 26.4+
+     */
+    public static final Potion LONG_FREEZING = define("long_freezing");
 
     static {
         REGISTRY.unloadMappings();

@@ -352,6 +352,10 @@ public final class ParticleTypes {
      * @versions 26.3+
      */
     public static final ParticleType<ParticleData> YELLOW_POPLAR_LEAVES = define("yellow_poplar_leaves");
+    /**
+     * @versions 26.4+
+     */
+    public static final ParticleType<ParticleData> FREEZING = define("freezing");
 
     /**
      * Returns an immutable view of the particle types.

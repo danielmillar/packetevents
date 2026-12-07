@@ -212,7 +212,7 @@ public class BoundaryAndAdversarialTest extends BaseDummyAPITest {
     }
 
     @ParameterizedTest
-    @EnumSource(value = ServerVersion.class, names = {"V_1_21_11", "V_26_1", "V_26_2", "V_26_3"})
+    @EnumSource(value = ServerVersion.class, names = {"V_1_21_11", "V_26_1", "V_26_2", "V_26_3", "V_26_4"})
     @DisplayName("WrapperPlayServerTeams round-trips all modes, visibilities, collisions, and every color including RESET")
     public void testTeamsEnumAndResetColorBoundaries(ServerVersion version) {
         for (NamedTextColor color : NamedTextColor.NAMES.values()) {
@@ -246,7 +246,7 @@ public class BoundaryAndAdversarialTest extends BaseDummyAPITest {
     }
 
     @ParameterizedTest
-    @EnumSource(value = ServerVersion.class, names = {"V_1_21_11", "V_26_1", "V_26_2", "V_26_3"})
+    @EnumSource(value = ServerVersion.class, names = {"V_1_21_11", "V_26_1", "V_26_2", "V_26_3", "V_26_4"})
     @DisplayName("WrapperPlayServerBossBar round-trips all 6 actions and ScoreboardObjective round-trips all ScoreFormats")
     public void testBossBarAllActionsAndObjectiveScoreFormats(ServerVersion version) {
         UUID id = new UUID(10L, 20L);
@@ -302,7 +302,7 @@ public class BoundaryAndAdversarialTest extends BaseDummyAPITest {
     }
 
     @ParameterizedTest
-    @EnumSource(value = ServerVersion.class, names = {"V_1_21_11", "V_26_1", "V_26_2", "V_26_3"})
+    @EnumSource(value = ServerVersion.class, names = {"V_1_21_11", "V_26_1", "V_26_2", "V_26_3", "V_26_4"})
     @DisplayName("Direct/GlobalPalette uses exact Mojang bits-per-entry on the wire for blocks and biomes")
     public void testDirectPaletteWireBitWidth(ServerVersion version) {
         DataPalette blockPalette = PaletteType.CHUNK.create();
@@ -434,7 +434,7 @@ public class BoundaryAndAdversarialTest extends BaseDummyAPITest {
     }
 
     @ParameterizedTest
-    @EnumSource(value = ServerVersion.class, names = {"V_1_21_11", "V_26_1", "V_26_2", "V_26_3"})
+    @EnumSource(value = ServerVersion.class, names = {"V_1_21_11", "V_26_1", "V_26_2", "V_26_3", "V_26_4"})
     @DisplayName("Complex nested NBT and ItemStack templates round-trip with zero trailing bytes")
     public void testComplexNbtAndItemStackBoundaries(ServerVersion version) {
         NBTCompound root = new NBTCompound();

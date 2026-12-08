@@ -10,7 +10,8 @@ import com.github.retrooper.packetevents.protocol.component.ComponentTypes;
 import com.github.retrooper.packetevents.protocol.component.builtin.item.ItemConsumable;
 import com.github.retrooper.packetevents.protocol.component.builtin.item.ItemEquippable;
 import com.github.retrooper.packetevents.protocol.component.builtin.item.ItemTooltipDisplay;
-import com.github.retrooper.packetevents.protocol.nbt.NBTString;
+import com.github.retrooper.packetevents.protocol.item.dispense.DispenseBehaviorEntry;
+import com.github.retrooper.packetevents.protocol.item.dispense.DispenseBehaviors;
 import com.github.retrooper.packetevents.protocol.particle.Particle;
 import com.github.retrooper.packetevents.protocol.particle.data.ParticleBubbleColumnUpData;
 import com.github.retrooper.packetevents.protocol.particle.data.ParticleWaterCurrentDownData;
@@ -18,9 +19,12 @@ import com.github.retrooper.packetevents.protocol.particle.type.ParticleTypes;
 import com.github.retrooper.packetevents.protocol.player.ClientVersion;
 import com.github.retrooper.packetevents.protocol.player.DiggingAction;
 import com.github.retrooper.packetevents.protocol.player.EquipmentSlot;
+import com.github.retrooper.packetevents.protocol.vector.positionpath.SteppedPositionPath;
+import com.github.retrooper.packetevents.protocol.vector.vecdelta.SteppedVecDelta;
 import com.github.retrooper.packetevents.protocol.world.chunk.impl.v_1_18.Chunk_v1_18;
 import com.github.retrooper.packetevents.protocol.world.chunk.palette.DataPalette;
 import com.github.retrooper.packetevents.protocol.world.chunk.palette.PaletteType;
+import com.github.retrooper.packetevents.protocol.world.states.type.BlockSoundSets;
 import com.github.retrooper.packetevents.resources.ResourceLocation;
 import com.github.retrooper.packetevents.wrapper.PacketWrapper;
 import com.github.retrooper.packetevents.wrapper.configuration.server.WrapperConfigServerDeclareCommands;
@@ -188,7 +192,7 @@ public class V264SubCodecWireTest extends BaseDummyAPITest {
                     null, true, Collections.emptyList()));
             ComponentTypes.EQUIPPABLE.write(out, new ItemEquippable(EquipmentSlot.CHEST_PLATE, null,
                     ResourceLocation.minecraft("diamond"), null, null, true, true, true, false, false, null));
-            ComponentTypes.DISPENSE_BEHAVIOR.write(out, new NBTString("minecraft:default"));
+            ComponentTypes.DISPENSE_BEHAVIOR.write(out, DispenseBehaviors.DEFAULT);
 
             PacketWrapper<?> in = PacketWrapper.createUniversalPacketWrapper(buf, ServerVersion.V_26_4);
             Particle<?> p1 = Particle.read(in);
@@ -196,7 +200,7 @@ public class V264SubCodecWireTest extends BaseDummyAPITest {
             ItemTooltipDisplay tooltip = ComponentTypes.TOOLTIP_DISPLAY.read(in);
             ItemConsumable consumable = ComponentTypes.CONSUMABLE.read(in);
             ItemEquippable equippable = ComponentTypes.EQUIPPABLE.read(in);
-            Object dispense = ComponentTypes.DISPENSE_BEHAVIOR.read(in);
+            DispenseBehaviorEntry dispense = ComponentTypes.DISPENSE_BEHAVIOR.read(in);
 
             assertEquals(0, ByteBufHelper.readableBytes(buf));
             assertEquals(0.75f, ((ParticleWaterCurrentDownData) p1.getData()).getRadius());
@@ -206,7 +210,36 @@ public class V264SubCodecWireTest extends BaseDummyAPITest {
             assertNull(consumable.getSound());
             assertNull(equippable.getEquipSound());
             assertNull(equippable.getShearingSound());
-            assertEquals(new NBTString("minecraft:default"), dispense);
+            assertEquals(DispenseBehaviors.DEFAULT, dispense);
+            assertTrue(BlockSoundSets.getRegistry().getEntries().size() > 100);
+        } finally {
+            ByteBufHelper.release(buf);
+        }
+    }
+
+    @Test
+    @DisplayName("26.4 SteppedPositionPath and SteppedVecDelta round-trip startImmediately boolean")
+    public void testSteppedPathAndVecDelta26_4() {
+        Object buf = UnpooledByteBufAllocationHelper.buffer();
+        try {
+            PacketWrapper<?> out = PacketWrapper.createUniversalPacketWrapper(buf, ServerVersion.V_26_4);
+            SteppedPositionPath path = new SteppedPositionPath(
+                    Collections.singletonList(new SteppedPositionPath.Step(1.0, 2.0, 3.0, 4)), true);
+            SteppedPositionPath.write(out, path);
+
+            SteppedVecDelta delta = new SteppedVecDelta(
+                    Collections.singletonList(new SteppedVecDelta.DeltaStep(5, (short) 10, (short) 20, (short) -10)), true);
+            SteppedVecDelta.write(out, delta);
+
+            PacketWrapper<?> in = PacketWrapper.createUniversalPacketWrapper(buf, ServerVersion.V_26_4);
+            SteppedPositionPath decodedPath = SteppedPositionPath.read(in);
+            SteppedVecDelta decodedDelta = SteppedVecDelta.read(in, 1);
+
+            assertEquals(0, ByteBufHelper.readableBytes(buf));
+            assertTrue(decodedPath.isStartImmediately());
+            assertEquals(1, decodedPath.getSteps().size());
+            assertTrue(decodedDelta.isStartImmediately());
+            assertEquals(1, decodedDelta.getSteps().size());
         } finally {
             ByteBufHelper.release(buf);
         }

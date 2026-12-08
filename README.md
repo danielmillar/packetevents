@@ -10,7 +10,7 @@
 
 <h3>Supported Targets</h3>
 
-- **Minecraft:** `1.21.11` – `26.3`
+- **Minecraft:** `1.21.11` – `26.4`
 - **Java:** `21+` (Java `25` toolchain for `26.1+` platform builds)
 - **Platforms:** Paper (`paper`), Velocity (`velocity`)
 

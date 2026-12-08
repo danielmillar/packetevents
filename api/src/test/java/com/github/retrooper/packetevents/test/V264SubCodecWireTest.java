@@ -10,6 +10,8 @@ import com.github.retrooper.packetevents.protocol.component.ComponentTypes;
 import com.github.retrooper.packetevents.protocol.component.builtin.item.ItemConsumable;
 import com.github.retrooper.packetevents.protocol.component.builtin.item.ItemEquippable;
 import com.github.retrooper.packetevents.protocol.component.builtin.item.ItemTooltipDisplay;
+import com.github.retrooper.packetevents.protocol.debug.path.DebugPath;
+import com.github.retrooper.packetevents.protocol.debug.struct.DebugPathInfo;
 import com.github.retrooper.packetevents.protocol.item.dispense.DispenseBehaviorEntry;
 import com.github.retrooper.packetevents.protocol.item.dispense.DispenseBehaviors;
 import com.github.retrooper.packetevents.protocol.particle.Particle;
@@ -240,6 +242,26 @@ public class V264SubCodecWireTest extends BaseDummyAPITest {
             assertEquals(1, decodedPath.getSteps().size());
             assertTrue(decodedDelta.isStartImmediately());
             assertEquals(1, decodedDelta.getSteps().size());
+        } finally {
+            ByteBufHelper.release(buf);
+        }
+    }
+
+    @Test
+    @DisplayName("26.4 DebugPathInfo round-trips stuckCountdown VarInt")
+    public void testDebugPathInfo26_4() {
+        Object buf = UnpooledByteBufAllocationHelper.buffer();
+        try {
+            PacketWrapper<?> out = PacketWrapper.createUniversalPacketWrapper(buf, ServerVersion.V_26_4);
+            DebugPath emptyPath = new DebugPath(false, 0, com.github.retrooper.packetevents.util.Vector3i.zero(),
+                    Collections.emptyList(), Collections.emptySet(), Collections.emptyList(), Collections.emptyList());
+            DebugPathInfo.write(out, new DebugPathInfo(emptyPath, 1.5f, 42));
+
+            PacketWrapper<?> in = PacketWrapper.createUniversalPacketWrapper(buf, ServerVersion.V_26_4);
+            DebugPathInfo decoded = DebugPathInfo.read(in);
+            assertEquals(0, ByteBufHelper.readableBytes(buf));
+            assertEquals(1.5f, decoded.getMaxNodeDistance());
+            assertEquals(42, decoded.getStuckCountdown());
         } finally {
             ByteBufHelper.release(buf);
         }

@@ -18,6 +18,7 @@
 
 package com.github.retrooper.packetevents.protocol.debug.struct;
 
+import com.github.retrooper.packetevents.manager.server.ServerVersion;
 import com.github.retrooper.packetevents.protocol.debug.path.DebugPath;
 import com.github.retrooper.packetevents.wrapper.PacketWrapper;
 import org.jspecify.annotations.NullMarked;
@@ -30,21 +31,39 @@ public final class DebugPathInfo {
 
     private final DebugPath path;
     private final float maxNodeDistance;
+    /**
+     * @versions 26.4+
+     */
+    private final int stuckCountdown;
 
     public DebugPathInfo(DebugPath path, float maxNodeDistance) {
+        this(path, maxNodeDistance, 0);
+    }
+
+    /**
+     * @versions 26.4+
+     */
+    public DebugPathInfo(DebugPath path, float maxNodeDistance, int stuckCountdown) {
         this.path = path;
         this.maxNodeDistance = maxNodeDistance;
+        this.stuckCountdown = stuckCountdown;
     }
 
     public static DebugPathInfo read(PacketWrapper<?> wrapper) {
         DebugPath path = DebugPath.read(wrapper);
         float maxNodeDistance = wrapper.readFloat();
-        return new DebugPathInfo(path, maxNodeDistance);
+        int stuckCountdown = wrapper.getServerVersion().isNewerThanOrEquals(ServerVersion.V_26_4)
+                ? wrapper.readVarInt()
+                : 0;
+        return new DebugPathInfo(path, maxNodeDistance, stuckCountdown);
     }
 
     public static void write(PacketWrapper<?> wrapper, DebugPathInfo info) {
         DebugPath.write(wrapper, info.path);
         wrapper.writeFloat(info.maxNodeDistance);
+        if (wrapper.getServerVersion().isNewerThanOrEquals(ServerVersion.V_26_4)) {
+            wrapper.writeVarInt(info.stuckCountdown);
+        }
     }
 
     public DebugPath getPath() {
@@ -53,5 +72,12 @@ public final class DebugPathInfo {
 
     public float getMaxNodeDistance() {
         return this.maxNodeDistance;
+    }
+
+    /**
+     * @versions 26.4+
+     */
+    public int getStuckCountdown() {
+        return this.stuckCountdown;
     }
 }

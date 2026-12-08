@@ -69,7 +69,6 @@ public interface Dialog extends MappedEntity, DeepComparableEntity, CopyableEnti
         NBTCompound compound = (NBTCompound) nbt;
         String dialogTypeName = compound.getStringTagValueOrThrow("type");
         DialogType<?> dialogType = DialogTypes.getRegistry().getByNameOrThrow(dialogTypeName);
-        // TODO pass down data instead of copying
         return dialogType.decode(compound, wrapper).copy(data);
     }
 

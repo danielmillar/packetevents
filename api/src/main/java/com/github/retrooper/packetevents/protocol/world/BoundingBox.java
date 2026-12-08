@@ -15,7 +15,6 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
-//TODO Credit Bukkit
 package com.github.retrooper.packetevents.protocol.world;
 
 import com.github.retrooper.packetevents.util.Vector3d;
@@ -32,7 +31,6 @@ public class BoundingBox {
     private double maxY;
     private double maxZ;
 
-    //TODO Raytrace method missing
 
     public BoundingBox() {
         this.resize(0.0D, 0.0D, 0.0D, 0.0D, 0.0D, 0.0D);

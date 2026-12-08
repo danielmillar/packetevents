@@ -8,3 +8,4 @@ Run `./gradlew check --continue` before opening a pull request. CI runs that sam
 | --- | --- | --- |
 | Commented-out code | `scripts/check-comments.py --all-banners` on `./gradlew check --continue` | Delete it. Do not turn it back into live code |
 | A banner or divider comment | `scripts/check-comments.py --all-banners` | Delete the divider |
+| A `TODO`, `FIXME`, `HACK`, `XXX`, or `workaround` comment | `scripts/check-comments.py --all-banners` on `./gradlew check --continue` | Fix the root cause or delete the stale comment |

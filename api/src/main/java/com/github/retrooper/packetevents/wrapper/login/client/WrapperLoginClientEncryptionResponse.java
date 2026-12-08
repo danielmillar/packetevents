@@ -101,7 +101,6 @@ public class WrapperLoginClientEncryptionResponse extends PacketWrapper<WrapperL
         }
     }
 
-    //TODO: Confirm is this is correct
     public void setSharedKey(SecretKey key, PublicKey publicKey) {
         this.encryptedSharedSecret = MinecraftEncryptionUtil.encrypt(publicKey.getAlgorithm(), publicKey, key.getEncoded());
     }

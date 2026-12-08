@@ -12,6 +12,12 @@ BANNER_MESSAGE = (
     "This comment is a divider. Delete it. "
     "A section name belongs in the code, not in a banner."
 )
+TODO_HACK_MESSAGE = (
+    "This comment defers a fix or excuses a workaround (TODO/FIXME/HACK/XXX/workaround). "
+    "Fix the root cause or delete the stale comment instead."
+)
+
+TODO_HACK_PATTERN = re.compile(r"\b(?:TODO|FIXME|HACK|XXX|workaround)\b", re.IGNORECASE)
 
 BANNER_PATTERNS = (
     r"^[ \t]*[=\-*#~_]{4,}[ \t]*$",
@@ -126,6 +132,10 @@ def _is_code_line(line: str) -> bool:
     return any(re.match(pattern, line) for pattern in patterns)
 
 
+def _is_todo_hack(text: str) -> bool:
+    return bool(TODO_HACK_PATTERN.search(text))
+
+
 def findings_in_source(path: str, text: str, all_banners: bool = False):
     """Return (line, message) hits. path is used for the suffix, not read."""
     suffix = Path(path).suffix.lower()
@@ -133,7 +143,12 @@ def findings_in_source(path: str, text: str, all_banners: bool = False):
         return []
     banners = all_banners or suffix not in DETEKT_BANNER_SUFFIXES
     hits = []
-    for line_no, body in _comment_bodies(text, suffix):
+    for line_no, body, full in _comment_bodies(text, suffix):
+        if _is_todo_hack(body):
+            hits.append((line_no, TODO_HACK_MESSAGE))
+            continue
+        if not full:
+            continue
         kind = classify(body)
         if kind == "code":
             hits.append((line_no, CODE_MESSAGE))
@@ -173,8 +188,7 @@ def _c_comments(text: str):
                 i += 1
             if i < n:
                 i += 2
-            if full:
-                yield start, "".join(body)
+            yield start, "".join(body), full
             continue
         if text.startswith("//", i):
             full = _opening_is_full_line(text, i)
@@ -183,8 +197,7 @@ def _c_comments(text: str):
             while i < n and text[i] != "\n":
                 body.append(text[i])
                 i += 1
-            if full:
-                yield line, "".join(body)
+            yield line, "".join(body), full
             continue
         i += 1
 
@@ -222,16 +235,14 @@ def _lua_comments(text: str):
                         i += 1
                     if i < n:
                         i += len(close)
-                    if full:
-                        yield start, "".join(body)
+                    yield start, "".join(body), full
                     continue
             i += 2
             body = []
             while i < n and text[i] != "\n":
                 body.append(text[i])
                 i += 1
-            if full:
-                yield line, "".join(body)
+            yield line, "".join(body), full
             continue
         i += 1
 

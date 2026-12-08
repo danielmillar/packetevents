@@ -107,7 +107,6 @@ public class DataPalette {
             long[] data = lengthPrefix ? in.readLongs(in.readVarInt()) : null;
             storage = new BitStorage(bitsPerEntry, paletteType.getStorageSize(), data);
             if (!lengthPrefix) {
-                // TODO what happens if "bitsPerEntry" != "palette.getBits()"?
                 in.readLongs(storage.getData());
             }
         } else {

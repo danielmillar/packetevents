@@ -18,7 +18,6 @@
 
 package com.github.retrooper.packetevents.protocol;
 
-//TODO
 public enum ProtocolVersion {
     UNKNOWN
 }

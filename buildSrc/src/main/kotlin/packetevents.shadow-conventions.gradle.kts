@@ -37,7 +37,6 @@ tasks {
 
 configurations.implementation.get().extendsFrom(configurations.shadow.get())
 
-// TODO properly publish correct shadow references instead of this mess
 gradle.taskGraph.whenReady {
     if (gradle.startParameter.taskNames.any {
             it.contains("publish") && !it.equals(

@@ -443,7 +443,6 @@ public class User implements IRegistryHolder {
         return AdventureSerializer.serializer(this.getPacketVersion());
     }
 
-    //TODO sendTitle that is cross-version
 
     // dimension type related methods
 

@@ -160,7 +160,7 @@ public class PacketEventsEncoder extends ChannelOutboundHandlerAdapter {
                 // check if the packet got canceled
                 if (!((ByteBuf) msg).isReadable()) {
                     ReferenceCountUtil.release(msg);
-                    promise.trySuccess(); // TODO how to properly handle this?
+                    promise.trySuccess();
                     return; // abort handling
                 }
 

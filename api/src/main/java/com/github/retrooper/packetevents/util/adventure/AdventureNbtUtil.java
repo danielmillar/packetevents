@@ -133,7 +133,6 @@ public final class AdventureNbtUtil {
     }
 
     public static NBT fromAdventure(BinaryTag tag) {
-        // TODO used pooled byte buf here + below?
         Object buf = UnpooledByteBufAllocationHelper.buffer();
         try {
             writeAdventureTag(buf, tag);

@@ -78,7 +78,6 @@ public final class HashedStack {
         Set<ComponentType<?>> removedComponents = new HashSet<>(patches.size());
         for (Map.Entry<ComponentType<?>, Optional<?>> patch : patches.entrySet()) {
             if (patch.getValue().isPresent()) {
-                // TODO how to hash? are we even able to do this without rewriting everything?
                 addedComponents.put(patch.getKey(), 0);
             } else {
                 removedComponents.add(patch.getKey());

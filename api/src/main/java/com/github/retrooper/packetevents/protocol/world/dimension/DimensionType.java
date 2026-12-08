@@ -73,7 +73,6 @@ public interface DimensionType extends MappedEntity, CopyableEntity<DimensionTyp
             builder.setCoordinateScale(compound.getNumberTagOrThrow("coordinate_scale").getAsDouble());
             builder.setMinY(compound.getNumberTagOrThrow("min_y").getAsInt());
             builder.setHeight(compound.getNumberTagOrThrow("height").getAsInt());
-            // TODO proper int provider decoding/encoding
             builder.setMonsterSpawnLightLevel(compound.getTagOrThrow("monster_spawn_light_level"));
             builder.setMonsterSpawnBlockLightLimit(compound.getNumberTagOrThrow("monster_spawn_block_light_limit").getAsInt());
             builder.setInfiniburn(compound.getOrThrow("infiniburn", TagKey.CODEC, wrapper));

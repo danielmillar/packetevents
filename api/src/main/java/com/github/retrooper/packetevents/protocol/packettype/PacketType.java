@@ -311,25 +311,21 @@ public final class PacketType {
     private static volatile boolean PREPARED = false;
     private static final Object PREPARE_LOCK = new Object();
 
-    //TODO UPDATE Update packet type mappings (clientbound pt. 1)
     private static final VersionMapper CLIENTBOUND_PLAY_VERSION_MAPPER = new VersionMapper(
             ClientVersion.V_1_21_11,
             ClientVersion.V_26_1,
             ClientVersion.V_26_3,
             ClientVersion.V_26_4);
 
-    //TODO UPDATE Update packet type mappings (serverbound pt. 1)
     private static final VersionMapper SERVERBOUND_PLAY_VERSION_MAPPER = new VersionMapper(
             ClientVersion.V_1_21_11,
             ClientVersion.V_26_1,
             ClientVersion.V_26_3);
 
-    // TODO UPDATE Update packet type mappings (config clientbound pt. 1)
     private static final VersionMapper CLIENTBOUND_CONFIG_VERSION_MAPPER = new VersionMapper(
             ClientVersion.V_1_21_11,
             ClientVersion.V_26_3,
             ClientVersion.V_26_4);
-    // TODO UPDATE Update packet type mappings (config serverbound pt. 1)
     private static final VersionMapper SERVERBOUND_CONFIG_VERSION_MAPPER = new VersionMapper(
             ClientVersion.V_1_21_11);
 
@@ -745,7 +741,6 @@ public final class PacketType {
             public static void load() {
                 INDEX = 0;
                 loadPacketIds(ServerboundConfigPacketType_1_21_11.values());
-                // TODO UPDATE Update packet type mappings (config serverbound pt. 2)
             }
 
             private static void loadPacketIds(Enum<?>[] enumConstants) {
@@ -883,7 +878,6 @@ public final class PacketType {
                 loadPacketIds(ClientboundConfigPacketType_1_21_11.values());
                 loadPacketIds(ClientboundConfigPacketType_26_3.values());
                 loadPacketIds(ClientboundConfigPacketType_26_4.values());
-                // TODO UPDATE Update packet type mappings (config clientbound pt. 2)
             }
 
             private static void loadPacketIds(Enum<?>[] enumConstants) {
@@ -1140,7 +1134,6 @@ public final class PacketType {
                 loadPacketIds(ServerboundPacketType_1_21_11.values());
                 loadPacketIds(ServerboundPacketType_26_1.values());
                 loadPacketIds(ServerboundPacketType_26_3.values());
-                //TODO UPDATE Update packet type mappings (serverbound pt. 2)
             }
 
             public int getId(ClientVersion version) {
@@ -1527,7 +1520,6 @@ public final class PacketType {
                 loadPacketIds(ClientboundPacketType_26_1.values());
                 loadPacketIds(ClientboundPacketType_26_3.values());
                 loadPacketIds(ClientboundPacketType_26_4.values());
-                //TODO UPDATE Update packet type mappings (clientbound pt. 2)
             }
         }
     }

@@ -31,13 +31,11 @@ import org.jetbrains.annotations.NotNull;
  * @since 1.6.9
  */
 public enum ServerVersion {
-    //TODO Rename to MinecraftVersion?
     V_1_21_11(774),
     V_26_1(775), V_26_1_1(775), V_26_1_2(775),
     V_26_2(776),
     V_26_3(777),
     V_26_4(778),
-    //TODO UPDATE Add server version constant
     ERROR(-1, true);
 
     private static final ServerVersion[] VALUES = values();
@@ -85,7 +83,6 @@ public enum ServerVersion {
         return VALUES[0];
     }
 
-    //TODO Optimize
     @Deprecated
     public static ServerVersion getById(int protocolVersion) {
         for (ServerVersion version : VALUES) {

@@ -16,7 +16,6 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-//TODO Give netty credit
 
 package com.github.retrooper.packetevents.netty.buffer;
 

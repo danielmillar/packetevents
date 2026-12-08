@@ -289,12 +289,10 @@ public class PacketWrapper<T extends PacketWrapper<T>> {
 
     }
 
-    //TODO Rename to copyFrom, as it copies data from the passed in wrapper.
     public void copy(T wrapper) {
 
     }
 
-    //TODO public void transform(int protocolVersion) {}
     //Current idea change server version, but still think more
 
     public final void readEvent(ProtocolPacketEvent event) {
@@ -1507,7 +1505,6 @@ public class PacketWrapper<T extends PacketWrapper<T>> {
     }
 
     public IRegistryHolder getRegistryHolder() {
-        // workaround to make packet wrappers work without user context on spigot/fabric servers
         // this will not work for bungee or velocity, as we need to have some reference to get
         // the actual cache key
         return this.user != null ? this.user : this.registries;

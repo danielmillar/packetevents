@@ -27,7 +27,6 @@ import java.nio.charset.StandardCharsets;
 import java.security.*;
 import java.util.UUID;
 
-//TODO Fix MessageVerifier.
 /**
  * @deprecated has never worked in the past and is unused
  */

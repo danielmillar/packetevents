@@ -29,11 +29,8 @@ import org.jetbrains.annotations.ApiStatus;
 /**
  * A global palette that maps 1:1.
  */
-//TODO Equals & hashcode
 public class GlobalPalette implements Palette {
 
-    // this is the amount of bits required to store the biggest state id number
-    // TODO this needs to be version-specific, but requires major refactor
     @ApiStatus.Internal
     public static final int BITS_PER_ENTRY = 16;
 
@@ -57,5 +54,15 @@ public class GlobalPalette implements Palette {
     @Override
     public int getBits() {
         return BITS_PER_ENTRY;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        return o instanceof GlobalPalette;
+    }
+
+    @Override
+    public int hashCode() {
+        return GlobalPalette.class.hashCode();
     }
 }

@@ -31,7 +31,6 @@ import java.util.Objects;
  * Equivalent to vanilla's EitherHolder; either a direct entity
  * reference is present, or just a name of one.
  */
-// TODO find a better name for this class
 @ApiStatus.Experimental
 public final class MaybeMappedEntity<T extends MappedEntity> {
 

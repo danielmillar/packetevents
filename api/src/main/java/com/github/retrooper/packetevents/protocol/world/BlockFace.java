@@ -62,7 +62,7 @@ public enum BlockFace {
     OTHER((short) 255, -1, -1, -1);
 
     private static final BlockFace[] VALUES = values();
-    private static final BlockFace[] CARTESIAN_VALUES = new BlockFace[]{DOWN, UP, NORTH, SOUTH, WEST, EAST}; // FIXME: remove this or use this somewhere
+    private static final BlockFace[] CARTESIAN_VALUES = new BlockFace[]{DOWN, UP, NORTH, SOUTH, WEST, EAST};
 
     final short faceValue;
     final int modX;

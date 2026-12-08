@@ -96,7 +96,6 @@ public class NPC {
 
     public void despawn(Object channel) {
         if (!hasSpawned(channel)) return;
-        //TODO Confirm if we need to destroy the team too
         WrapperPlayServerDestroyEntities destroyEntities = new WrapperPlayServerDestroyEntities(getId());
         PacketEvents.getAPI().getProtocolManager().sendPacket(channel, destroyEntities);
         channels.remove(channel);

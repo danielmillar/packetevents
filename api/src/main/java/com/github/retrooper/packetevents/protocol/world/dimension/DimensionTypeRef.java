@@ -161,12 +161,10 @@ public interface DimensionTypeRef {
 
         @Override
         public DimensionType resolve(IRegistry<DimensionType> registry, PacketWrapper<?> wrapper) {
-            // workaround to make DimensionType#getId work
             //
             // some 1.16 versions don't send any info about the registry id or name
             // of the dimension type, so technically we have to assume it is never defined in a registry
             //
-            // as some projects depend on getId working, this is a workaround
             // which will hopefully work for nearly everything
             ResourceLocation name = this.getNullableName();
             if (name != null) {

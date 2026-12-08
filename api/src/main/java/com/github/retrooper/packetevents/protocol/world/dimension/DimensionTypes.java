@@ -74,7 +74,6 @@ public final class DimensionTypes {
      */
     public static final DimensionType OVERWORLD = define("overworld",
             builder -> builder
-                    // .setTimelines(new MappedEntityRef.Named<>()) TODO how?
                     .setMonsterSpawnLightLevel(AdventureNbtUtil.fromAdventure(
                             CompoundBinaryTag.builder()
                                     .putString("type", new ResourceLocation("uniform").toString())
@@ -142,7 +141,6 @@ public final class DimensionTypes {
      */
     public static final DimensionType OVERWORLD_CAVES = define("overworld_caves",
             builder -> builder
-                    // .setTimelines(new MappedEntityRef.Named<>()) TODO how?
                     .setMonsterSpawnLightLevel(AdventureNbtUtil.fromAdventure(
                             CompoundBinaryTag.builder()
                                     .putString("type", new ResourceLocation("uniform").toString())
@@ -207,7 +205,6 @@ public final class DimensionTypes {
 
     private static final Consumer<DimensionTypeBuilder> THE_END_COMMON =
             builder -> builder
-                    // .setTimelines(new MappedEntityRef.Named<>()) TODO how?
                     .setHasFixedTime(true)
                     .setMonsterSpawnBlockLightLimit(0)
                     .setMonsterSpawnLightLevel(new NBTInt(15))
@@ -263,7 +260,6 @@ public final class DimensionTypes {
 
     public static final DimensionType THE_NETHER = define("the_nether",
             builder -> builder
-                    // .setTimelines(new MappedEntityRef.Named<>()) TODO how?
                     .setHasFixedTime(true)
                     .setMonsterSpawnLightLevel(new NBTInt(7))
                     .setMonsterSpawnBlockLightLimit(15)

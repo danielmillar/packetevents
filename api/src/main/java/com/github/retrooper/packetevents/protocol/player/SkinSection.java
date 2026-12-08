@@ -37,7 +37,7 @@ public final class SkinSection {
         this.mask = (byte) mask;
     }
 
-    public SkinSection combine(SkinSection skinSection) { // FIXME: Should this be called append?
+    public SkinSection combine(SkinSection skinSection) {
         return new SkinSection(this.mask | skinSection.mask);
     }
 

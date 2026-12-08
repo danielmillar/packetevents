@@ -117,20 +117,11 @@ public class WrapperPlayServerChunkBiomes extends PacketWrapper<WrapperPlayServe
         }
 
         public static void write(PacketWrapper<?> wrapper, ChunkBiomeData biomeData) {
-            // fake write, we need to figure out how large this is
-            // TODO use extra calculation instead of writing twice
-            int startIndex = ByteBufHelper.writerIndex(wrapper.buffer);
-            for (DataPalette biomePalette : biomeData.sections) {
-                PaletteType.write(wrapper, biomePalette);
-            }
-            int dataLength = ByteBufHelper.writerIndex(wrapper.buffer) - startIndex;
-            ByteBufHelper.writerIndex(wrapper.buffer, startIndex);
-
-            // real write
-            wrapper.writeVarInt(dataLength);
-            for (DataPalette biomePalette : biomeData.sections) {
-                PaletteType.write(wrapper, biomePalette);
-            }
+            wrapper.writeLengthPrefixed(biomeData.sections, (ew, sections) -> {
+                for (DataPalette biomePalette : sections) {
+                    PaletteType.write(ew, biomePalette);
+                }
+            });
         }
     }
 }

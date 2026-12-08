@@ -21,7 +21,6 @@ package com.github.retrooper.packetevents.netty.buffer;
 import com.github.retrooper.packetevents.exception.PacketProcessException;
 
 import java.io.*;
-//TODO give netty credit
 public class ByteBufInputStream extends InputStream implements DataInput {
     private final Object buffer;
     private final int startIndex;

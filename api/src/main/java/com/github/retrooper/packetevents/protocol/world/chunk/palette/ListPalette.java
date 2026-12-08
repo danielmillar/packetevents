@@ -28,11 +28,11 @@ import com.github.retrooper.packetevents.protocol.stream.NetStreamInput;
 import com.github.retrooper.packetevents.wrapper.PacketWrapper;
 
 import java.util.Arrays;
+import java.util.Objects;
 
 /**
  * A palette backed by a List.
  */
-//TODO Equals & hashcode
 public class ListPalette implements Palette {
 
     private final int bits;
@@ -111,5 +111,24 @@ public class ListPalette implements Palette {
     @Override
     public int getBits() {
         return this.bits;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof ListPalette)) return false;
+        ListPalette that = (ListPalette) o;
+        return this.bits == that.bits
+                && this.nextId == that.nextId
+                && Arrays.equals(this.data, 0, this.nextId, that.data, 0, that.nextId);
+    }
+
+    @Override
+    public int hashCode() {
+        int result = Objects.hash(this.bits, this.nextId);
+        for (int i = 0; i < this.nextId; i++) {
+            result = 31 * result + this.data[i];
+        }
+        return result;
     }
 }

@@ -118,7 +118,6 @@ public class NettyPacketEventsBuilder {
                         getUpdateChecker().handleUpdateCheck();
                     }
 
-                    //TODO Cross-platform metrics?
 
                     PacketType.Play.Client.load();
                     PacketType.Play.Server.load();

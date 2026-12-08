@@ -28,7 +28,7 @@ import com.github.retrooper.packetevents.wrapper.PacketWrapper;
  * This is a representation of some strange vanilla concept
  * specific to stonecutters.
  * <p>
- * Seems like a hack to make stonecutters work with their
+ * Used by vanilla to make stonecutters work with their
  * rewritten recipe system, but I'm not too sure about what
  * this really is for.
  */

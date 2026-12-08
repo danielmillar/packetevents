@@ -66,7 +66,6 @@ import java.util.Objects;
  */
 public class WrappedBlockState {
 
-    // all versions where block state mappings were changed TODO UPDATE
     private static final ClientVersion[] MAPPING_VERSION_STEPS = new ClientVersion[]{
             ClientVersion.V_1_21_11, ClientVersion.V_26_1, ClientVersion.V_26_2, ClientVersion.V_26_3, ClientVersion.V_26_4,
     };

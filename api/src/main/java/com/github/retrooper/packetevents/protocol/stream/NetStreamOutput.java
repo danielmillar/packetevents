@@ -17,7 +17,6 @@
  */
 
 /*
-TODO Correct
  * This class was taken from MCProtocolLib.
  *
  * https://github.com/Steveice10/MCProtocolLib

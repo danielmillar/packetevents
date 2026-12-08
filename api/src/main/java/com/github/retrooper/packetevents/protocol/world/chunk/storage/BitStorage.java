@@ -24,7 +24,9 @@
 
 package com.github.retrooper.packetevents.protocol.world.chunk.storage;
 
-//TODO Equals & hashcode
+import java.util.Arrays;
+import java.util.Objects;
+
 public class BitStorage extends BaseStorage {
     private static final int[] MAGIC_VALUES = {
             -1, -1, 0, Integer.MIN_VALUE, 0, 0, 1431655765, 1431655765, 0, Integer.MIN_VALUE,
@@ -136,5 +138,22 @@ public class BitStorage extends BaseStorage {
 
     private int bitIndex(int index, int cellIndex) {
         return (index - cellIndex * this.valuesPerLong) * this.bitsPerEntry;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof BitStorage)) return false;
+        BitStorage that = (BitStorage) o;
+        return this.bitsPerEntry == that.bitsPerEntry
+                && this.size == that.size
+                && Arrays.equals(this.data, that.data);
+    }
+
+    @Override
+    public int hashCode() {
+        int result = Objects.hash(this.bitsPerEntry, this.size);
+        result = 31 * result + Arrays.hashCode(this.data);
+        return result;
     }
 }

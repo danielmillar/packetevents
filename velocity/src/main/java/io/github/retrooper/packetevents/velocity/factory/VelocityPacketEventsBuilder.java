@@ -82,7 +82,6 @@ public class VelocityPacketEventsBuilder {
                                                                 PacketEventsSettings inSettings) {
         return new PacketEventsAPI<PluginContainer>() {
             private final PacketEventsSettings settings = inSettings;
-            // TODO Implement platform version
             private final ProtocolManager protocolManager = new ProtocolManagerAbstract() {
                 @Override
                 public com.github.retrooper.packetevents.protocol.ProtocolVersion getPlatformVersion() {

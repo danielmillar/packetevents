@@ -17,7 +17,6 @@ public final class ItemStackCodec {
     public static final NbtCodec<ItemStack> INLINE_CODEC = ItemTypes.getCodec()
             .apply(type -> ItemStack.builder().type(type).build(), ItemStack::getType);
 
-    // TODO components nbt
     public static final NbtMapCodec<ItemStack> TEMPLATE_MAP_CODEC = new NbtMapCodec<ItemStack>() {
         @Override
         public ItemStack decode(NBTCompound tag, PacketWrapper<?> wrapper) throws NbtCodecException {

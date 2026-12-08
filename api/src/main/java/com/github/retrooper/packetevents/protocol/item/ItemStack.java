@@ -127,7 +127,6 @@ public class ItemStack {
                 .orElseGet(() -> Optional.ofNullable(compound.getNumberTagOrNull("count")))
                 .map(NBTNumber::getAsInt).ifPresent(builder::amount);
 
-        // TODO components
 
         return builder.build();
     }
@@ -149,7 +148,6 @@ public class ItemStack {
         NBTCompound compound = new NBTCompound();
         compound.setTag("id", new NBTString(itemStack.type.getName().toString()));
 
-        // TODO components
 
         return compound;
     }

@@ -254,8 +254,17 @@ public final class NbtCodecs {
                 }
             } else if (nbt instanceof NBTNumber) {
                 return new Color(((NBTNumber) nbt).getAsInt());
+            } else if (nbt instanceof NBTList) {
+                NBTList<?> list = (NBTList<?>) nbt;
+                if (list.size() != 3) {
+                    throw new NbtCodecException("Expected 3 color components in list, got " + list.size());
+                }
+                float r = list.getTag(0).castOrThrow(NBTNumber.class).getAsFloat();
+                float g = list.getTag(1).castOrThrow(NBTNumber.class).getAsFloat();
+                float b = list.getTag(2).castOrThrow(NBTNumber.class).getAsFloat();
+                return new Color(r, g, b);
             }
-            return Color.WHITE; // TODO vector, oh yeah!
+            throw new NbtCodecException("Unsupported RGB color NBT tag: " + nbt.getType());
         }
 
         @Override
@@ -282,8 +291,18 @@ public final class NbtCodecs {
                 }
             } else if (nbt instanceof NBTNumber) {
                 return new AlphaColor(((NBTNumber) nbt).getAsInt());
+            } else if (nbt instanceof NBTList) {
+                NBTList<?> list = (NBTList<?>) nbt;
+                if (list.size() != 4) {
+                    throw new NbtCodecException("Expected 4 color components in list, got " + list.size());
+                }
+                float r = list.getTag(0).castOrThrow(NBTNumber.class).getAsFloat();
+                float g = list.getTag(1).castOrThrow(NBTNumber.class).getAsFloat();
+                float b = list.getTag(2).castOrThrow(NBTNumber.class).getAsFloat();
+                float a = list.getTag(3).castOrThrow(NBTNumber.class).getAsFloat();
+                return new AlphaColor(a, r, g, b);
             }
-            return AlphaColor.WHITE; // TODO vector, oh yeah!
+            throw new NbtCodecException("Unsupported ARGB color NBT tag: " + nbt.getType());
         }
 
         @Override

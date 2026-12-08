@@ -20,8 +20,8 @@ package com.github.retrooper.packetevents.protocol.world.generation.predicate;
 
 import com.github.retrooper.packetevents.protocol.nbt.NBTCompound;
 import com.github.retrooper.packetevents.protocol.util.NbtCodecException;
-import com.github.retrooper.packetevents.protocol.util.NbtCodecs;
 import com.github.retrooper.packetevents.protocol.util.NbtMapCodec;
+import com.github.retrooper.packetevents.protocol.world.chunk.HeightmapType;
 import com.github.retrooper.packetevents.protocol.world.generation.BlockPredicate;
 import com.github.retrooper.packetevents.protocol.world.generation.BlockPredicateType;
 import com.github.retrooper.packetevents.protocol.world.generation.BlockPredicateTypes;
@@ -40,23 +40,23 @@ public final class BelowHeightmapPredicate implements BlockPredicate {
     public static final NbtMapCodec<BelowHeightmapPredicate> MAP_CODEC = new NbtMapCodec<BelowHeightmapPredicate>() {
         @Override
         public BelowHeightmapPredicate decode(NBTCompound tag, PacketWrapper<?> wrapper) throws NbtCodecException {
-            String heightmap = tag.getOrThrow("heightmap", NbtCodecs.STRING, wrapper);
+            HeightmapType heightmap = tag.getOrThrow("heightmap", HeightmapType.CODEC, wrapper);
             return new BelowHeightmapPredicate(heightmap);
         }
 
         @Override
         public void encode(NBTCompound tag, PacketWrapper<?> wrapper, BelowHeightmapPredicate value) throws NbtCodecException {
-            tag.set("heightmap", value.heightmap, NbtCodecs.STRING, wrapper);
+            tag.set("heightmap", value.heightmap, HeightmapType.CODEC, wrapper);
         }
     };
 
-    private final String heightmap;
+    private final HeightmapType heightmap;
 
-    public BelowHeightmapPredicate(String heightmap) {
+    public BelowHeightmapPredicate(HeightmapType heightmap) {
         this.heightmap = heightmap;
     }
 
-    public String getHeightmap() {
+    public HeightmapType getHeightmap() {
         return this.heightmap;
     }
 
@@ -70,7 +70,7 @@ public final class BelowHeightmapPredicate implements BlockPredicate {
         if (this == obj) return true;
         if (obj == null || this.getClass() != obj.getClass()) return false;
         BelowHeightmapPredicate that = (BelowHeightmapPredicate) obj;
-        return this.heightmap.equals(that.heightmap);
+        return this.heightmap == that.heightmap;
     }
 
     @Override

@@ -66,11 +66,11 @@ public class WrapperLoginServerApplyOptions extends PacketWrapper<WrapperLoginSe
         this.options = options;
     }
 
-    public boolean isEncryption() {
+    public boolean isEncryptionEnabled() {
         return (this.options & FLAG_ENCRYPTION) != 0;
     }
 
-    public boolean isCompression() {
+    public boolean isCompressionEnabled() {
         return (this.options & FLAG_COMPRESSION) != 0;
     }
 }

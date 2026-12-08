@@ -113,13 +113,14 @@ public class CrossVersionWireMatrixTest extends BaseDummyAPITest {
     private static final List<ServerVersion> BROADCAST_SEQUENCE = List.of(
             ServerVersion.V_1_21_11,
             ServerVersion.V_26_3,
+            ServerVersion.V_26_4,
             ServerVersion.V_26_1,
             ServerVersion.V_26_2,
             ServerVersion.V_1_21_11
     );
 
     @ParameterizedTest
-    @EnumSource(value = ServerVersion.class, names = {"V_1_21_11", "V_26_1", "V_26_2", "V_26_3"})
+    @EnumSource(value = ServerVersion.class, names = {"V_1_21_11", "V_26_1", "V_26_2", "V_26_3", "V_26_4"})
     @DisplayName("High-traffic Play Server wrappers round-trip with zero trailing bytes across all supported versions")
     public void testHighTrafficPlayServerRoundTripZeroTrailingBytes(ServerVersion version) {
         ClientVersion clientVersion = version.toClientVersion();
@@ -368,7 +369,7 @@ public class CrossVersionWireMatrixTest extends BaseDummyAPITest {
     }
 
     @ParameterizedTest
-    @EnumSource(value = ServerVersion.class, names = {"V_1_21_11", "V_26_1", "V_26_2", "V_26_3"})
+    @EnumSource(value = ServerVersion.class, names = {"V_1_21_11", "V_26_1", "V_26_2", "V_26_3", "V_26_4"})
     @DisplayName("Play Client and other-phase wrappers round-trip with zero trailing bytes across all supported versions")
     public void testPlayClientAndOtherPhaseRoundTripZeroTrailingBytes(ServerVersion version) {
         UUID uuid = new UUID(0xAABBCCDD11223344L, 0x556677889900AABBL);

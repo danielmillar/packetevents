@@ -19,6 +19,7 @@
 package com.github.retrooper.packetevents.wrapper.login.server;
 
 import com.github.retrooper.packetevents.event.PacketSendEvent;
+import com.github.retrooper.packetevents.manager.server.ServerVersion;
 import com.github.retrooper.packetevents.netty.buffer.ByteBufHelper;
 import com.github.retrooper.packetevents.protocol.packettype.PacketType;
 import com.github.retrooper.packetevents.util.crypto.MinecraftEncryptionUtil;
@@ -36,6 +37,10 @@ import java.security.PublicKey;
  */
 public class WrapperLoginServerEncryptionRequest extends PacketWrapper<WrapperLoginServerEncryptionRequest> {
 
+    /**
+     * @versions 26.4+
+     */
+    private long salt;
     private String serverID;
     private byte[] publicKeyBytes;
     private byte[] verifyToken;
@@ -67,26 +72,56 @@ public class WrapperLoginServerEncryptionRequest extends PacketWrapper<WrapperLo
 
     @Override
     public void read() {
-        this.serverID = readString(20);
-        this.publicKeyBytes = readByteArray(512);
-        this.verifyToken = readByteArray(ByteBufHelper.readableBytes(buffer));
-        this.shouldAuthenticate = readBoolean();
+        if (this.serverVersion.isNewerThanOrEquals(ServerVersion.V_26_4)) {
+            this.salt = this.readLong();
+            this.serverID = this.readString(20);
+            this.publicKeyBytes = this.readByteArray(384);
+            this.verifyToken = new byte[0];
+            this.shouldAuthenticate = this.readBoolean();
+        } else {
+            this.serverID = readString(20);
+            this.publicKeyBytes = readByteArray(512);
+            this.verifyToken = readByteArray(ByteBufHelper.readableBytes(buffer));
+            this.shouldAuthenticate = readBoolean();
+        }
     }
 
     @Override
     public void write() {
-        writeString(this.serverID, 20);
-        writeByteArray(this.publicKeyBytes);
-        writeByteArray(this.verifyToken);
-        writeBoolean(this.shouldAuthenticate);
+        if (this.serverVersion.isNewerThanOrEquals(ServerVersion.V_26_4)) {
+            this.writeLong(this.salt);
+            this.writeString(this.serverID, 20);
+            this.writeByteArray(this.publicKeyBytes);
+            this.writeBoolean(this.shouldAuthenticate);
+        } else {
+            writeString(this.serverID, 20);
+            writeByteArray(this.publicKeyBytes);
+            writeByteArray(this.verifyToken);
+            writeBoolean(this.shouldAuthenticate);
+        }
     }
 
     @Override
     public void copy(WrapperLoginServerEncryptionRequest wrapper) {
+        this.salt = wrapper.salt;
         this.serverID = wrapper.serverID;
         this.publicKeyBytes = wrapper.publicKeyBytes;
         this.verifyToken = wrapper.verifyToken;
         this.shouldAuthenticate = wrapper.shouldAuthenticate;
+    }
+
+    /**
+     * @versions 26.4+
+     */
+    public long getSalt() {
+        return this.salt;
+    }
+
+    /**
+     * @versions 26.4+
+     */
+    public void setSalt(long salt) {
+        this.salt = salt;
     }
 
     /**

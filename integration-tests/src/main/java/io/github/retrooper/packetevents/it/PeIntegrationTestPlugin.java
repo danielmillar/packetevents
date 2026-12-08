@@ -20,12 +20,15 @@ import com.github.retrooper.packetevents.protocol.world.states.type.StateTypes;
 import com.github.retrooper.packetevents.util.Vector3i;
 import com.github.retrooper.packetevents.util.adventure.AdventureSerializer;
 import com.github.retrooper.packetevents.wrapper.PacketWrapper;
+import com.github.retrooper.packetevents.wrapper.configuration.server.WrapperConfigServerDeclareCommands;
 import com.github.retrooper.packetevents.wrapper.play.client.WrapperPlayClientKeepAlive;
 import com.github.retrooper.packetevents.wrapper.play.client.WrapperPlayClientUseItem;
 import com.github.retrooper.packetevents.wrapper.play.server.TitlePacketBuilder;
 import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerBlockAction;
 import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerBlockChange;
 import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerBossBar;
+import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerChunkData;
+import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerDeclareCommands;
 import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerDisplayScoreboard;
 import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerEffect;
 import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerParticle;
@@ -46,6 +49,7 @@ import org.bukkit.plugin.java.JavaPlugin;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 public final class PeIntegrationTestPlugin extends JavaPlugin implements Listener {
 
@@ -60,6 +64,7 @@ public final class PeIntegrationTestPlugin extends JavaPlugin implements Listene
             throw new IllegalStateException("Adventure serializer health check failed");
         }
 
+        AtomicBoolean loggedChunk = new AtomicBoolean(false);
         this.packetListener = PacketEvents.getAPI().getEventManager().listener()
                 .onReceive(PacketType.Play.Client.KEEP_ALIVE, WrapperPlayClientKeepAlive::new, (event, packet) -> {
                     if (packet.getId() == 424242L) {
@@ -70,6 +75,19 @@ public final class PeIntegrationTestPlugin extends JavaPlugin implements Listene
                 .onReceive(PacketType.Play.Client.USE_ITEM, WrapperPlayClientUseItem::new, (event, packet) -> {
                     event.setCancelled(true);
                     getLogger().info("[PE-IT] RX_USE_ITEM_CANCELLED player=" + event.getUser().getName() + " hand=" + packet.getHand());
+                })
+                .onSend(PacketType.Play.Server.DECLARE_COMMANDS, WrapperPlayServerDeclareCommands::new, (event, packet) -> {
+                    getLogger().info("[PE-IT] TX_DECLARE_COMMANDS nodes=" + packet.getNodes().size());
+                })
+                .onSend(PacketType.Configuration.Server.DECLARE_COMMANDS, WrapperConfigServerDeclareCommands::new, (event, packet) -> {
+                    getLogger().info("[PE-IT] TX_CONFIG_DECLARE_COMMANDS nodes=" + packet.getNodes().size());
+                })
+                .onSend(PacketType.Play.Server.CHUNK_DATA, WrapperPlayServerChunkData::new, (event, packet) -> {
+                    if (loggedChunk.compareAndSet(false, true)) {
+                        getLogger().info("[PE-IT] TX_CHUNK_DATA x=" + packet.getColumn().getX()
+                                + " z=" + packet.getColumn().getZ()
+                                + " sections=" + packet.getColumn().getChunks().length);
+                    }
                 })
                 .register();
 

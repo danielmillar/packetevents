@@ -44,6 +44,10 @@ public class WrapperLoginServerLoginSuccess extends PacketWrapper<WrapperLoginSe
      */
     private UUID sessionId;
     /**
+     * @versions 26.4+
+     */
+    private byte options;
+    /**
      * @versions 1.20.5-1.21.1
      */
     @ApiStatus.Obsolete
@@ -94,6 +98,9 @@ public class WrapperLoginServerLoginSuccess extends PacketWrapper<WrapperLoginSe
         if (this.serverVersion.isNewerThanOrEquals(ServerVersion.V_26_2)) {
             this.sessionId = this.readUUID();
         }
+        if (this.serverVersion.isNewerThanOrEquals(ServerVersion.V_26_4)) {
+            this.options = this.readByte();
+        }
     }
 
     @Override
@@ -111,12 +118,16 @@ public class WrapperLoginServerLoginSuccess extends PacketWrapper<WrapperLoginSe
         if (this.serverVersion.isNewerThanOrEquals(ServerVersion.V_26_2)) {
             this.writeUUID(this.sessionId);
         }
+        if (this.serverVersion.isNewerThanOrEquals(ServerVersion.V_26_4)) {
+            this.writeByte(this.options);
+        }
     }
 
     @Override
     public void copy(WrapperLoginServerLoginSuccess wrapper) {
         this.userProfile = wrapper.userProfile;
         this.sessionId = wrapper.sessionId;
+        this.options = wrapper.options;
         this.strictErrorHandling = wrapper.strictErrorHandling;
     }
 
@@ -140,6 +151,20 @@ public class WrapperLoginServerLoginSuccess extends PacketWrapper<WrapperLoginSe
      */
     public void setSessionId(UUID sessionId) {
         this.sessionId = sessionId;
+    }
+
+    /**
+     * @versions 26.4+
+     */
+    public byte getOptions() {
+        return this.options;
+    }
+
+    /**
+     * @versions 26.4+
+     */
+    public void setOptions(byte options) {
+        this.options = options;
     }
 
     /**

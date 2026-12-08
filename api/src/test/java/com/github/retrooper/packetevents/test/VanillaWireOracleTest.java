@@ -95,7 +95,7 @@ public class VanillaWireOracleTest extends BaseDummyAPITest {
     }
 
     @ParameterizedTest
-    @EnumSource(value = ServerVersion.class, names = {"V_1_21_11", "V_26_1", "V_26_2", "V_26_3"})
+    @EnumSource(value = ServerVersion.class, names = {"V_1_21_11", "V_26_1", "V_26_2", "V_26_3", "V_26_4"})
     @DisplayName("PacketEvents packet IDs match Mojang packets.json across 1.21.11-26.3")
     public void testVanillaPacketIdsMatch(ServerVersion version) {
         ClientVersion clientVersion = version.toClientVersion();
@@ -201,7 +201,7 @@ public class VanillaWireOracleTest extends BaseDummyAPITest {
     }
 
     @ParameterizedTest
-    @EnumSource(value = ServerVersion.class, names = {"V_1_21_11", "V_26_1", "V_26_2", "V_26_3"})
+    @EnumSource(value = ServerVersion.class, names = {"V_1_21_11", "V_26_1", "V_26_2", "V_26_3", "V_26_4"})
     @DisplayName("Block state, block, entity type, and EntityDataSerializer IDs match Mojang reports across 1.21.11-26.3")
     public void testVanillaRegistryIdsMatch(ServerVersion version) {
         ClientVersion cv = version.toClientVersion();
@@ -239,7 +239,7 @@ public class VanillaWireOracleTest extends BaseDummyAPITest {
     }
 
     @ParameterizedTest
-    @EnumSource(value = ServerVersion.class, names = {"V_1_21_11", "V_26_1", "V_26_2", "V_26_3"})
+    @EnumSource(value = ServerVersion.class, names = {"V_1_21_11", "V_26_1", "V_26_2", "V_26_3", "V_26_4"})
     @DisplayName("PacketEvents wire bytes match vanilla StreamCodec golden bytes byte-for-byte across 1.21.11-26.3")
     public void testVanillaWireBytesExactMatch(ServerVersion version) throws IOException {
         ClientVersion cv = version.toClientVersion();

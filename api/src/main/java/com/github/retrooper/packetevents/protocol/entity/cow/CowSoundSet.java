@@ -40,10 +40,10 @@ public final class CowSoundSet {
     public static final NbtCodec<CowSoundSet> CODEC = new NbtMapCodec<CowSoundSet>() {
         @Override
         public CowSoundSet decode(NBTCompound tag, PacketWrapper<?> wrapper) throws NbtCodecException {
-            Sound ambientSound = tag.getOrThrow("ambient_sound", Sound.CODEC, wrapper);
-            Sound hurtSound = tag.getOrThrow("hurt_sound", Sound.CODEC, wrapper);
-            Sound deathSound = tag.getOrThrow("death_sound", Sound.CODEC, wrapper);
-            Sound stepSound = tag.getOrThrow("step_sound", Sound.CODEC, wrapper);
+            Sound ambientSound = tag.getOr("ambient_sound", Sound.CODEC, Sounds.INTENTIONALLY_EMPTY, wrapper);
+            Sound hurtSound = tag.getOr("hurt_sound", Sound.CODEC, Sounds.INTENTIONALLY_EMPTY, wrapper);
+            Sound deathSound = tag.getOr("death_sound", Sound.CODEC, Sounds.INTENTIONALLY_EMPTY, wrapper);
+            Sound stepSound = tag.getOr("step_sound", Sound.CODEC, Sounds.INTENTIONALLY_EMPTY, wrapper);
             return new CowSoundSet(ambientSound, hurtSound, deathSound, stepSound);
         }
 

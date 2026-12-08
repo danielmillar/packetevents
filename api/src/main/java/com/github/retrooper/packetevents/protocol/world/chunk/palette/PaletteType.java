@@ -18,6 +18,7 @@
 
 package com.github.retrooper.packetevents.protocol.world.chunk.palette;
 
+import com.github.retrooper.packetevents.protocol.player.ClientVersion;
 import com.github.retrooper.packetevents.protocol.stream.NetStreamOutputWrapper;
 import com.github.retrooper.packetevents.protocol.world.chunk.storage.BitStorage;
 import com.github.retrooper.packetevents.wrapper.PacketWrapper;
@@ -33,6 +34,18 @@ public enum PaletteType {
      * </ul>
      */
     BIOME(3, 3, false, 2),
+    /**
+     * Added with 26.4 (resolution increased):
+     * <ul>
+     * <li>0 bits → {@link SingletonPalette}</li>
+     * <li>1, 2, 3 or 4 bits → {@link ListPalette}</li>
+     * <li>5, 6, 7 or 8 bits → {@link MapPalette}</li>
+     * <li>else → {@link GlobalPalette}</li>
+     * </ul>
+     *
+     * @versions 26.4+
+     */
+    BIOME_26_4(4, 8, false, 4),
     /**
      * <ul>
      * <li>0, 1, 2, 3 or 4 bits → {@link ListPalette}</li>
@@ -70,6 +83,13 @@ public enum PaletteType {
 
     public static void write(PacketWrapper<?> wrapper, DataPalette palette) {
         DataPalette.write(wrapper, palette);
+    }
+
+    /**
+     * @return the palette type used for biomes on the given client version
+     */
+    public static PaletteType getBiomePaletteType(ClientVersion version) {
+        return version.isNewerThanOrEquals(ClientVersion.V_26_4) ? BIOME_26_4 : BIOME;
     }
 
     public DataPalette read(PacketWrapper<?> wrapper) {

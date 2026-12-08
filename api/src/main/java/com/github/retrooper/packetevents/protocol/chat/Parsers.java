@@ -18,6 +18,7 @@
 
 package com.github.retrooper.packetevents.protocol.chat;
 
+import com.github.retrooper.packetevents.manager.server.ServerVersion;
 import com.github.retrooper.packetevents.protocol.mapper.AbstractMappedEntity;
 import com.github.retrooper.packetevents.protocol.player.ClientVersion;
 import com.github.retrooper.packetevents.resources.ResourceLocation;
@@ -138,8 +139,17 @@ public final class Parsers {
     public static final Parser GAME_PROFILE = define("game_profile", null, null);
     public static final Parser BLOCK_POS = define("block_pos", null, null);
     public static final Parser COLUMN_POS = define("column_pos", null, null);
-    public static final Parser VEC3 = define("vec3", null, null);
-    public static final Parser VEC2 = define("vec2", null, null);
+    private static final Reader VEC_CENTER_READER = wrapper ->
+            wrapper.getServerVersion().isNewerThanOrEquals(ServerVersion.V_26_4)
+                    ? Collections.singletonList(wrapper.readBoolean())
+                    : Collections.emptyList();
+    private static final Writer VEC_CENTER_WRITER = (wrapper, properties) -> {
+        if (wrapper.getServerVersion().isNewerThanOrEquals(ServerVersion.V_26_4)) {
+            wrapper.writeBoolean((Boolean) properties.get(0));
+        }
+    };
+    public static final Parser VEC3 = define("vec3", VEC_CENTER_READER, VEC_CENTER_WRITER);
+    public static final Parser VEC2 = define("vec2", VEC_CENTER_READER, VEC_CENTER_WRITER);
     public static final Parser BLOCK_STATE = define("block_state", null, null);
     public static final Parser BLOCK_PREDICATE = define("block_predicate", null, null);
     public static final Parser ITEM_STACK = define("item_stack", null, null);
@@ -183,8 +193,25 @@ public final class Parsers {
     public static final Parser DIMENSION = define("dimension", null, null);
     public static final Parser GAMEMODE = define("gamemode", null, null);
     public static final Parser TIME = define("time",
-            wrapper -> Collections.singletonList(wrapper.readInt()),
-            (wrapper, properties) -> wrapper.writeInt((int) properties.get(0))
+            wrapper -> {
+                if (wrapper.getServerVersion().isNewerThanOrEquals(ServerVersion.V_26_4)) {
+                    byte flags = wrapper.readByte();
+                    int min = (flags & 0x01) != 0 ? wrapper.readInt() : Integer.MIN_VALUE;
+                    int max = (flags & 0x02) != 0 ? wrapper.readInt() : Integer.MAX_VALUE;
+                    return Arrays.asList(flags, min, max);
+                }
+                return Collections.singletonList(wrapper.readInt());
+            },
+            (wrapper, properties) -> {
+                if (wrapper.getServerVersion().isNewerThanOrEquals(ServerVersion.V_26_4)) {
+                    byte flags = (byte) properties.get(0);
+                    wrapper.writeByte(flags);
+                    if ((flags & 0x01) != 0) wrapper.writeInt((int) properties.get(1));
+                    if ((flags & 0x02) != 0) wrapper.writeInt((int) properties.get(2));
+                } else {
+                    wrapper.writeInt((int) properties.get(0));
+                }
+            }
     );
     public static final Parser RESOURCE_OR_TAG = define("resource_or_tag",
             packetWrapper -> Collections.singletonList(packetWrapper.readIdentifier()),
@@ -205,9 +232,18 @@ public final class Parsers {
     public static final Parser TEMPLATE_MIRROR = define("template_mirror", null, null);
     public static final Parser TEMPLATE_ROTATION = define("template_rotation", null, null);
     public static final Parser HEIGHTMAP = define("heightmap", null, null);
-    public static final Parser LOOT_TABLE = define("loot_table", null, null);
-    public static final Parser LOOT_PREDICATE = define("loot_predicate", null, null);
-    public static final Parser LOOT_MODIFIER = define("loot_modifier", null, null);
+    private static final Reader CONTEXT_KEY_SET_READER = wrapper ->
+            wrapper.getServerVersion().isNewerThanOrEquals(ServerVersion.V_26_4)
+                    ? Collections.singletonList(wrapper.readVarInt())
+                    : Collections.emptyList();
+    private static final Writer CONTEXT_KEY_SET_WRITER = (wrapper, properties) -> {
+        if (wrapper.getServerVersion().isNewerThanOrEquals(ServerVersion.V_26_4)) {
+            wrapper.writeVarInt((Integer) properties.get(0));
+        }
+    };
+    public static final Parser LOOT_TABLE = define("loot_table", CONTEXT_KEY_SET_READER, CONTEXT_KEY_SET_WRITER);
+    public static final Parser LOOT_PREDICATE = define("loot_predicate", CONTEXT_KEY_SET_READER, CONTEXT_KEY_SET_WRITER);
+    public static final Parser LOOT_MODIFIER = define("loot_modifier", CONTEXT_KEY_SET_READER, CONTEXT_KEY_SET_WRITER);
     public static final Parser UUID = define("uuid", null, null);
 
     /**
@@ -235,15 +271,15 @@ public final class Parsers {
     /**
      * @versions 26.3+
      */
-    public static final Parser CONTEXT_FLOAT_PROVIDER = define("context_float_provider", null, null);
+    public static final Parser CONTEXT_FLOAT_PROVIDER = define("context_float_provider", CONTEXT_KEY_SET_READER, CONTEXT_KEY_SET_WRITER);
     /**
      * @versions 26.3+
      */
-    public static final Parser CONTEXT_INT_PROVIDER = define("context_int_provider", null, null);
+    public static final Parser CONTEXT_INT_PROVIDER = define("context_int_provider", CONTEXT_KEY_SET_READER, CONTEXT_KEY_SET_WRITER);
     /**
      * @versions 26.3+
      */
-    public static final Parser SLOT_SOURCE = define("slot_source", null, null);
+    public static final Parser SLOT_SOURCE = define("slot_source", CONTEXT_KEY_SET_READER, CONTEXT_KEY_SET_WRITER);
     /**
      * @versions 26.3+
      */
@@ -252,6 +288,74 @@ public final class Parsers {
      * @versions 26.3+
      */
     public static final Parser SWING_ANIMATION = define("swing_animation", null, null);
+
+    public static final Parser BOOL = define("bool", null, null);
+    public static final Parser FLOAT = define("float",
+            packetWrapper -> {
+                byte flags = packetWrapper.readByte();
+                float min = (flags & 0x01) != 0 ? packetWrapper.readFloat() : -Float.MAX_VALUE;
+                float max = (flags & 0x02) != 0 ? packetWrapper.readFloat() : Float.MAX_VALUE;
+                return Arrays.asList(flags, min, max);
+            },
+            (packetWrapper, properties) -> {
+                byte flags = (byte) properties.get(0);
+                packetWrapper.writeByte(flags);
+                if ((flags & 0x01) != 0) packetWrapper.writeFloat((float) properties.get(1));
+                if ((flags & 0x02) != 0) packetWrapper.writeFloat((float) properties.get(2));
+            }
+    );
+    public static final Parser DOUBLE = define("double",
+            packetWrapper -> {
+                byte flags = packetWrapper.readByte();
+                double min = (flags & 0x01) != 0 ? packetWrapper.readDouble() : -Double.MAX_VALUE;
+                double max = (flags & 0x02) != 0 ? packetWrapper.readDouble() : Double.MAX_VALUE;
+                return Arrays.asList(flags, min, max);
+            },
+            (packetWrapper, properties) -> {
+                byte flags = (byte) properties.get(0);
+                packetWrapper.writeByte(flags);
+                if ((flags & 0x01) != 0) packetWrapper.writeDouble((double) properties.get(1));
+                if ((flags & 0x02) != 0) packetWrapper.writeDouble((double) properties.get(2));
+            }
+    );
+    public static final Parser INTEGER = define("integer",
+            packetWrapper -> {
+                byte flags = packetWrapper.readByte();
+                int min = (flags & 0x01) != 0 ? packetWrapper.readInt() : Integer.MIN_VALUE;
+                int max = (flags & 0x02) != 0 ? packetWrapper.readInt() : Integer.MAX_VALUE;
+                return Arrays.asList(flags, min, max);
+            },
+            (packetWrapper, properties) -> {
+                byte flags = (byte) properties.get(0);
+                packetWrapper.writeByte(flags);
+                if ((flags & 0x01) != 0) packetWrapper.writeInt((int) properties.get(1));
+                if ((flags & 0x02) != 0) packetWrapper.writeInt((int) properties.get(2));
+            }
+    );
+    public static final Parser LONG = define("long",
+            packetWrapper -> {
+                byte flags = packetWrapper.readByte();
+                long min = (flags & 0x01) != 0 ? packetWrapper.readLong() : Long.MIN_VALUE;
+                long max = (flags & 0x02) != 0 ? packetWrapper.readLong() : Long.MAX_VALUE;
+                return Arrays.asList(flags, min, max);
+            },
+            (packetWrapper, properties) -> {
+                byte flags = (byte) properties.get(0);
+                packetWrapper.writeByte(flags);
+                if ((flags & 0x01) != 0) packetWrapper.writeLong((long) properties.get(1));
+                if ((flags & 0x02) != 0) packetWrapper.writeLong((long) properties.get(2));
+            }
+    );
+    public static final Parser WORD = define("word", null, null);
+    public static final Parser QUOTED_STRING = define("quoted_string", null, null);
+    public static final Parser GREEDY_STRING = define("greedy_string", null, null);
+    public static final Parser PATTERN = define("pattern",
+            packetWrapper -> Arrays.asList(packetWrapper.readString(), packetWrapper.readOptional(PacketWrapper::readComponent)),
+            (packetWrapper, properties) -> {
+                packetWrapper.writeString((String) properties.get(0));
+                packetWrapper.writeOptional((net.kyori.adventure.text.Component) properties.get(1), PacketWrapper::writeComponent);
+            }
+    );
 
     static {
         REGISTRY.unloadMappings();

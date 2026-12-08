@@ -182,6 +182,10 @@ public final class PotionTypes {
      * @versions 1.21.11+
      */
     public static final PotionType BREATH_OF_THE_NAUTILUS = define("breath_of_the_nautilus");
+    /**
+     * @versions 26.4+
+     */
+    public static final PotionType FREEZING = define("freezing");
 
     /**
      * Returns an immutable view of the potion types.

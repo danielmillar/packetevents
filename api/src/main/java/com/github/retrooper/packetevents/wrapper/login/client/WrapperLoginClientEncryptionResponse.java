@@ -19,6 +19,7 @@
 package com.github.retrooper.packetevents.wrapper.login.client;
 
 import com.github.retrooper.packetevents.event.PacketReceiveEvent;
+import com.github.retrooper.packetevents.manager.server.ServerVersion;
 import com.github.retrooper.packetevents.netty.buffer.ByteBufHelper;
 import com.github.retrooper.packetevents.protocol.packettype.PacketType;
 import com.github.retrooper.packetevents.protocol.player.ClientVersion;
@@ -55,14 +56,24 @@ public class WrapperLoginClientEncryptionResponse extends PacketWrapper<WrapperL
 
     @Override
     public void read() {
-        this.encryptedSharedSecret = readByteArray(ByteBufHelper.readableBytes(buffer));
-        this.encryptedVerifyToken = readByteArray();
+        if (this.serverVersion.isNewerThanOrEquals(ServerVersion.V_26_4)) {
+            this.encryptedSharedSecret = this.readByteArray(384);
+            this.encryptedVerifyToken = this.readBytes(32);
+        } else {
+            this.encryptedSharedSecret = readByteArray(ByteBufHelper.readableBytes(buffer));
+            this.encryptedVerifyToken = readByteArray();
+        }
     }
 
     @Override
     public void write() {
-        writeByteArray(encryptedSharedSecret);
-        writeByteArray(encryptedVerifyToken);
+        if (this.serverVersion.isNewerThanOrEquals(ServerVersion.V_26_4)) {
+            this.writeByteArray(this.encryptedSharedSecret);
+            this.writeBytes(this.encryptedVerifyToken);
+        } else {
+            writeByteArray(encryptedSharedSecret);
+            writeByteArray(encryptedVerifyToken);
+        }
     }
 
     @Override

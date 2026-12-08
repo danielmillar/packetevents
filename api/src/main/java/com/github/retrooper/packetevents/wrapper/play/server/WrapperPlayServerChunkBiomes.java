@@ -92,23 +92,22 @@ public class WrapperPlayServerChunkBiomes extends PacketWrapper<WrapperPlayServe
         }
 
         public static ChunkBiomeData createWithSingleBiome(Biome biome, ClientVersion version, int sectionCount) {
-            return createWithSingleBiome(biome.getId(version), sectionCount);
+            PaletteType paletteType = PaletteType.getBiomePaletteType(version);
+            DataPalette palette = new DataPalette(new SingletonPalette(biome.getId(version)), null, paletteType);
+            return createWithRepeatingPalette(palette, sectionCount);
         }
 
         public static ChunkBiomeData createWithSingleBiome(int biomeId, int sectionCount) {
-            DataPalette palette = new DataPalette(
-                    new SingletonPalette(biomeId),
-                    new BitStorage(0, PaletteType.BIOME.getStorageSize()),
-                    PaletteType.BIOME
-            );
+            DataPalette palette = new DataPalette(new SingletonPalette(biomeId), null, PaletteType.BIOME);
             return createWithRepeatingPalette(palette, sectionCount);
         }
 
         public static ChunkBiomeData read(PacketWrapper<?> wrapper) {
             int endIndex = wrapper.readVarInt() + ByteBufHelper.readerIndex(wrapper.buffer);
+            PaletteType biomePaletteType = PaletteType.getBiomePaletteType(wrapper.getServerVersion().toClientVersion());
             List<DataPalette> sections = new ArrayList<>();
             while (ByteBufHelper.readerIndex(wrapper.buffer) < endIndex) {
-                sections.add(PaletteType.BIOME.read(wrapper));
+                sections.add(biomePaletteType.read(wrapper));
             }
             // ensure the length prefix matches
             if (ByteBufHelper.readerIndex(wrapper.buffer) != endIndex) {

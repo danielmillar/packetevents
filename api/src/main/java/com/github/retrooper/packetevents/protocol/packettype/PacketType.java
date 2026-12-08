@@ -23,8 +23,10 @@ import com.github.retrooper.packetevents.protocol.PacketSide;
 import com.github.retrooper.packetevents.protocol.packettype.clientbound.ClientboundPacketType_1_21_11;
 import com.github.retrooper.packetevents.protocol.packettype.clientbound.ClientboundPacketType_26_1;
 import com.github.retrooper.packetevents.protocol.packettype.clientbound.ClientboundPacketType_26_3;
+import com.github.retrooper.packetevents.protocol.packettype.clientbound.ClientboundPacketType_26_4;
 import com.github.retrooper.packetevents.protocol.packettype.config.clientbound.ClientboundConfigPacketType_1_21_11;
 import com.github.retrooper.packetevents.protocol.packettype.config.clientbound.ClientboundConfigPacketType_26_3;
+import com.github.retrooper.packetevents.protocol.packettype.config.clientbound.ClientboundConfigPacketType_26_4;
 import com.github.retrooper.packetevents.protocol.packettype.config.serverbound.ServerboundConfigPacketType_1_21_11;
 import com.github.retrooper.packetevents.protocol.packettype.serverbound.ServerboundPacketType_1_21_11;
 import com.github.retrooper.packetevents.protocol.packettype.serverbound.ServerboundPacketType_26_1;
@@ -47,6 +49,7 @@ import com.github.retrooper.packetevents.wrapper.configuration.server.WrapperCon
 import com.github.retrooper.packetevents.wrapper.configuration.server.WrapperConfigServerConfigurationEnd;
 import com.github.retrooper.packetevents.wrapper.configuration.server.WrapperConfigServerCookieRequest;
 import com.github.retrooper.packetevents.wrapper.configuration.server.WrapperConfigServerCustomReportDetails;
+import com.github.retrooper.packetevents.wrapper.configuration.server.WrapperConfigServerDeclareCommands;
 import com.github.retrooper.packetevents.wrapper.configuration.server.WrapperConfigServerDisconnect;
 import com.github.retrooper.packetevents.wrapper.configuration.server.WrapperConfigServerKeepAlive;
 import com.github.retrooper.packetevents.wrapper.configuration.server.WrapperConfigServerPing;
@@ -65,6 +68,8 @@ import com.github.retrooper.packetevents.wrapper.configuration.server.WrapperCon
 import com.github.retrooper.packetevents.wrapper.configuration.server.WrapperConfigServerUpdateTags;
 import com.github.retrooper.packetevents.wrapper.handshaking.client.WrapperHandshakingClientHandshake;
 import com.github.retrooper.packetevents.wrapper.login.client.WrapperLoginClientCookieResponse;
+import com.github.retrooper.packetevents.wrapper.login.client.WrapperLoginClientOptionsApplied;
+import com.github.retrooper.packetevents.wrapper.login.server.WrapperLoginServerApplyOptions;
 import com.github.retrooper.packetevents.wrapper.login.client.WrapperLoginClientEncryptionResponse;
 import com.github.retrooper.packetevents.wrapper.login.client.WrapperLoginClientLoginStart;
 import com.github.retrooper.packetevents.wrapper.login.client.WrapperLoginClientLoginSuccessAck;
@@ -146,6 +151,7 @@ import com.github.retrooper.packetevents.wrapper.play.client.WrapperPlayClientUp
 import com.github.retrooper.packetevents.wrapper.play.client.WrapperPlayClientUseItem;
 import com.github.retrooper.packetevents.wrapper.play.client.WrapperPlayClientVehicleMove;
 import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerAcknowledgeBlockChanges;
+import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerAddEntityMotion;
 import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerActionBar;
 import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerAddTransientBlock;
 import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerAttachEntity;
@@ -309,7 +315,8 @@ public final class PacketType {
     private static final VersionMapper CLIENTBOUND_PLAY_VERSION_MAPPER = new VersionMapper(
             ClientVersion.V_1_21_11,
             ClientVersion.V_26_1,
-            ClientVersion.V_26_3);
+            ClientVersion.V_26_3,
+            ClientVersion.V_26_4);
 
     //TODO UPDATE Update packet type mappings (serverbound pt. 1)
     private static final VersionMapper SERVERBOUND_PLAY_VERSION_MAPPER = new VersionMapper(
@@ -320,7 +327,8 @@ public final class PacketType {
     // TODO UPDATE Update packet type mappings (config clientbound pt. 1)
     private static final VersionMapper CLIENTBOUND_CONFIG_VERSION_MAPPER = new VersionMapper(
             ClientVersion.V_1_21_11,
-            ClientVersion.V_26_3);
+            ClientVersion.V_26_3,
+            ClientVersion.V_26_4);
     // TODO UPDATE Update packet type mappings (config serverbound pt. 1)
     private static final VersionMapper SERVERBOUND_CONFIG_VERSION_MAPPER = new VersionMapper(
             ClientVersion.V_1_21_11);
@@ -568,6 +576,11 @@ public final class PacketType {
 
             // Added in 1.20.5
             COOKIE_RESPONSE(0x04, WrapperLoginClientCookieResponse.class),
+
+            /**
+             * @versions 26.4+
+             */
+            OPTIONS_APPLIED(0x05, WrapperLoginClientOptionsApplied.class),
             ;
 
             private final int id;
@@ -596,6 +609,8 @@ public final class PacketType {
                         return LOGIN_SUCCESS_ACK;
                     case 0x04:
                         return COOKIE_RESPONSE;
+                    case 0x05:
+                        return OPTIONS_APPLIED;
                     default:
                         return null;
                 }
@@ -625,6 +640,11 @@ public final class PacketType {
 
             // Added in 1.20.5
             COOKIE_REQUEST(0x05, WrapperLoginServerCookieRequest.class),
+
+            /**
+             * @versions 26.4+
+             */
+            APPLY_OPTIONS(0x06, WrapperLoginServerApplyOptions.class),
             ;
 
             private final int id;
@@ -655,6 +675,8 @@ public final class PacketType {
                         return LOGIN_PLUGIN_REQUEST;
                     case 0x05:
                         return COOKIE_REQUEST;
+                    case 0x06:
+                        return APPLY_OPTIONS;
                     default:
                         return null;
                 }
@@ -834,6 +856,10 @@ public final class PacketType {
              * @versions 26.3+
              */
             POST_EFFECTS(WrapperConfigServerPostEffects.class),
+            /**
+             * @versions 26.4+
+             */
+            DECLARE_COMMANDS(WrapperConfigServerDeclareCommands.class),
             ;
 
             private static int INDEX = 0;
@@ -856,6 +882,7 @@ public final class PacketType {
                 INDEX = 0;
                 loadPacketIds(ClientboundConfigPacketType_1_21_11.values());
                 loadPacketIds(ClientboundConfigPacketType_26_3.values());
+                loadPacketIds(ClientboundConfigPacketType_26_4.values());
                 // TODO UPDATE Update packet type mappings (config clientbound pt. 2)
             }
 
@@ -1439,6 +1466,10 @@ public final class PacketType {
              * @versions 26.3+
              */
             SWING_ANIMATION(WrapperPlayServerSwingAnimation.class),
+            /**
+             * @versions 26.4+
+             */
+            ADD_ENTITY_MOTION(WrapperPlayServerAddEntityMotion.class),
             ;
 
             private static int INDEX = 0;
@@ -1495,6 +1526,7 @@ public final class PacketType {
                 loadPacketIds(ClientboundPacketType_1_21_11.values());
                 loadPacketIds(ClientboundPacketType_26_1.values());
                 loadPacketIds(ClientboundPacketType_26_3.values());
+                loadPacketIds(ClientboundPacketType_26_4.values());
                 //TODO UPDATE Update packet type mappings (clientbound pt. 2)
             }
         }

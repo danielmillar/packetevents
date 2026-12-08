@@ -118,7 +118,7 @@ public class CoreTypesAndAdventureBoundaryTest extends BaseDummyAPITest {
     }
 
     @ParameterizedTest
-    @EnumSource(value = ClientVersion.class, names = {"V_1_21_11", "V_26_1", "V_26_2", "V_26_3"})
+    @EnumSource(value = ClientVersion.class, names = {"V_1_21_11", "V_26_1", "V_26_2", "V_26_3", "V_26_4"})
     @DisplayName("AdventureSerializer round-trips empty, hex-colored, decorated, and nested components via JSON, NBT, and Legacy")
     public void testAdventureSerializerRoundTrips(ClientVersion version) {
         AdventureSerializer serializer = AdventureSerializer.serializer(version);

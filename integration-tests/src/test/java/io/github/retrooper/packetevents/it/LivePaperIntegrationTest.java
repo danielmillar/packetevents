@@ -36,7 +36,7 @@ public class LivePaperIntegrationTest {
             Path.of(System.getProperty("pe.cacheDir", ".gradle/integration-cache")));
 
     static Stream<String> mcVersions() {
-        String prop = System.getProperty("pe.mcVersions", "1.21.11,26.1.2,26.2,26.3");
+        String prop = System.getProperty("pe.mcVersions", "1.21.11,26.1.2,26.2,26.3,26.4");
         return Arrays.stream(prop.split(",")).map(String::trim).filter(s -> !s.isEmpty());
     }
 
@@ -50,7 +50,8 @@ public class LivePaperIntegrationTest {
             assertTrue(server.hasLog("[PE-IT] BOOT_OK"),
                     "Test plugin failed to boot cleanly:\n" + server.tailLogs());
 
-            String expectedPeVersion = "V_" + mcVersion.replace('.', '_');
+            String baseMcVersion = mcVersion.contains("-") ? mcVersion.substring(0, mcVersion.indexOf('-')) : mcVersion;
+            String expectedPeVersion = "V_" + baseMcVersion.replace('.', '_');
             assertTrue(server.hasLog("serverVersion=" + expectedPeVersion),
                     "Expected detected serverVersion=" + expectedPeVersion + " in logs:\n" + server.tailLogs());
             assertTrue(server.hasLog("initialized=true"),

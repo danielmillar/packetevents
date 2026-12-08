@@ -54,6 +54,7 @@ final class HeadlessMcClient implements AutoCloseable {
                 case "26.1.2" -> new ProtocolIds(775, 3, 3, 14, 7, 4, 4, 44, 28, 67, 8, 1, 99, 9, 0, 32);
                 case "26.2" -> new ProtocolIds(776, 3, 3, 14, 7, 4, 4, 44, 28, 67, 8, 1, 99, 9, 0, 32);
                 case "26.3" -> new ProtocolIds(777, 3, 3, 15, 7, 4, 4, 45, 28, 67, 8, 1, 101, 9, 0, 32);
+                case "26.4" -> new ProtocolIds(778, 3, 3, 15, 7, 4, 4, 46, 28, 67, 9, 1, 102, 10, 0, 33);
                 default -> throw new IllegalArgumentException("Unsupported MC version: " + mcVersion);
             };
         }
@@ -65,6 +66,7 @@ final class HeadlessMcClient implements AutoCloseable {
     private final String username;
     private final EventLoopGroup group = new NioEventLoopGroup(1);
     private final AtomicInteger compressionThreshold = new AtomicInteger(-1);
+    private final AtomicInteger pendingCompressionThreshold = new AtomicInteger(-1);
     private final CompletableFuture<Void> playReady = new CompletableFuture<>();
     private final Set<Integer> receivedPlayPacketIds = ConcurrentHashMap.newKeySet();
     private final AtomicReference<String> disconnectReason = new AtomicReference<>();
@@ -172,12 +174,31 @@ final class HeadlessMcClient implements AutoCloseable {
                 disconnectReason.set("LOGIN_DISCONNECT: " + reason);
                 playReady.completeExceptionally(new IllegalStateException(disconnectReason.get()));
             } else if (packetId == 0x03) {
-                compressionThreshold.set(readVarInt(msg));
+                int threshold = readVarInt(msg);
+                if (ids.protocolVersion() >= 778) {
+                    pendingCompressionThreshold.set(threshold);
+                } else {
+                    compressionThreshold.set(threshold);
+                }
+            } else if (packetId == 0x06 && ids.protocolVersion() >= 778) {
+                byte options = msg.readByte();
+                ByteBuf applied = Unpooled.buffer();
+                writeVarInt(applied, 0x05);
+                ctx.writeAndFlush(applied);
+                if ((options & 2) != 0) {
+                    compressionThreshold.set(pendingCompressionThreshold.get());
+                }
             } else if (packetId == 0x02) {
+                boolean enableCompression = ids.protocolVersion() >= 778
+                        && msg.readableBytes() > 0
+                        && (msg.getByte(msg.writerIndex() - 1) & 2) != 0;
                 state = State.CONFIGURATION;
                 ByteBuf ack = Unpooled.buffer();
                 writeVarInt(ack, 0x03);
                 ctx.writeAndFlush(ack);
+                if (enableCompression) {
+                    compressionThreshold.set(pendingCompressionThreshold.get());
+                }
             }
         }
 

@@ -18,6 +18,7 @@
 
 package com.github.retrooper.packetevents.protocol.component.builtin.item;
 
+import com.github.retrooper.packetevents.manager.server.ServerVersion;
 import com.github.retrooper.packetevents.protocol.entity.type.EntityType;
 import com.github.retrooper.packetevents.protocol.entity.type.EntityTypes;
 import com.github.retrooper.packetevents.protocol.mapper.MappedEntitySet;
@@ -113,8 +114,9 @@ public class ItemEquippable {
     }
 
     public static ItemEquippable read(PacketWrapper<?> wrapper) {
+        boolean v26_4 = wrapper.getServerVersion().isNewerThanOrEquals(ServerVersion.V_26_4);
         EquipmentSlot slot = EquipmentSlot.getByComponentId(wrapper.getServerVersion(), wrapper.readVarInt());
-        Sound equipSound = Sound.read(wrapper);
+        Sound equipSound = v26_4 ? wrapper.readOptional(Sound::read) : Sound.read(wrapper);
         ResourceLocation assetId = wrapper.readOptional(PacketWrapper::readIdentifier);
         ResourceLocation cameraOverlay = wrapper.readOptional(PacketWrapper::readIdentifier);
         MappedEntitySet<EntityType> allowedEntities = wrapper.readOptional(
@@ -124,15 +126,20 @@ public class ItemEquippable {
         boolean damageOnHurt = wrapper.readBoolean();
         boolean equipOnInteract = wrapper.readBoolean();
         boolean canBeSheared = wrapper.readBoolean();
-        Sound shearingSound = Sound.read(wrapper);
+        Sound shearingSound = v26_4 ? wrapper.readOptional(Sound::read) : Sound.read(wrapper);
         return new ItemEquippable(slot, equipSound, assetId,
                 cameraOverlay, allowedEntities, dispensable, swappable,
                 damageOnHurt, equipOnInteract, canBeSheared, shearingSound);
     }
 
     public static void write(PacketWrapper<?> wrapper, ItemEquippable equippable) {
+        boolean v26_4 = wrapper.getServerVersion().isNewerThanOrEquals(ServerVersion.V_26_4);
         wrapper.writeVarInt(equippable.slot.getComponentId(wrapper.getServerVersion()));
-        Sound.write(wrapper, equippable.equipSound);
+        if (v26_4) {
+            wrapper.writeOptional(equippable.equipSound, Sound::write);
+        } else {
+            Sound.write(wrapper, equippable.equipSound);
+        }
         wrapper.writeOptional(equippable.assetId, PacketWrapper::writeIdentifier);
         wrapper.writeOptional(equippable.cameraOverlay, PacketWrapper::writeIdentifier);
         wrapper.writeOptional(equippable.allowedEntities, MappedEntitySet::write);
@@ -141,7 +148,11 @@ public class ItemEquippable {
         wrapper.writeBoolean(equippable.damageOnHurt);
         wrapper.writeBoolean(equippable.equipOnInteract);
         wrapper.writeBoolean(equippable.canBeSheared);
-        Sound.write(wrapper, equippable.shearingSound);
+        if (v26_4) {
+            wrapper.writeOptional(equippable.shearingSound, Sound::write);
+        } else {
+            Sound.write(wrapper, equippable.shearingSound);
+        }
     }
 
     public EquipmentSlot getSlot() {
@@ -270,11 +281,11 @@ public class ItemEquippable {
         if (this.equipOnInteract != that.equipOnInteract) return false;
         if (this.canBeSheared != that.canBeSheared) return false;
         if (this.slot != that.slot) return false;
-        if (!this.equipSound.equals(that.equipSound)) return false;
+        if (!Objects.equals(this.equipSound, that.equipSound)) return false;
         if (!Objects.equals(this.assetId, that.assetId)) return false;
         if (!Objects.equals(this.cameraOverlay, that.cameraOverlay)) return false;
         if (!Objects.equals(this.allowedEntities, that.allowedEntities)) return false;
-        return this.shearingSound.equals(that.shearingSound);
+        return Objects.equals(this.shearingSound, that.shearingSound);
     }
 
     @Override

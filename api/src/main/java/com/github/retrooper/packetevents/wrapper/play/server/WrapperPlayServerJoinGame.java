@@ -312,7 +312,9 @@ public class WrapperPlayServerJoinGame extends PacketWrapper<WrapperPlayServerJo
         limitedCrafting = readBoolean();
         this.dimensionTypeRef = DimensionTypeRef.read(this);
         worldName = readString();
-        hashedSeed = readLong();
+        if (this.serverVersion.isOlderThan(ServerVersion.V_26_4)) {
+            hashedSeed = readLong();
+        }
         gameMode = readGameMode();
         if (this.getServerVersion().isNewerThanOrEquals(ServerVersion.V_26_3)) {
             int modeId = this.readVarInt();
@@ -320,7 +322,9 @@ public class WrapperPlayServerJoinGame extends PacketWrapper<WrapperPlayServerJo
         } else {
             this.previousGameMode = this.readGameMode();
         }
-        isDebug = readBoolean();
+        if (this.serverVersion.isOlderThan(ServerVersion.V_26_4)) {
+            isDebug = readBoolean();
+        }
         isFlat = readBoolean();
         lastDeathPosition = readOptional(PacketWrapper::readWorldBlockPosition);
         portalCooldown = readVarInt();
@@ -347,14 +351,18 @@ public class WrapperPlayServerJoinGame extends PacketWrapper<WrapperPlayServerJo
         writeBoolean(limitedCrafting);
         DimensionTypeRef.write(this, this.dimensionTypeRef);
         writeString(worldName);
-        writeLong(hashedSeed);
+        if (this.serverVersion.isOlderThan(ServerVersion.V_26_4)) {
+            writeLong(hashedSeed);
+        }
         writeGameMode(gameMode);
         if (this.getServerVersion().isNewerThanOrEquals(ServerVersion.V_26_3)) {
             this.writeVarInt(this.previousGameMode != null ? this.previousGameMode.getId() + 1 : 0);
         } else {
             this.writeGameMode(this.previousGameMode);
         }
-        writeBoolean(isDebug);
+        if (this.serverVersion.isOlderThan(ServerVersion.V_26_4)) {
+            writeBoolean(isDebug);
+        }
         writeBoolean(isFlat);
         writeOptional(lastDeathPosition, PacketWrapper::writeWorldBlockPosition);
         int pCooldown = portalCooldown != null ? portalCooldown : 0;

@@ -121,6 +121,7 @@ import com.github.retrooper.packetevents.protocol.component.builtin.item.PotDeco
 import com.github.retrooper.packetevents.protocol.component.builtin.item.SuspiciousStewEffects;
 import com.github.retrooper.packetevents.protocol.component.builtin.item.WritableBookContent;
 import com.github.retrooper.packetevents.protocol.component.builtin.item.WrittenBookContent;
+import com.github.retrooper.packetevents.protocol.item.dispense.DispenseBehaviorEntry;
 import com.github.retrooper.packetevents.protocol.item.instrument.Instrument;
 import com.github.retrooper.packetevents.protocol.nbt.NBTCompound;
 import com.github.retrooper.packetevents.protocol.player.ClientVersion;
@@ -610,6 +611,11 @@ public final class ComponentTypes {
             ItemWaxed::read, ItemWaxed::write);
     public static final ComponentType<CushionColorComponent> CUSHION_COLOR = define("cushion/color",
             CushionColorComponent::read, CushionColorComponent::write);
+    /**
+     * @versions 26.4+
+     */
+    public static final ComponentType<DispenseBehaviorEntry> DISPENSE_BEHAVIOR = define("dispense_behavior",
+            DispenseBehaviorEntry::read, DispenseBehaviorEntry::write);
 
     /**
      * Returns an immutable view of the component types.

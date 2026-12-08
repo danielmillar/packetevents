@@ -27,6 +27,7 @@ import com.github.retrooper.packetevents.protocol.stream.NetStreamOutputWrapper;
 import com.github.retrooper.packetevents.protocol.world.chunk.BaseChunk;
 import com.github.retrooper.packetevents.protocol.world.chunk.palette.DataPalette;
 import com.github.retrooper.packetevents.protocol.world.chunk.palette.PaletteType;
+import com.github.retrooper.packetevents.protocol.world.chunk.palette.SingletonPalette;
 import com.github.retrooper.packetevents.protocol.world.states.WrappedBlockState;
 import com.github.retrooper.packetevents.wrapper.PacketWrapper;
 import org.jetbrains.annotations.ApiStatus;
@@ -53,7 +54,7 @@ public class Chunk_v1_18 implements BaseChunk {
     public Chunk_v1_18(ClientVersion version) {
         this.version = version;
         this.chunkData = PaletteType.CHUNK.create();
-        this.biomeData = PaletteType.BIOME.create();
+        this.biomeData = PaletteType.getBiomePaletteType(version).create();
     }
 
     /**
@@ -103,7 +104,7 @@ public class Chunk_v1_18 implements BaseChunk {
         int blockCount = wrapper.readShort();
         int fluidCount = version.isNewerThanOrEquals(ClientVersion.V_26_1) ? wrapper.readShort() : 0;
         DataPalette chunkPalette = DataPalette.read(wrapper, PaletteType.CHUNK);
-        DataPalette biomePalette = DataPalette.read(wrapper, PaletteType.BIOME);
+        DataPalette biomePalette = DataPalette.read(wrapper, PaletteType.getBiomePaletteType(version));
         return new Chunk_v1_18(version, blockCount, fluidCount, chunkPalette, biomePalette);
     }
 
@@ -140,7 +141,7 @@ public class Chunk_v1_18 implements BaseChunk {
         int fluidCount = hasFluidCount ? in.readShort() : 0;
         DataPalette chunkPalette = DataPalette.read(in, PaletteType.CHUNK,
                 true, paletteLengthPrefix);
-        DataPalette biomePalette = DataPalette.read(in, PaletteType.BIOME,
+        DataPalette biomePalette = DataPalette.read(in, PaletteType.getBiomePaletteType(version),
                 true, paletteLengthPrefix);
         return new Chunk_v1_18(version, blockCount, fluidCount, chunkPalette, biomePalette);
     }
@@ -148,9 +149,11 @@ public class Chunk_v1_18 implements BaseChunk {
     public static void write(PacketWrapper<?> wrapper, Chunk_v1_18 section) {
         ClientVersion wireVersion = wrapper.getServerVersion().toClientVersion();
         boolean hasFluidCount = wrapper.getServerVersion().isNewerThanOrEquals(ServerVersion.V_26_1);
+        PaletteType targetBiomeType = PaletteType.getBiomePaletteType(wireVersion);
+        DataPalette biomeData = remapBiomePalette(section.biomeData, targetBiomeType);
         Chunk_v1_18 toWrite = section;
         if (section.version != wireVersion && section.blockCount > 0) {
-            Chunk_v1_18 remapped = new Chunk_v1_18(wireVersion, 0, 0, DataPalette.createForChunk(), section.biomeData);
+            Chunk_v1_18 remapped = new Chunk_v1_18(wireVersion, 0, 0, DataPalette.createForChunk(), biomeData);
             for (int y = 0; y < 16; y++) {
                 for (int z = 0; z < 16; z++) {
                     for (int x = 0; x < 16; x++) {
@@ -163,8 +166,33 @@ public class Chunk_v1_18 implements BaseChunk {
                 }
             }
             toWrite = remapped;
+        } else if (biomeData != section.biomeData) {
+            toWrite = new Chunk_v1_18(wireVersion, section.blockCount, section.fluidCount, section.chunkData, biomeData);
         }
         write(new NetStreamOutputWrapper(wrapper), toWrite, false, hasFluidCount);
+    }
+
+    private static DataPalette remapBiomePalette(DataPalette source, PaletteType targetType) {
+        if (source.paletteType == targetType) {
+            return source;
+        }
+        if (source.palette instanceof SingletonPalette) {
+            return new DataPalette(new SingletonPalette(source.palette.idToState(0)), null, targetType);
+        }
+        DataPalette target = targetType.create();
+        int targetDim = 1 << targetType.getBitShift();
+        int shift = targetType.getBitShift() - source.paletteType.getBitShift();
+        for (int y = 0; y < targetDim; y++) {
+            for (int z = 0; z < targetDim; z++) {
+                for (int x = 0; x < targetDim; x++) {
+                    int sx = shift >= 0 ? (x >> shift) : (x << -shift);
+                    int sy = shift >= 0 ? (y >> shift) : (y << -shift);
+                    int sz = shift >= 0 ? (z >> shift) : (z << -shift);
+                    target.set(x, y, z, source.get(sx, sy, sz));
+                }
+            }
+        }
+        return target;
     }
 
     /**

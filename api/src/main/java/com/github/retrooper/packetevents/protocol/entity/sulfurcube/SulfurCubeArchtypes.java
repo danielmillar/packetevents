@@ -59,6 +59,15 @@ public final class SulfurCubeArchtypes {
             .setBuoyant(true)
             .setKnockbackModifiers(new SulfurCubeKnockbackModifiers(0.4125f, 0.105f))
             .setSoundSettings(new SulfurCubeSoundSettings(Sounds.ENTITY_SULFUR_CUBE_BOUNCY_HIT, Sounds.ENTITY_SULFUR_CUBE_BOUNCY_PUSH, 0.3f, 0.7f)));
+    /**
+     * @versions 26.4+
+     */
+    public static final SulfurCubeArchtype COLD = REGISTRY.defineWithBuilder("cold", sulfurCubeArchtypeBuilder()
+            .setItems(new MappedEntitySet<>(ResourceLocation.minecraft("sulfur_cube_archetype/cold")))
+            .setAttributeModifiers(createAttributes("cold", -0.5f, 0.1f, 0.05f, 0.01f))
+            .setBuoyant(false)
+            .setKnockbackModifiers(new SulfurCubeKnockbackModifiers(0.6625f, 0.09f))
+            .setSoundSettings(new SulfurCubeSoundSettings(Sounds.ENTITY_SULFUR_CUBE_FAST_SLIDING_HIT, Sounds.ENTITY_SULFUR_CUBE_FAST_SLIDING_PUSH, 0.05f, 1f)));
     public static final SulfurCubeArchtype EXPLOSIVE = REGISTRY.defineWithBuilder("explosive", sulfurCubeArchtypeBuilder()
             .setItems(new MappedEntitySet<>(ResourceLocation.minecraft("sulfur_cube_archetype/explosive")))
             .setAttributeModifiers(createAttributes("explosive", 1f, 0.5f, 0.3f, 0.3f))

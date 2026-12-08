@@ -36,7 +36,7 @@ public class LivePaperIntegrationTest {
             Path.of(System.getProperty("pe.cacheDir", ".gradle/integration-cache")));
 
     static Stream<String> mcVersions() {
-        String prop = System.getProperty("pe.mcVersions", "1.21.11,26.1.2,26.2,26.3,26.4-rc-2");
+        String prop = System.getProperty("pe.mcVersions", "1.21.11,26.1.2,26.2,26.3,26.4");
         return Arrays.stream(prop.split(",")).map(String::trim).filter(s -> !s.isEmpty());
     }
 

@@ -122,6 +122,7 @@ import com.github.retrooper.packetevents.protocol.component.builtin.item.Suspici
 import com.github.retrooper.packetevents.protocol.component.builtin.item.WritableBookContent;
 import com.github.retrooper.packetevents.protocol.component.builtin.item.WrittenBookContent;
 import com.github.retrooper.packetevents.protocol.item.instrument.Instrument;
+import com.github.retrooper.packetevents.protocol.nbt.NBT;
 import com.github.retrooper.packetevents.protocol.nbt.NBTCompound;
 import com.github.retrooper.packetevents.protocol.player.ClientVersion;
 import com.github.retrooper.packetevents.resources.ResourceLocation;
@@ -613,7 +614,8 @@ public final class ComponentTypes {
     /**
      * @versions 26.4+
      */
-    public static final ComponentType<Dummy> DISPENSE_BEHAVIOR = define("dispense_behavior");
+    public static final ComponentType<NBT> DISPENSE_BEHAVIOR = define("dispense_behavior",
+            PacketWrapper::readNBTRaw, PacketWrapper::writeNBTRaw);
 
     /**
      * Returns an immutable view of the component types.

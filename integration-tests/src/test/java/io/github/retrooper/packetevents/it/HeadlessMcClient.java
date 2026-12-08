@@ -54,7 +54,6 @@ final class HeadlessMcClient implements AutoCloseable {
                 case "26.1.2" -> new ProtocolIds(775, 3, 3, 14, 7, 4, 4, 44, 28, 67, 8, 1, 99, 9, 0, 32);
                 case "26.2" -> new ProtocolIds(776, 3, 3, 14, 7, 4, 4, 44, 28, 67, 8, 1, 99, 9, 0, 32);
                 case "26.3" -> new ProtocolIds(777, 3, 3, 15, 7, 4, 4, 45, 28, 67, 8, 1, 101, 9, 0, 32);
-                case "26.4-rc-2" -> new ProtocolIds(0x40000161, 3, 3, 15, 7, 4, 4, 46, 28, 67, 9, 1, 102, 10, 0, 33);
                 case "26.4" -> new ProtocolIds(778, 3, 3, 15, 7, 4, 4, 46, 28, 67, 9, 1, 102, 10, 0, 33);
                 default -> throw new IllegalArgumentException("Unsupported MC version: " + mcVersion);
             };

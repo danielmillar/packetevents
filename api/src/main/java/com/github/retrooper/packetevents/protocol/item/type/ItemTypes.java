@@ -2800,6 +2800,7 @@ public final class ItemTypes {
         // all versions where base components were changed TODO UPDATE
         ClientVersion[] versions = new ClientVersion[]{
                 ClientVersion.V_1_21_11, ClientVersion.V_26_1, ClientVersion.V_26_2, ClientVersion.V_26_3,
+                ClientVersion.V_26_4,
         };
         for (ClientVersion version : versions) {
             parseAllComponents(version);

@@ -1288,7 +1288,7 @@
       }
     },
     "V_26_4": {
-      "mc_release": "26.4-rc-2",
+      "mc_release": "26.4",
       "packets": {
         "configuration": {
           "clientbound": {
